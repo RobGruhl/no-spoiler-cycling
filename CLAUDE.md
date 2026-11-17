@@ -52,8 +52,10 @@ docs, and git history cannot tell you.
   `docs/*-trigger-prompt.md`. Expect their commits when diffing recent history, and fetch before
   pushing.
 - Metrics (since 2026-08-20): nospoilercycling.com is proxied through Cloudflare (Rob's account,
-  zone `51c5d807aa6566c53c738c13fb69572b`; SSL Full-strict; DNS edits now happen in the
-  Cloudflare dash, NOT Porkbun — Porkbun only holds the registration). Page views/visits are
+  zone `51c5d807aa6566c53c738c13fb69572b`; SSL mode "Full", NOT strict — GitHub Pages cannot
+  renew its Let's Encrypt origin cert while proxied, so strict 526'd the site 2026-10-02→04 when
+  it expired; DNS edits now happen in the Cloudflare dash, NOT Porkbun — Porkbun only holds the
+  registration). Page views/visits are
   counted at the edge, zero scripts on the site (privacy.html discloses this — keep it in sync).
   Dashboard: https://robgruhl.github.io/apollo-telemetry/nsc.html, regenerated 4×/hour by
   `~/Projects/apollo-telemetry` (`scripts/refresh.py`, day-series history in
