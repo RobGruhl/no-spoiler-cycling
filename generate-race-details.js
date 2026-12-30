@@ -849,23 +849,23 @@ function renderOneDay(race) {
 
     ${watchLinksSection}
 
-    <section class="section">
+    ${isCancelled(race) ? '' : `<section class="section">
       <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
       <h2>${htmlEscape(race.name)}</h2>
       <div class="route">
         ${routeSvg}
         <div class="cap">Schematic built from sector/climb count — not geographically accurate. Real map coming later.</div>
       </div>
-    </section>
+    </section>`}
 
     ${sectorsSection}
     ${climbsSection}
 
-    <section class="section">
+    ${isCancelled(race) ? '' : `<section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
       ${favBlock}
-    </section>
+    </section>`}
 
     ${narrativesSection}
     ${historySection}
