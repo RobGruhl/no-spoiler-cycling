@@ -62,7 +62,10 @@ function probeRenderedContent(relPath, probes) {
     // First 60 chars of the probe — enough to be unique, short enough to dodge HTML entity escaping
     const needle = probe.slice(0, 60).trim();
     if (needle.length < 20) continue;
-    if (!html.includes(needle) && !html.includes(needle.replace(/'/g, '&#39;'))) {
+    // The generators HTML-escape text, so also try the escaped form of the needle
+    // (a quote or ampersand in the first 60 chars is otherwise a false "missing").
+    const escaped = needle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    if (!html.includes(needle) && !html.includes(needle.replace(/'/g, '&#39;')) && !html.includes(escaped)) {
       missing.push(label);
     }
   }
