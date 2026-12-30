@@ -190,6 +190,27 @@ function renderStatusDetail(race) {
   </section>`;
 }
 
+// The hero line is one sentence. A long courseSummary (most are several hundred
+// characters) reads badly there, so when the race also has its one-sentence
+// description the hero shows that and the summary gets its own "Course" section.
+const HERO_MAX = 280;
+function courseInHero(race) {
+  const cs = race.raceDetails?.courseSummary || '';
+  return !(cs.length > HERO_MAX && race.description);
+}
+function heroLine(race) {
+  const cs = race.raceDetails?.courseSummary || '';
+  return courseInHero(race) ? (cs || race.description || '') : race.description;
+}
+function renderCourseSection(race) {
+  if (courseInHero(race) || isCancelled(race)) return '';
+  return `<section class="section">
+      <div class="eyebrow">§ 01 — The Course</div>
+      <h2>What the race looks like</h2>
+      <p class="prose">${htmlEscape(race.raceDetails.courseSummary)}</p>
+    </section>`;
+}
+
 function isCancelled(race) {
   return race.status === 'cancelled';
 }
@@ -842,7 +863,7 @@ function renderOneDay(race) {
           <span>${htmlEscape(dateLabel)}</span>
         </div>
         <h1>${heroH1}</h1>
-        <p class="sub">${htmlEscape(rd.courseSummary || race.description || '')}</p>
+        <p class="sub">${htmlEscape(heroLine(race))}</p>
       </div>
       <aside>
         <div class="stat"><span class="k">Location</span><span class="v sm">${htmlEscape(race.location || '—')}</span></div>
@@ -859,6 +880,8 @@ function renderOneDay(race) {
     ${renderStatusDetail(race)}
 
     ${watchLinksSection}
+
+    ${renderCourseSection(race)}
 
     ${isCancelled(race) ? '' : `<section class="section">
       <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
@@ -995,7 +1018,7 @@ function renderStageRace(race) {
           <span>${'★'.repeat(race.rating || 0)}</span>
         </div>
         <h1>${heroH1}</h1>
-        <p class="sub">${htmlEscape(rd.courseSummary || race.description || '')}</p>
+        <p class="sub">${htmlEscape(heroLine(race))}</p>
       </div>
       <aside>
         <div class="stat"><span class="k">Dates</span><span class="v sm">${htmlEscape(dateRange)}</span></div>
@@ -1012,6 +1035,8 @@ function renderStageRace(race) {
     ${renderStatusDetail(race)}
 
     ${renderWatchSection(race)}
+
+    ${renderCourseSection(race)}
 
     <section class="section">
       <div class="eyebrow">§ 02 — Stages</div>
@@ -1223,8 +1248,11 @@ function parseFavouriteLine(text) {
   const t = String(text || '').trim();
   const looksLikeName = n => {
     const words = n.split(/\s+/);
-    return words.length >= 2 && words.length <= 5 && /^[\p{L}'’.\- ]+$/u.test(n) &&
-      /^\p{Lu}/u.test(words[0]) && /\p{Lu}/u.test(words[words.length - 1]);
+    const particle = /^(van|der|den|de|del|della|da|di|du|le|la|ten|ter|von|and)$/i;
+    // every word is capitalised or a name particle — "Breakaway specialists for X" is not a rider
+    return words.length >= 2 && words.length <= 6 && /^[\p{L}'’.\- ]+$/u.test(n) &&
+      /^\p{Lu}/u.test(words[0]) && /^\p{Lu}/u.test(words[words.length - 1]) &&
+      words.every(w => /^\p{Lu}/u.test(w) || particle.test(w));
   };
   const paren = t.match(/^([^(—–:]{3,40}?)\s*\(([^)]{2,80})\)\s*[-–—:,]?\s*([\s\S]*)$/);
   if (paren && looksLikeName(paren[1].trim())) {
