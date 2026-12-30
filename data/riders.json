@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T07:28:49.550Z",
+  "lastUpdated": "2026-12-30T08:37:07.682Z",
   "riders": [
     {
       "id": "tadej-pogacar",
@@ -9,7 +9,7 @@
       "ranking": 1,
       "points": 3715,
       "nationality": "Slovenia",
-      "nationalityCode": "SL",
+      "nationalityCode": "SI",
       "dateOfBirth": "1998-09-21",
       "weight": 66,
       "height": 1.76,
@@ -75,13 +75,15 @@
             "raceName": "World Championships: Men's Road Race",
             "raceSlug": "world-championships-men-s-road-race",
             "raceDate": "2027-08-29",
-            "raceClass": "WC"
-          },
+            "raceClass": "WC",
+            "source": "announced"
+          }
+        ],
+        "excluded": [
           {
-            "raceName": "La Vuelta Ciclista a España",
             "raceSlug": "vuelta-a-espana",
             "raceDate": "2027-09-04",
-            "raceClass": "2.UWT"
+            "reason": "TBC — the team decides after the Tour"
           }
         ]
       }
@@ -161,7 +163,7 @@
       "ranking": 3,
       "points": 2652,
       "nationality": "Mexico",
-      "nationalityCode": "ME",
+      "nationalityCode": "MX",
       "dateOfBirth": "2003-11-27",
       "weight": 64,
       "height": 1.8,
@@ -306,7 +308,7 @@
       "ranking": 5,
       "points": 2119,
       "nationality": "Great Britain",
-      "nationalityCode": "GR",
+      "nationalityCode": "GB",
       "dateOfBirth": "1999-07-30",
       "weight": 58,
       "height": 1.7,
@@ -427,7 +429,7 @@
       "ranking": 7,
       "points": 1871,
       "nationality": "Denmark",
-      "nationalityCode": "DE",
+      "nationalityCode": "DK",
       "dateOfBirth": "1996-12-10",
       "weight": 58,
       "height": 1.75,
@@ -603,7 +605,7 @@
       "ranking": 10,
       "points": 1494,
       "nationality": "Netherlands",
-      "nationalityCode": "NE",
+      "nationalityCode": "NL",
       "dateOfBirth": "1995-01-19",
       "weight": 75,
       "height": 1.84,
@@ -618,25 +620,19 @@
         "lastFetched": "2026-12-30T07:20:21.359Z",
         "races": [
           {
-            "raceName": "UCI World Cup Zonhoven",
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
             "raceSlug": "cx-world-cup-zonhoven-2027-men",
             "raceDate": "2027-01-03",
             "raceClass": "CX.WC"
           },
           {
-            "raceName": "UCI World Cup Hamme",
-            "raceSlug": "cx-world-cup-hamme-2027-men",
-            "raceDate": "2027-01-23",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI World Cup Hoogerheide",
+            "raceName": "UCI Cyclocross World Cup Hoogerheide",
             "raceSlug": "cx-world-cup-hoogerheide-2027-men",
             "raceDate": "2027-01-24",
             "raceClass": "CX.WC"
           },
           {
-            "raceName": "UCI World Championship",
+            "raceName": "UCI Cyclocross World Championships",
             "raceSlug": "cx-world-championships-2027-men",
             "raceDate": "2027-01-31",
             "raceClass": "CX.WCh"
@@ -652,6 +648,13 @@
             "raceSlug": "paris-roubaix",
             "raceDate": "2027-04-11",
             "raceClass": "1.UWT"
+          }
+        ],
+        "excluded": [
+          {
+            "raceSlug": "cx-world-cup-hamme-2027-men",
+            "raceDate": "2027-01-23",
+            "reason": "to be confirmed (Belga: \"encore à confirmer\")"
           }
         ]
       }
@@ -682,10 +685,10 @@
             "raceName": "X2O Badkamers Trofee - GP Sven Nys",
             "raceSlug": "x2o-badkamers-trofee-gp-sven-nys",
             "raceDate": "2027-01-01",
-            "raceClass": null
+            "raceClass": "CX.C1"
           },
           {
-            "raceName": "UCI World Cup Zonhoven",
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
             "raceSlug": "cx-world-cup-zonhoven-2027-men",
             "raceDate": "2027-01-03",
             "raceClass": "CX.WC"
@@ -694,16 +697,16 @@
             "raceName": "National Championships Belgium",
             "raceSlug": "belgian-national-championships",
             "raceDate": "2027-01-10",
-            "raceClass": null
+            "raceClass": "CX.NC"
           },
           {
-            "raceName": "UCI World Cup Hamme",
+            "raceName": "UCI Cyclocross World Cup Hamme",
             "raceSlug": "cx-world-cup-hamme-2027-men",
             "raceDate": "2027-01-23",
             "raceClass": "CX.WC"
           },
           {
-            "raceName": "UCI World Championship",
+            "raceName": "UCI Cyclocross World Championships",
             "raceSlug": "cx-world-championships-2027-men",
             "raceDate": "2027-01-31",
             "raceClass": "CX.WCh"
@@ -767,18 +770,18 @@
             "raceSlug": "tour-de-france",
             "raceDate": "2027-07-02",
             "raceClass": "2.UWT"
-          },
+          }
+        ],
+        "excluded": [
           {
-            "raceName": "UCI Gravel World Championships",
-            "raceSlug": "uci-gravel-world-championships-2027-men",
-            "raceDate": "2027-08-26",
-            "raceClass": "WCh-G"
-          },
-          {
-            "raceName": "La Vuelta Ciclista a España",
             "raceSlug": "vuelta-a-espana",
             "raceDate": "2027-09-04",
-            "raceClass": "2.UWT"
+            "reason": "tentative — the rider says he \"might also ride the Vuelta\""
+          },
+          {
+            "raceSlug": "uci-gravel-world-championships-2027-men",
+            "raceDate": "2027-08-26",
+            "reason": "reported by a single outlet with no date; unconfirmed"
           }
         ]
       }
@@ -858,7 +861,7 @@
       "ranking": 14,
       "points": 1445,
       "nationality": "Switzerland",
-      "nationalityCode": "SW",
+      "nationalityCode": "CH",
       "dateOfBirth": "1999-12-04",
       "weight": 70,
       "height": 1.87,
@@ -901,7 +904,7 @@
       "ranking": 15,
       "points": 1404,
       "nationality": "Austria",
-      "nationalityCode": "AU",
+      "nationalityCode": "AT",
       "dateOfBirth": "1998-02-27",
       "weight": 66,
       "height": 1.8,
@@ -925,12 +928,13 @@
             "raceSlug": "giro-d-italia",
             "raceDate": "2027-05-08",
             "raceClass": "2.UWT"
-          },
+          }
+        ],
+        "excluded": [
           {
-            "raceName": "La Vuelta Ciclista a España",
             "raceSlug": "vuelta-a-espana",
             "raceDate": "2027-09-04",
-            "raceClass": "2.UWT"
+            "reason": "tentative — the team: \"for now the idea would be to send Felix and Juan there\""
           }
         ]
       }
@@ -966,7 +970,7 @@
       "ranking": 17,
       "points": 1256,
       "nationality": "Denmark",
-      "nationalityCode": "DE",
+      "nationalityCode": "DK",
       "dateOfBirth": "2000-09-26",
       "weight": 65,
       "height": 1.8,
@@ -1058,7 +1062,7 @@
       "ranking": 19,
       "points": 1219,
       "nationality": "United States",
-      "nationalityCode": "UN",
+      "nationalityCode": "US",
       "dateOfBirth": "1998-04-02",
       "weight": 69,
       "height": 1.83,
@@ -1390,7 +1394,7 @@
       "ranking": 22,
       "points": 1169,
       "nationality": "Germany",
-      "nationalityCode": "GE",
+      "nationalityCode": "DE",
       "dateOfBirth": "2000-09-21",
       "weight": 68,
       "height": 1.81,
@@ -1438,7 +1442,7 @@
       "ranking": 23,
       "points": 1111,
       "nationality": "New Zealand",
-      "nationalityCode": "NE",
+      "nationalityCode": "NZ",
       "dateOfBirth": "2002-07-17",
       "weight": 74,
       "height": 1.85,
@@ -1449,7 +1453,7 @@
       "pcsUrl": "https://www.procyclingstats.com/rider/laurence-pithie",
       "raceProgram": {
         "status": "announced",
-        "lastFetched": "2026-12-30T07:21:10.040Z",
+        "lastFetched": "2026-12-30T08:37:07.681Z",
         "races": [
           {
             "raceName": "Santos Tour Down Under ME",
@@ -1529,7 +1533,7 @@
       "ranking": 25,
       "points": 1079,
       "nationality": "Denmark",
-      "nationalityCode": "DE",
+      "nationalityCode": "DK",
       "dateOfBirth": "1995-12-18",
       "weight": 76,
       "height": 1.8,
@@ -1686,7 +1690,7 @@
       "ranking": 27,
       "points": 1069,
       "nationality": "Denmark",
-      "nationalityCode": "DE",
+      "nationalityCode": "DK",
       "dateOfBirth": "2002-08-20",
       "weight": 69,
       "height": 1.81,
@@ -1771,7 +1775,7 @@
       "ranking": 28,
       "points": 1054,
       "nationality": "United States",
-      "nationalityCode": "UN",
+      "nationalityCode": "US",
       "dateOfBirth": "1999-07-01",
       "weight": 69,
       "height": 1.9,
@@ -1820,12 +1824,13 @@
             "raceSlug": "deutschland-tour",
             "raceDate": "2027-08-18",
             "raceClass": "2.Pro"
-          },
+          }
+        ],
+        "excluded": [
           {
-            "raceName": "La Vuelta Ciclista a España",
             "raceSlug": "vuelta-a-espana",
             "raceDate": "2027-09-04",
-            "raceClass": "2.UWT"
+            "reason": "listed by a single outlet only; not in the team plan — unconfirmed"
           }
         ]
       }
@@ -1838,7 +1843,7 @@
       "ranking": 29,
       "points": 1050,
       "nationality": "Spain",
-      "nationalityCode": "SP",
+      "nationalityCode": "ES",
       "dateOfBirth": "1995-01-07",
       "weight": 61,
       "height": 1.77,
@@ -1887,7 +1892,7 @@
       "ranking": 30,
       "points": 1039,
       "nationality": "Spain",
-      "nationalityCode": "SP",
+      "nationalityCode": "ES",
       "dateOfBirth": "2002-09-16",
       "weight": 65,
       "height": 1.83,
@@ -1938,16 +1943,17 @@
             "raceClass": "2.UWT"
           },
           {
-            "raceName": "La Vuelta Ciclista a España",
-            "raceSlug": "vuelta-a-espana",
-            "raceDate": "2027-09-04",
-            "raceClass": "2.UWT"
-          },
-          {
             "raceName": "Il Lombardia",
             "raceSlug": "il-lombardia",
             "raceDate": "2027-10-09",
             "raceClass": "1.UWT"
+          }
+        ],
+        "excluded": [
+          {
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "reason": "tentative — the team: \"for now the idea would be to send Felix and Juan there\""
           }
         ]
       }
@@ -1977,13 +1983,13 @@
             "raceName": "Telenet Superprestige - Cyclocross Gullegem",
             "raceSlug": "telenet-superprestige-cyclocross-gullegem",
             "raceDate": "2027-01-02",
-            "raceClass": null
+            "raceClass": "CX.C1"
           },
           {
             "raceName": "National Championships Belgium",
             "raceSlug": "belgian-national-championships",
             "raceDate": "2027-01-10",
-            "raceClass": null
+            "raceClass": "CX.NC"
           }
         ]
       }
@@ -2080,7 +2086,7 @@
       "ranking": 33,
       "points": 1018,
       "nationality": "Netherlands",
-      "nationalityCode": "NE",
+      "nationalityCode": "NL",
       "dateOfBirth": "2001-10-17",
       "weight": 72,
       "height": 1.84,
@@ -2147,7 +2153,7 @@
       "ranking": 34,
       "points": 1017,
       "nationality": "Great Britain",
-      "nationalityCode": "GR",
+      "nationalityCode": "GB",
       "dateOfBirth": "2005-08-06",
       "weight": 68,
       "height": 1.77,
@@ -2248,7 +2254,7 @@
       "ranking": 35,
       "points": 1012,
       "nationality": "Spain",
-      "nationalityCode": "SP",
+      "nationalityCode": "ES",
       "dateOfBirth": "1995-09-19",
       "weight": 63,
       "height": 1.78,
@@ -2317,7 +2323,7 @@
       "ranking": 38,
       "points": 928,
       "nationality": "Slovenia",
-      "nationalityCode": "SL",
+      "nationalityCode": "SI",
       "dateOfBirth": "1989-10-29",
       "weight": 65,
       "height": 1.77,
@@ -2341,7 +2347,7 @@
       "ranking": 39,
       "points": 916,
       "nationality": "Uruguay",
-      "nationalityCode": "UR",
+      "nationalityCode": "UY",
       "dateOfBirth": "2001-12-30",
       "weight": 64,
       "height": 1.75,
@@ -2404,7 +2410,7 @@
       "ranking": 40,
       "points": 911,
       "nationality": "United States",
-      "nationalityCode": "UN",
+      "nationalityCode": "US",
       "dateOfBirth": "2001-05-08",
       "weight": 73,
       "height": 1.85,
@@ -2496,7 +2502,7 @@
       "ranking": 42,
       "points": 867,
       "nationality": "Netherlands",
-      "nationalityCode": "NE",
+      "nationalityCode": "NL",
       "dateOfBirth": "1993-06-21",
       "weight": 70,
       "height": 1.77,
@@ -2517,10 +2523,10 @@
       "slug": "marco-brenner",
       "name": "BRENNER Marco",
       "team": "Tudor Pro Cycling Team",
-      "ranking": 43,
+      "ranking": 44,
       "points": 828,
       "nationality": "Germany",
-      "nationalityCode": "GE",
+      "nationalityCode": "DE",
       "dateOfBirth": "2002-08-27",
       "weight": 59,
       "height": 1.81,
@@ -2544,10 +2550,10 @@
       "slug": "sepp-kuss",
       "name": "KUSS Sepp",
       "team": "Lease a Bike Men's Pro Cycling Team",
-      "ranking": 44,
+      "ranking": 45,
       "points": 826,
       "nationality": "United States",
-      "nationalityCode": "UN",
+      "nationalityCode": "US",
       "dateOfBirth": "1994-09-13",
       "weight": 61,
       "height": 1.82,
@@ -2592,7 +2598,7 @@
       "slug": "mathys-rondel",
       "name": "RONDEL Mathys",
       "team": "Tudor Pro Cycling Team",
-      "ranking": 45,
+      "ranking": 46,
       "points": 824,
       "nationality": "France",
       "nationalityCode": "FR",
@@ -2643,7 +2649,7 @@
       "slug": "jasper-stuyven",
       "name": "STUYVEN Jasper",
       "team": "Soudal Safety Jogger",
-      "ranking": 46,
+      "ranking": 47,
       "points": 801,
       "nationality": "Belgium",
       "nationalityCode": "BE",
@@ -2667,10 +2673,10 @@
       "slug": "thymen-arensman",
       "name": "ARENSMAN Thymen",
       "team": "Netcompany INEOS Cycling Team",
-      "ranking": 47,
+      "ranking": 48,
       "points": 793,
       "nationality": "Netherlands",
-      "nationalityCode": "NE",
+      "nationalityCode": "NL",
       "dateOfBirth": "1999-12-04",
       "weight": 68,
       "height": 1.9,
@@ -2691,7 +2697,7 @@
       "slug": "milan-fretin",
       "name": "FRETIN Milan",
       "team": "Cofidis",
-      "ranking": 48,
+      "ranking": 49,
       "points": 789,
       "nationality": "Belgium",
       "nationalityCode": "BE",
@@ -2727,7 +2733,7 @@
       "slug": "kevin-vauquelin",
       "name": "VAUQUELIN Kévin",
       "team": "Netcompany INEOS Cycling Team",
-      "ranking": 49,
+      "ranking": 50,
       "points": 781,
       "nationality": "France",
       "nationalityCode": "FR",
@@ -2751,10 +2757,10 @@
       "slug": "oscar-onley",
       "name": "ONLEY Oscar",
       "team": "Netcompany INEOS Cycling Team",
-      "ranking": 50,
+      "ranking": 51,
       "points": 778,
       "nationality": "Great Britain",
-      "nationalityCode": "GR",
+      "nationalityCode": "GB",
       "dateOfBirth": "2002-10-13",
       "weight": 62,
       "height": 1.73,

@@ -14,7 +14,7 @@ function generateWomenRidersIndexPage() {
   const html = buildRidersIndex(ridersData.riders, {
     lastUpdated: ridersData.lastUpdated,
     pageTitle: `Top Women Riders ${season.year}`,
-    pageEyebrow: 'UCI Women\'s World Tour Ranking',
+    pageEyebrow: 'ProCyclingStats Women\'s Ranking',
     docCode: `NSC/RDW/${season.yy}`,
     gender: 'women',
     navOn: 'women',

@@ -24,14 +24,14 @@ Batch update all races for a given month:
 Run rider scripts first — they're fast and produce immediate visible results:
 
 ```bash
-# Men's riders → men's races
+# ONE run does everything, in a safe order: men's road, women's road, cyclocross.
+# (riders.json + outsiders.json, riders-women.json, riders-cyclocross-*.json)
 node populate-race-riders.js
-
-# Women's riders → women's races
-node scripts/populate-riders-women.js
 ```
 
-If women's slug mapping issues appear (e.g., "race X not found"), update `RACE_SLUG_MAPPING` in `scripts/populate-riders-women.js` before re-running.
+`node scripts/populate-riders-women.js` still exists as the women-only slice (`--scope women`); neither run can delete another table's start lists.
+
+If the run reports programme rows with no race on the calendar and the race does exist under another id, add the PCS slug → site slug pair to `PCS_TO_SITE` in `lib/race-slug-map.js` (the one mapping table, per peloton) and re-run. Road-table riders are listed on road races only; cyclocross start lists come from the cyclocross tables and show the UCI cyclocross ranking.
 
 ### Phase 1: Find Target Races
 

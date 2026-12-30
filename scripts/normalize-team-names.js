@@ -9,7 +9,8 @@
  *
  * Scope (every `team` string field, wherever it sits in the JSON):
  *   data/results/races/*.json, data/results/stages/*.json, data/results/riders/*.json
- *   data/riders.json, data/riders-women.json, data/outsiders.json
+ *   data/riders.json, data/riders-women.json, data/outsiders.json,
+ *   data/riders-cyclocross-men.json, data/riders-cyclocross-women.json
  *   data/race-data.json topRiders[].team — written through scripts/update-race.js
  *   (the only sanctioned write path for race-data.json), one race at a time.
  *
@@ -106,6 +107,12 @@ for (const dir of ['races', 'stages', 'riders']) {
 processJsonFile('riders.json', { gender: 'men', current: true });
 processJsonFile('riders-women.json', { gender: 'women', current: true });
 processJsonFile('outsiders.json', { gender: 'men', current: true });
+// Cyclocross tables: same registry, so "Alpecin - Premier Tech" and the road
+// file's "Alpecin-Premier Tech" are one spelling, and a renamed cross team
+// (Pauwels Sauzen → Skylux) follows the registry's dates.
+for (const [file, gender] of [['riders-cyclocross-men.json', 'men'], ['riders-cyclocross-women.json', 'women']]) {
+  if (fs.existsSync(season.dataPath(file))) processJsonFile(file, { gender, current: true });
+}
 
 // ---- calendar topRiders (current) — via update-race.js ----
 for (const race of RACE_DATA.races) {

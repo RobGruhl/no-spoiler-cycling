@@ -98,6 +98,17 @@ node scripts/test-race-quality.js --race RACE_ID
 
 A brand-new season's `data/race-data.json` is written only by `scripts/rollover-season.js`; races are then added with `scripts/add-race.js`.
 
+Rider tables and start lists:
+
+```bash
+node populate-race-riders.js              # rider tables → race start lists (men, women, cyclocross — one run)
+node scripts/update-rider-programs.js --dry-run   # refresh programmes from PCS (never replaces a programme with an empty scrape)
+node scripts/normalize-riders.js          # ISO nationality codes + site race slugs in the rider files (dry run; --write)
+node scripts/normalize-team-names.js      # team names → lib/team-names.js house spelling (dry run; --write)
+```
+
+The rule for what belongs in a rider's programme is at the top of `lib/rider-utils.js`. The numbers on rider and road-race pages are **ProCyclingStats** ranking positions ("PCS #"); cyclocross start lists use the UCI cyclocross ranking ("UCI CX #"). PCS race slug → site race id lives in one place, `lib/race-slug-map.js`; nationality → ISO code → flag in `lib/nationality.js`.
+
 See [`CLAUDE.md`](./CLAUDE.md) for the full working-session flow, data schema, and content rules.
 
 ## Content Sources

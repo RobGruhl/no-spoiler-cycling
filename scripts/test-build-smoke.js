@@ -13,6 +13,8 @@
  *
  *   - No orphan pages in race-details/ (a page for a race/stage this season does
  *     not hold — e.g. last season's pages left behind after a rollover)
+ *   - No orphan pages in riders/ or riders-women/ (live season): a page for a
+ *     rider who is no longer in the rider tables (lib/rider-pages.js)
  *   - Season chrome: archive trees carry their banner + asset snapshot; the live
  *     season carries no banner and has its 404.html
  *   - Top-level pages render no literal "undefined"/"NaN" (empty-season safety)
@@ -29,6 +31,7 @@ import { dirname, join } from 'path';
 import { colors, symbols } from '../lib/test-reporter.js';
 import season from '../lib/season.js';
 import { ROOT_PAGES, rootPageInSync } from '../lib/root-pages.js';
+import { findOrphanRiderPages } from '../lib/rider-pages.js';
 
 // "root" is the SEASON's output root: the repo root for the live season,
 // <year>/ for an archive.
@@ -218,6 +221,20 @@ function main() {
       if (!expectedStageFiles.has(f)) tooSmall.push(`race-details/${f} — stale stage page (no longer in race-data.json)`);
     } else if (!expectedRaceFiles.has(f)) {
       tooSmall.push(`race-details/${f} — stale race page (not a ${season.year} race)`);
+    }
+  }
+
+  // ── Orphan rider pages (live season) — a page for a rider who is no longer
+  //    in the ranked, outsider or cyclocross tables (dropped out of the list, or
+  //    an old slug) still reads as this season's sheet with last season's
+  //    numbers. `node generate-rider-details.js --all` prunes them; this fails
+  //    if one is left. Archives are frozen and not checked. ─────────
+  if (!season.isArchive) {
+    for (const [gender, dir] of [['men', 'riders'], ['women', 'riders-women']]) {
+      totalChecked++;
+      for (const f of findOrphanRiderPages(gender)) {
+        tooSmall.push(`${dir}/${f} — orphan rider page (no such rider in the ${season.year} rider tables) — run node generate-rider-details.js --all${gender === 'women' ? ' --gender women' : ''}`);
+      }
     }
   }
 

@@ -17,6 +17,7 @@
 import fs from 'fs';
 import path from 'path';
 import season from './lib/season.js';
+import { flagFor } from './lib/nationality.js';
 import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { parseRiderName } from './lib/display-utils.js';
 
@@ -59,13 +60,9 @@ function findRace(id) {
   return RACE_DATA.races.find(r => r.id === id) || null;
 }
 
-function nationalityFlag(code) {
-  const flags = { SL: '🇸🇮', SI: '🇸🇮', DE: '🇩🇪', DK: '🇩🇰', BE: '🇧🇪', NL: '🇳🇱', NE: '🇳🇱',
-    FR: '🇫🇷', IT: '🇮🇹', ES: '🇪🇸', GB: '🇬🇧', UK: '🇬🇧', US: '🇺🇸', AU: '🇦🇺', CO: '🇨🇴',
-    PT: '🇵🇹', PO: '🇵🇹', MX: '🇲🇽', ME: '🇲🇽', AT: '🇦🇹', NO: '🇳🇴', PL: '🇵🇱', CH: '🇨🇭',
-    SW: '🇨🇭', IE: '🇮🇪', CA: '🇨🇦', NZ: '🇳🇿', CZ: '🇨🇿', ER: '🇪🇷' };
-  return flags[code] || '🏳️';
-}
+// Flag from the nationality NAME (lib/nationality.js) — never from a two-letter
+// prefix of a PCS nation slug, which is how Denmark once got Germany's flag.
+const nationalityFlag = rider => flagFor(rider);
 
 function roleLabel(role) {
   return ({
@@ -217,7 +214,7 @@ function renderRiderPage(riderId) {
   const displayName = `${given} ${displaySurname}`.trim();
   const cleanTeam = (rider.team || '').replace(/\\\|/g, '|');
 
-  const flag = nationalityFlag(rider.nationalityCode);
+  const flag = nationalityFlag(rider);
   const isWomen = WOMEN_RIDERS.some(r => r.id === rider.id);
   const ridersIndexPath = isWomen ? '../../riders-women.html' : '../../riders.html';
   const riderSpoilerFreePath = isWomen ? `../../riders-women/${rider.slug || rider.id}.html` : `../../riders/${rider.slug || rider.id}.html`;
@@ -312,7 +309,7 @@ ${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
         <div class="rs-meta">
           <div><span class="lbl mono">Team</span><div class="val">${htmlEscape(cleanTeam)}</div></div>
           <div><span class="lbl mono">Nationality</span><div class="val">${htmlEscape(rider.nationality)}</div></div>
-          <div><span class="lbl mono">UCI Rank</span><div class="val">${rider.ranking ? '#' + rider.ranking : '—'}</div></div>
+          <div><span class="lbl mono">PCS Rank</span><div class="val">${rider.ranking ? '#' + rider.ranking : '—'}</div></div>
         </div>
       </div>
       <aside class="rs-stats">

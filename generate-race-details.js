@@ -105,7 +105,8 @@ function stars(n) {
   return `<span class="stars">${on}<span class="off">${off}</span></span>`;
 }
 
-// UCI ranking → form-style stars (pure derivation, not a spoiler)
+// Ranking position → form-style stars (pure derivation, not a spoiler). The
+// ranking is whichever one the start list was built from — see rankingLabel().
 function rankingToStars(ranking) {
   if (!ranking) return 3;
   if (ranking <= 5) return 5;
@@ -577,6 +578,7 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
 .fav .card.outsider{background:var(--paper-2)}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
+.fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
 .fav .sub{grid-column:1/-1;padding:10px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid var(--rule-soft);border-top:1px solid var(--rule)}
 .sl .sub{grid-column:1/-1;padding:10px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-top:1px solid var(--rule)}
 .sl .riderx.outsider::before{content:"✦  ";color:var(--signal);font-weight:600}
@@ -1178,6 +1180,16 @@ function renderStage(race, stage) {
 // FAVOURITES (shared)
 // ============================================
 
+// Which ranking a start-list number is. populateRaceRiders (lib/rider-utils.js)
+// stamps rankingSystem "uci-cyclocross" on entries from the cyclocross tables;
+// every other entry comes from the road tables, whose ranking is the
+// ProCyclingStats individual ranking — NOT the UCI World Ranking.
+function rankingLabel(rider) {
+  return rider?.rankingSystem === 'uci-cyclocross'
+    ? { short: 'UCI CX', long: 'UCI CX # = position in the UCI cyclocross ranking' }
+    : { short: 'PCS', long: 'PCS # = position in the ProCyclingStats ranking' };
+}
+
 function renderFavourites(race) {
   // Prefer explicit topRiders (already ranked) — promote to cards with derived form stars.
   // Fall back to raceDetails.favorites groups if topRiders is empty.
@@ -1190,7 +1202,7 @@ function renderFavourites(race) {
       const display = given ? `${given.charAt(0)}. ${surname}` : surname;
       const specialty = (r.specialties || [])[0] || '';
       const formStars = isOut ? '' : '★'.repeat(rankingToStars(r.ranking));
-      const rankCell = isOut ? 'OUTSIDER' : `UCI #${r.ranking || '—'}`;
+      const rankCell = isOut ? 'OUTSIDER' : (r.ranking ? `${rankingLabel(r).short} #${r.ranking}` : '—');
       return `<div class="card${isOut ? ' outsider' : ''}">
         <div class="no">№ ${String(i + 1).padStart(2, '0')}${specialty ? ' · ' + specialty.toUpperCase() : ''}</div>
         <div class="nm">${htmlEscape(display)}</div>
@@ -1198,9 +1210,15 @@ function renderFavourites(race) {
         <div class="ft"><span>${rankCell}</span><span class="st">${formStars}</span></div>
       </div>`;
     };
+    // One line under the cards saying which ranking the numbers are (a start list
+    // comes from one rider table, so one ranking).
+    const systems = [...new Set(ranked.filter(r => r.ranking).map(r => rankingLabel(r).long))];
+    const note = systems.length
+      ? `<p class="fav-note">${systems.map(htmlEscape).join(' · ')}</p>`
+      : '';
     return `<div class="fav">${ranked.map((r, i) => cardFor(r, i, false)).join('')}${
       outsiders.length ? `<div class="sub">✦ Outsiders &amp; Espoirs</div>` : ''
-    }${outsiders.map((r, i) => cardFor(r, i, true)).join('')}</div>`;
+    }${outsiders.map((r, i) => cardFor(r, i, true)).join('')}</div>${note}`;
   }
 
   // Fallback: flatten raceDetails.favorites groups

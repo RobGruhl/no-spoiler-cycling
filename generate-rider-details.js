@@ -4,6 +4,12 @@
 // Outputs riders/<slug>.html (men) or riders-women/<slug>.html (women) with
 // a mini-calendar of the rider's announced race program for the season
 // (current by default; --season YYYY / NSC_SEASON for an archive).
+//
+// --all for the LIVE season also PRUNES: a page in the output directory that no
+// longer corresponds to a rider (ranked, outsider or cyclocross table — see
+// lib/rider-pages.js) is removed and logged. A rider who drops out of the list, or whose PCS slug
+// changes, would otherwise keep a stale page that still reads as this season's.
+// Archives are never pruned — they are frozen.
 
 import fs from 'fs';
 import path from 'path';
@@ -11,6 +17,9 @@ import season from './lib/season.js';
 import { hasRiderSeasonPage } from './lib/results-index.js';
 import { riderPlaceholder, archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { parseRiderName } from './lib/display-utils.js';
+import { flagFor } from './lib/nationality.js';
+import { buildRaceIndex, resolveRace } from './lib/race-slug-map.js';
+import { findOrphanRiderPages, findUnbuiltRiderPages } from './lib/rider-pages.js';
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -26,17 +35,9 @@ const SPECIALTY_LABELS = {
   'rouleur': 'Rouleur',
 };
 
-const NATIONALITY_FLAGS = {
-  SL: '🇸🇮', SI: '🇸🇮', DE: '🇩🇪', DK: '🇩🇰', BE: '🇧🇪', NL: '🇳🇱', NE: '🇳🇱',
-  FR: '🇫🇷', IT: '🇮🇹', ES: '🇪🇸', GB: '🇬🇧', UK: '🇬🇧', US: '🇺🇸', AU: '🇦🇺',
-  CO: '🇨🇴', PT: '🇵🇹', PO: '🇵🇹', MX: '🇲🇽', ME: '🇲🇽', AT: '🇦🇹', NO: '🇳🇴',
-  PL: '🇵🇱', CH: '🇨🇭', SW: '🇨🇭', IE: '🇮🇪', CA: '🇨🇦', NZ: '🇳🇿', CZ: '🇨🇿',
-  LU: '🇱🇺',
-  XX: '🏳️',
-};
-
 const GENDER_CFG = {
   men: {
+    gender: 'men',
     ridersData: season.dataPath('riders.json'),
     outputDir: season.outPath('riders'),
     indexPath: '../riders.html',
@@ -46,6 +47,7 @@ const GENDER_CFG = {
     sectionLabel: '§ 02 — Rider Sheet',
   },
   women: {
+    gender: 'women',
     ridersData: season.dataPath('riders-women.json'),
     outputDir: season.outPath('riders-women'),
     indexPath: '../riders-women.html',
@@ -89,17 +91,16 @@ function computeAge(dob) {
   return age;
 }
 
-function renderRaceProgram(rider, raceData) {
+function renderRaceProgram(rider, raceData, gender) {
   const program = rider.raceProgram;
   if (!program || program.status !== 'announced' || !program.races?.length) {
     return `<p class="prose">Program not yet announced. Check back as ${season.year} progresses.</p>`;
   }
 
-  // Group by month, match to race-data.json entries for canonical slugs
-  const raceIndex = new Map();
-  if (raceData?.races) {
-    raceData.races.forEach(r => raceIndex.set(r.id, r));
-  }
+  // Rows link to a race page through the one slug → race mapping
+  // (lib/race-slug-map.js), with the rider's peloton, so a women's row can never
+  // link to the men's race of the same name.
+  const raceIndex = buildRaceIndex(raceData?.races);
 
   const byMonth = {};
   program.races.forEach(pr => {
@@ -111,9 +112,7 @@ function renderRaceProgram(rider, raceData) {
 
   return Object.keys(byMonth).sort((a, b) => a - b).map(m => {
     const rows = byMonth[m].sort((a, b) => (a.raceDate || '').localeCompare(b.raceDate || '')).map(pr => {
-      // Attempt to resolve to an existing race-details page by matching raceSlug + year
-      const candidates = [pr.raceSlug, season.raceId(pr.raceSlug), `${pr.raceSlug}-${(pr.raceDate || '').slice(0, 4)}`].filter(Boolean);
-      const match = candidates.find(c => raceIndex.has(c));
+      const match = resolveRace(pr, { gender, index: raceIndex })?.id;
       const href = match ? `../race-details/${match}.html` : null;
       const cell = `<div class="c first mono">${htmlEscape(fmtShortDate(pr.raceDate))}</div>
         <div class="c"><span class="name">${htmlEscape(pr.raceName || pr.raceSlug)}</span></div>
@@ -135,14 +134,14 @@ function renderRaceProgram(rider, raceData) {
 
 function generateRiderDetailsHTML(rider, raceData, cfg) {
   const built = season.today();
-  const flag = NATIONALITY_FLAGS[rider.nationalityCode] || NATIONALITY_FLAGS.XX;
+  const flag = flagFor(rider);
   const placeholder = riderPlaceholder(rider.name);
   const specialties = (rider.specialties || []).map(s => SPECIALTY_LABELS[s] || s);
   const age = computeAge(rider.dateOfBirth);
   const { surname, given } = parseRiderName(rider.name);
   const display = `${given} ${surname}`.trim();
 
-  const programHtml = renderRaceProgram(rider, raceData);
+  const programHtml = renderRaceProgram(rider, raceData, cfg.gender);
   const programCount = rider.raceProgram?.status === 'announced' ? (rider.raceProgram?.races?.length || 0) : 0;
 
   return `<!doctype html>
@@ -246,7 +245,7 @@ ${archiveBanner(1)}  <div class="rainbow thick"></div>
       <div>
         <div class="tag">
           <span>${flag} ${htmlEscape(rider.nationality || '')}</span>
-          <span${rider.isOutsider ? ' style="color:var(--signal);font-weight:600"' : ''}>${rider.isOutsider ? '✦ Outsider' : `UCI #${rider.ranking || '—'}`}</span>
+          <span${rider.isOutsider ? ' style="color:var(--signal);font-weight:600"' : ''}>${rider.isOutsider ? '✦ Outsider' : `PCS #${rider.ranking || '—'}`}</span>
           ${age ? `<span>Age ${age}</span>` : ''}
         </div>
         <h1>${htmlEscape(given)}<span class="em">${htmlEscape(surname)}</span></h1>
@@ -259,7 +258,7 @@ ${archiveBanner(1)}  <div class="rainbow thick"></div>
       <aside>
         ${rider.isOutsider
           ? `<div class="stat"><span class="k">Status</span><span class="v sm" style="color:var(--signal)">✦ Outsider</span></div>`
-          : `<div class="stat"><span class="k">UCI Rank</span><span class="v">${rider.ranking || '—'}</span></div>`}
+          : `<div class="stat"><span class="k">PCS Rank</span><span class="v">${rider.ranking || '—'}</span></div>`}
         <div class="stat"><span class="k">Points</span><span class="v mono">${rider.points || '—'}</span></div>
         <div class="stat"><span class="k">Team</span><span class="v sm">${htmlEscape(rider.team || 'TBD')}</span></div>
         <div class="stat"><span class="k">${season.year} Races</span><span class="v">${programCount || '—'}</span></div>
@@ -329,6 +328,28 @@ function generateAllRiderDetailsPages(gender = 'men') {
     }
   }
   console.log(`✓ generated ${n} ${gender} rider pages${outsiderCount ? ` + ${outsiderCount} outsiders` : ''} in ${season.rel(cfg.outputDir)}/`);
+
+  // Live season only: remove pages that no longer belong to a rider.
+  if (!season.isArchive) {
+    const removed = pruneOrphanRiderPages(gender);
+    if (removed.length) {
+      console.log(`✓ removed ${removed.length} orphan ${gender} rider page(s) (no longer in the rider tables): ${removed.join(', ')}`);
+    }
+    // Kept because the rider is in the cyclocross table, but this generator does
+    // not write cyclocross-only riders — say so rather than leave it silently stale.
+    const unbuilt = findUnbuiltRiderPages(gender);
+    if (unbuilt.length) {
+      console.log(`⚠ ${unbuilt.length} ${gender} rider page(s) belong to a cyclocross-table rider and were NOT regenerated: ${unbuilt.join(', ')}`);
+    }
+  }
+}
+
+/** Delete the orphans (live season only — an archive is frozen). Returns the removed file names. */
+function pruneOrphanRiderPages(gender = 'men') {
+  if (season.isArchive) return [];
+  const orphans = findOrphanRiderPages(gender);
+  for (const name of orphans) fs.rmSync(path.join(GENDER_CFG[gender].outputDir, name));
+  return orphans;
 }
 
 const args = process.argv.slice(2);
@@ -365,4 +386,4 @@ Usage:
   console.log('No arguments provided. Use --help.');
 }
 
-export { generateRiderDetailsHTML, generateRiderDetailsPage, generateAllRiderDetailsPages };
+export { generateRiderDetailsHTML, generateRiderDetailsPage, generateAllRiderDetailsPages, pruneOrphanRiderPages };

@@ -8,6 +8,7 @@ import fs from 'fs';
 import season from './lib/season.js';
 import { riderPlaceholder, archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { shortRiderName } from './lib/display-utils.js';
+import { flagFor } from './lib/nationality.js';
 
 const SPECIALTY_LABELS = {
   'climber': 'Climber',
@@ -17,14 +18,6 @@ const SPECIALTY_LABELS = {
   'time-trialist': 'Time Trial',
   'one-day': 'Classics',
   'rouleur': 'Rouleur',
-};
-
-const NATIONALITY_FLAGS = {
-  SL: '🇸🇮', SI: '🇸🇮', DE: '🇩🇪', DK: '🇩🇰', BE: '🇧🇪', NL: '🇳🇱', NE: '🇳🇱',
-  FR: '🇫🇷', IT: '🇮🇹', ES: '🇪🇸', GB: '🇬🇧', UK: '🇬🇧', US: '🇺🇸', AU: '🇦🇺',
-  CO: '🇨🇴', PT: '🇵🇹', PO: '🇵🇹', MX: '🇲🇽', ME: '🇲🇽', AT: '🇦🇹', NO: '🇳🇴',
-  PL: '🇵🇱', CH: '🇨🇭', SW: '🇨🇭', IE: '🇮🇪', CA: '🇨🇦', NZ: '🇳🇿', CZ: '🇨🇿',
-  XX: '🏳️',
 };
 
 function htmlEscape(s) {
@@ -45,7 +38,9 @@ const formatSurnameFirst = shortRiderName;
 function buildRidersIndex(riders, opts = {}) {
   const {
     pageTitle = 'Men\'s Riders',
-    pageEyebrow = 'UCI Men\'s World Tour Ranking',
+    // The numbers on this page are ProCyclingStats ranking positions, not the UCI
+    // World Ranking (the two differ for most riders) — label them as what they are.
+    pageEyebrow = 'ProCyclingStats Men\'s Ranking',
     docCode = `NSC/RID/${season.yy}`,
     gender = 'men',
     navOn = 'men',
@@ -61,7 +56,7 @@ function buildRidersIndex(riders, opts = {}) {
     : built;
 
   const riderRows = riders.map((r, i) => {
-    const flag = NATIONALITY_FLAGS[r.nationalityCode] || NATIONALITY_FLAGS.XX;
+    const flag = flagFor(r);
     const placeholder = riderPlaceholder(r.name);
     const specialtyTags = (r.specialties || []).slice(0, 3).map(s => (SPECIALTY_LABELS[s] || s).toUpperCase()).join(' · ');
     const specialtyData = (r.specialties || []).join(' ');
@@ -92,7 +87,7 @@ function buildRidersIndex(riders, opts = {}) {
     <div class="rc-num">№ ${r.num}</div>
     <div class="rc-photo">${r.placeholder}</div>
     <div class="rc-body">
-      <div class="rc-rank mono">UCI #${r.rank}</div>
+      <div class="rc-rank mono">PCS #${r.rank}</div>
       <div class="rc-name">${r.name}</div>
       <div class="rc-team mono">${r.team}</div>
       <div class="rc-tags mono">${r.specialtyTags || ''}</div>
@@ -102,7 +97,7 @@ function buildRidersIndex(riders, opts = {}) {
   </div>`).join('');
 
   const outsiderRows = (outsiders || []).map((r, i) => {
-    const flag = NATIONALITY_FLAGS[r.nationalityCode] || NATIONALITY_FLAGS.XX;
+    const flag = flagFor(r);
     const placeholder = riderPlaceholder(r.name);
     const specialtyTags = (r.specialties || []).slice(0, 3).map(s => (SPECIALTY_LABELS[s] || s).toUpperCase()).join(' · ');
     const programCount = r.raceProgram?.status === 'announced' ? (r.raceProgram?.races?.length || 0) : 0;
@@ -229,7 +224,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
       <div>
         <div class="eyebrow">${htmlEscape(pageEyebrow)} · ${season.year}</div>
         <h1>${htmlEscape(pageTitle.split(' ')[0])}<br/><span class="em">${htmlEscape(pageTitle.split(' ').slice(1).join(' '))}</span></h1>
-        <p class="lead">Top ${riders.length} riders by UCI ranking. Click through for each rider's announced race program.</p>
+        <p class="lead">${riders.length} riders, in ProCyclingStats (PCS) ranking order — the highest-ranked riders racing this season. Click through for each rider's announced race program.</p>
       </div>
       <aside>
         <div class="stat"><span class="k">Riders on file</span><span class="v">${riders.length}</span></div>

@@ -18,6 +18,7 @@
 import fs from 'fs';
 import path from 'path';
 import season from './lib/season.js';
+import { flagFor } from './lib/nationality.js';
 import { hasRiderSeasonPage } from './lib/results-index.js';
 import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 
@@ -48,13 +49,9 @@ function findRider(id) {
   return ALL_TRACKED.find(r => r.id === id) || null;
 }
 
-function nationalityFlag(code) {
-  const flags = { SL: '🇸🇮', SI: '🇸🇮', DE: '🇩🇪', DK: '🇩🇰', BE: '🇧🇪', NL: '🇳🇱', NE: '🇳🇱',
-    FR: '🇫🇷', IT: '🇮🇹', ES: '🇪🇸', GB: '🇬🇧', UK: '🇬🇧', US: '🇺🇸', AU: '🇦🇺', CO: '🇨🇴',
-    PT: '🇵🇹', PO: '🇵🇹', MX: '🇲🇽', ME: '🇲🇽', AT: '🇦🇹', NO: '🇳🇴', PL: '🇵🇱', CH: '🇨🇭',
-    SW: '🇨🇭', IE: '🇮🇪', CA: '🇨🇦', NZ: '🇳🇿', CZ: '🇨🇿', ER: '🇪🇷' };
-  return flags[code] || '🏳️';
-}
+// Flag from the nationality NAME (lib/nationality.js) — never from a two-letter
+// prefix of a PCS nation slug, which is how Denmark once got Germany's flag.
+const nationalityFlag = rider => flagFor(rider);
 
 function langFlag(lang) {
   return { en: '🇬🇧', fr: '🇫🇷', nl: '🇳🇱', it: '🇮🇹', es: '🇪🇸', de: '🇩🇪' }[lang] || '🌐';
@@ -349,7 +346,7 @@ ${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
       <div class="r-perfs">
         ${result.riderPerformances.map(p => {
           const r = findRider(p.riderId);
-          const flag = r ? nationalityFlag(r.nationalityCode) : '🏳️';
+          const flag = r ? nationalityFlag(r) : '🏳️';
           const status = statusBadge(p);
           const riderLink = r ? `../rider/${r.slug || r.id}.html` : '#';
           return `<article class="r-perf">

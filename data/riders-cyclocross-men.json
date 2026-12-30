@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T07:18:22.162Z",
+  "lastUpdated": "2026-12-30T08:08:32.480Z",
   "riders": [
     {
       "id": "michael-vanthourenhout-cx",
@@ -34,7 +34,7 @@
       "id": "tibor-del-grosso-cx",
       "slug": "tibor-del-grosso",
       "name": "DEL GROSSO Tibor",
-      "team": "Alpecin - Premier Tech",
+      "team": "Alpecin-Premier Tech",
       "ranking": 2,
       "points": 1988,
       "nationality": "Netherlands",
@@ -75,7 +75,7 @@
             "raceClass": "CX.WC"
           },
           {
-            "raceName": "UCI Cyclocross World Championships - Men Elite",
+            "raceName": "UCI Cyclocross World Championships",
             "raceSlug": "cx-world-championships-2027-men",
             "raceDate": "2027-01-31",
             "raceClass": "CX.WCh"
@@ -122,10 +122,17 @@
             "raceClass": "CX.WC"
           },
           {
-            "raceName": "UCI Cyclocross World Championships - Men Elite",
+            "raceName": "UCI Cyclocross World Championships",
             "raceSlug": "cx-world-championships-2027-men",
             "raceDate": "2027-01-31",
             "raceClass": "CX.WCh"
+          }
+        ],
+        "excluded": [
+          {
+            "raceSlug": "cx-world-cup-hamme-2027-men",
+            "raceDate": "2027-01-23",
+            "reason": "marked doubtful (\"?\") in his published programme"
           }
         ]
       }
@@ -134,7 +141,7 @@
       "id": "mathieu-van-der-poel-cx",
       "slug": "mathieu-van-der-poel",
       "name": "VAN DER POEL Mathieu",
-      "team": "Alpecin - Premier Tech",
+      "team": "Alpecin-Premier Tech",
       "ranking": 4,
       "points": 1920,
       "nationality": "Netherlands",
@@ -165,10 +172,17 @@
             "raceClass": "CX.WC"
           },
           {
-            "raceName": "UCI Cyclocross World Championships - Men Elite",
+            "raceName": "UCI Cyclocross World Championships",
             "raceSlug": "cx-world-championships-2027-men",
             "raceDate": "2027-01-31",
             "raceClass": "CX.WCh"
+          }
+        ],
+        "excluded": [
+          {
+            "raceSlug": "cx-world-cup-hamme-2027-men",
+            "raceDate": "2027-01-23",
+            "reason": "to be confirmed (Belga: \"encore à confirmer\")"
           }
         ]
       }

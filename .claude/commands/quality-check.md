@@ -169,7 +169,7 @@ console.log('  Stage URLs:', stats.stageUrlsFilled + '/' + stats.stageTotalCount
 If `--fix` flag is set, attempt automatic fixes:
 
 1. **Missing terrain/rating**: Run `node scripts/tag-races.js`
-2. **Missing riders**: Run `node populate-race-riders.js && node scripts/populate-riders-women.js`
+2. **Missing riders**: Run `node populate-race-riders.js` (one run covers men, women and cyclocross)
 3. **Root FloBikes URLs**: Search for deep links and update
 
 After fixes, re-run the quality check to verify improvements.

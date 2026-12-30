@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T08:07:57.021Z",
+  "lastUpdated": "2026-12-30T08:37:07.688Z",
   "event": {
     "name": "UCI Elite Cycling Calendar 2027",
     "location": "Worldwide",
@@ -27,30 +27,114 @@
       "discipline": "cyclocross",
       "topRiders": [
         {
-          "id": "mathieu-van-der-poel",
-          "name": "VAN DER POEL Mathieu",
-          "team": "Alpecin-Premier Tech",
-          "ranking": 10,
-          "nationality": "Netherlands",
-          "nationalityCode": "NE",
-          "specialties": [
-            "one-day",
-            "puncheur",
-            "sprinter"
-          ]
-        },
-        {
-          "id": "wout-van-aert",
-          "name": "VAN AERT Wout",
-          "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 11,
+          "id": "michael-vanthourenhout-cx",
+          "name": "VANTHOURENHOUT Michael",
+          "team": "Skylux - Altez Industriebouw",
+          "ranking": 1,
           "nationality": "Belgium",
           "nationalityCode": "BE",
           "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "tibor-del-grosso-cx",
+          "name": "DEL GROSSO Tibor",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "thibau-nys-cx",
+          "name": "NYS Thibau",
+          "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+          "ranking": 3,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "mathieu-van-der-poel-cx",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 4,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist",
             "one-day",
-            "puncheur",
-            "time-trialist"
-          ]
+            "puncheur"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "joran-wyseure-cx",
+          "name": "WYSEURE Joran",
+          "team": "Crelan - Corendon",
+          "ranking": 5,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "gerben-kuypers-cx",
+          "name": "KUYPERS Gerben",
+          "team": "Skylux - Altez Industriebouw",
+          "ranking": 6,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "felipe-orts-cx",
+          "name": "ORTS Felipe",
+          "team": "Euskaltel - Euskadi",
+          "ranking": 7,
+          "nationality": "Spain",
+          "nationalityCode": "ES",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "joris-nieuwenhuis-cx",
+          "name": "NIEUWENHUIS Joris",
+          "team": "Heizomat - Cube",
+          "ranking": 8,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "jente-michels-cx",
+          "name": "MICHELS Jente",
+          "team": "Alpecin-Premier Tech Development Team",
+          "ranking": 10,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ],
       "broadcast": {
@@ -248,6 +332,131 @@
         {
           "kind": "broadcast",
           "text": "US and Canadian viewers: this round is listed on FloBikes, but its event page had not been published when this page was written, so no link is shown yet. UK and Australian links go to the broadcaster landing pages until event pages appear."
+        }
+      ],
+      "topRiders": [
+        {
+          "id": "lucinda-brand-cx",
+          "name": "BRAND Lucinda",
+          "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+          "ranking": 1,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist",
+            "one-day",
+            "time-trialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "ceylin-del-carmen-alvarado-cx",
+          "name": "ALVARADO Ceylin del Carmen",
+          "team": "Fenix-Premier Tech",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "manon-bakker-cx",
+          "name": "BAKKER Manon",
+          "team": "Independent",
+          "ranking": 3,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "sara-casasola-cx",
+          "name": "CASASOLA Sara",
+          "team": "Crelan - Corendon",
+          "ranking": 4,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "marie-schreiber-cx",
+          "name": "SCHREIBER Marie",
+          "team": "Team SD Worx - Protime",
+          "ranking": 5,
+          "nationality": "Luxembourg",
+          "nationalityCode": "LU",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "amandine-fouquenet-cx",
+          "name": "FOUQUENET Amandine",
+          "team": "Skylux - Altez Industriebouw",
+          "ranking": 6,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "inge-van-der-heijden-cx",
+          "name": "VAN DER HEIJDEN Inge",
+          "team": "Crelan - Corendon",
+          "ranking": 7,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "aniek-van-alphen-cx",
+          "name": "VAN ALPHEN Aniek",
+          "team": "777tv CX Team",
+          "ranking": 8,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "kristyna-zemanova-cx",
+          "name": "ZEMANOVÁ Kristýna",
+          "team": "Crelan - Corendon",
+          "ranking": 9,
+          "nationality": "Czech Republic",
+          "nationalityCode": "CZ",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "zoe-backstedt-cx",
+          "name": "BACKSTEDT Zoe",
+          "team": "CANYON//SRAM Scalable Capital",
+          "ranking": 10,
+          "nationality": "Great Britain",
+          "nationalityCode": "GB",
+          "specialties": [
+            "cx-specialist",
+            "time-trialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ]
     },
@@ -568,6 +777,32 @@
           "kind": "broadcast",
           "text": "US and Canadian viewers: FloBikes is the listed World Cup carrier, but its schedule does not cover every round and no event page for this one had been published when this page was written, so no link is shown yet. UK and Australian links go to the broadcaster landing pages until event pages appear."
         }
+      ],
+      "topRiders": [
+        {
+          "id": "tibor-del-grosso-cx",
+          "name": "DEL GROSSO Tibor",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "thibau-nys-cx",
+          "name": "NYS Thibau",
+          "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+          "ranking": 3,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        }
       ]
     },
     {
@@ -667,6 +902,33 @@
           "kind": "future",
           "text": "The course is confirmed by the organiser as unchanged apart from reinforced sand pits. The entry list is published in race week; only riders whose teams have announced Benidorm on their programme are named here, and the page will be updated when the start list is out."
         }
+      ],
+      "topRiders": [
+        {
+          "id": "marie-schreiber-cx",
+          "name": "SCHREIBER Marie",
+          "team": "Team SD Worx - Protime",
+          "ranking": 5,
+          "nationality": "Luxembourg",
+          "nationalityCode": "LU",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "zoe-backstedt-cx",
+          "name": "BACKSTEDT Zoe",
+          "team": "CANYON//SRAM Scalable Capital",
+          "ranking": 10,
+          "nationality": "Great Britain",
+          "nationalityCode": "GB",
+          "specialties": [
+            "cx-specialist",
+            "time-trialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        }
       ]
     },
     {
@@ -740,7 +1002,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 14,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "puncheur",
             "climber",
@@ -753,7 +1015,7 @@
           "team": "Red Bull - BORA - hansgrohe",
           "ranking": 23,
           "nationality": "New Zealand",
-          "nationalityCode": "NE",
+          "nationalityCode": "NZ",
           "specialties": [
             "one-day",
             "puncheur"
@@ -765,7 +1027,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -776,7 +1038,7 @@
           "team": "Lidl - Trek",
           "ranking": 40,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "one-day",
             "puncheur",
@@ -787,9 +1049,9 @@
           "id": "oscar-onley",
           "name": "ONLEY Oscar",
           "team": "Netcompany INEOS Cycling Team",
-          "ranking": 50,
+          "ranking": 51,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "gc-contender",
             "climber",
@@ -1401,7 +1663,7 @@
           "team": "UAE Team L'IMAD",
           "ranking": 46,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender"
@@ -1698,30 +1960,16 @@
       "discipline": "cyclocross",
       "topRiders": [
         {
-          "id": "mathieu-van-der-poel",
-          "name": "VAN DER POEL Mathieu",
+          "id": "tibor-del-grosso-cx",
+          "name": "DEL GROSSO Tibor",
           "team": "Alpecin-Premier Tech",
-          "ranking": 10,
+          "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
-            "one-day",
-            "puncheur",
-            "sprinter"
-          ]
-        },
-        {
-          "id": "wout-van-aert",
-          "name": "VAN AERT Wout",
-          "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 11,
-          "nationality": "Belgium",
-          "nationalityCode": "BE",
-          "specialties": [
-            "one-day",
-            "puncheur",
-            "time-trialist"
-          ]
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ],
       "broadcast": {
@@ -1911,6 +2159,33 @@
         {
           "kind": "future",
           "text": "The official course map is published, but lap length, lap count and the entry list are not. This page will be updated when the startlist is released."
+        }
+      ],
+      "topRiders": [
+        {
+          "id": "marie-schreiber-cx",
+          "name": "SCHREIBER Marie",
+          "team": "Team SD Worx - Protime",
+          "ranking": 5,
+          "nationality": "Luxembourg",
+          "nationalityCode": "LU",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "zoe-backstedt-cx",
+          "name": "BACKSTEDT Zoe",
+          "team": "CANYON//SRAM Scalable Capital",
+          "ranking": 10,
+          "nationality": "Great Britain",
+          "nationalityCode": "GB",
+          "specialties": [
+            "cx-specialist",
+            "time-trialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ]
     },
@@ -2468,17 +2743,42 @@
       "discipline": "cyclocross",
       "topRiders": [
         {
-          "id": "mathieu-van-der-poel",
+          "id": "tibor-del-grosso-cx",
+          "name": "DEL GROSSO Tibor",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "thibau-nys-cx",
+          "name": "NYS Thibau",
+          "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+          "ranking": 3,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "mathieu-van-der-poel-cx",
           "name": "VAN DER POEL Mathieu",
           "team": "Alpecin-Premier Tech",
-          "ranking": 10,
+          "ranking": 4,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
+            "cx-specialist",
             "one-day",
-            "puncheur",
-            "sprinter"
-          ]
+            "puncheur"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ],
       "broadcast": {
@@ -2668,6 +2968,33 @@
         {
           "kind": "broadcast",
           "text": "US and Canada: FloBikes is the listed carrier for the January World Cup rounds, but its published schedule may not cover every round and no event page for Hoogerheide was available when this page was written, so no link is shown. It will be added once the event page is published."
+        }
+      ],
+      "topRiders": [
+        {
+          "id": "marie-schreiber-cx",
+          "name": "SCHREIBER Marie",
+          "team": "Team SD Worx - Protime",
+          "ranking": 5,
+          "nationality": "Luxembourg",
+          "nationalityCode": "LU",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "zoe-backstedt-cx",
+          "name": "BACKSTEDT Zoe",
+          "team": "CANYON//SRAM Scalable Capital",
+          "ranking": 10,
+          "nationality": "Great Britain",
+          "nationalityCode": "GB",
+          "specialties": [
+            "cx-specialist",
+            "time-trialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ]
     },
@@ -3479,7 +3806,7 @@
           "team": "UAE Team L'IMAD",
           "ranking": 46,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender"
@@ -3719,7 +4046,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -4087,7 +4414,7 @@
           "team": "UAE Team L'IMAD",
           "ranking": 46,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender"
@@ -4275,6 +4602,33 @@
           "kind": "broadcast",
           "text": "Only a UK broadcaster can be listed so far. US, Canadian and Australian carriers for these championships have not been announced."
         }
+      ],
+      "topRiders": [
+        {
+          "id": "marie-schreiber-cx",
+          "name": "SCHREIBER Marie",
+          "team": "Team SD Worx - Protime",
+          "ranking": 5,
+          "nationality": "Luxembourg",
+          "nationalityCode": "LU",
+          "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "zoe-backstedt-cx",
+          "name": "BACKSTEDT Zoe",
+          "team": "CANYON//SRAM Scalable Capital",
+          "ranking": 10,
+          "nationality": "Great Britain",
+          "nationalityCode": "GB",
+          "specialties": [
+            "cx-specialist",
+            "time-trialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        }
       ]
     },
     {
@@ -4427,7 +4781,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -4528,30 +4882,42 @@
       "discipline": "cyclocross",
       "topRiders": [
         {
-          "id": "mathieu-van-der-poel",
-          "name": "VAN DER POEL Mathieu",
+          "id": "tibor-del-grosso-cx",
+          "name": "DEL GROSSO Tibor",
           "team": "Alpecin-Premier Tech",
-          "ranking": 10,
+          "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
-            "one-day",
-            "puncheur",
-            "sprinter"
-          ]
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
         },
         {
-          "id": "wout-van-aert",
-          "name": "VAN AERT Wout",
-          "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 11,
+          "id": "thibau-nys-cx",
+          "name": "NYS Thibau",
+          "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+          "ranking": 3,
           "nationality": "Belgium",
           "nationalityCode": "BE",
           "specialties": [
+            "cx-specialist"
+          ],
+          "rankingSystem": "uci-cyclocross"
+        },
+        {
+          "id": "mathieu-van-der-poel-cx",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 4,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cx-specialist",
             "one-day",
-            "puncheur",
-            "time-trialist"
-          ]
+            "puncheur"
+          ],
+          "rankingSystem": "uci-cyclocross"
         }
       ],
       "broadcast": {
@@ -4824,7 +5190,7 @@
           "team": "XDS Astana Team",
           "ranking": 39,
           "nationality": "Uruguay",
-          "nationalityCode": "UR",
+          "nationalityCode": "UY",
           "specialties": []
         }
       ],
@@ -5183,7 +5549,7 @@
           "team": "XDS Astana Team",
           "ranking": 39,
           "nationality": "Uruguay",
-          "nationalityCode": "UR",
+          "nationalityCode": "UY",
           "specialties": []
         }
       ],
@@ -5446,7 +5812,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -5761,7 +6127,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -5770,10 +6136,10 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
@@ -5797,7 +6163,7 @@
           "team": "UAE Team L'IMAD",
           "ranking": 46,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender"
@@ -5948,7 +6314,7 @@
           "team": "Red Bull - BORA - hansgrohe",
           "ranking": 22,
           "nationality": "Germany",
-          "nationalityCode": "GE",
+          "nationalityCode": "DE",
           "specialties": [
             "gc-contender",
             "climber"
@@ -5960,7 +6326,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -6238,9 +6604,9 @@
           "id": "sepp-kuss",
           "name": "KUSS Sepp",
           "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 44,
+          "ranking": 45,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "climber",
             "gc-contender"
@@ -6346,7 +6712,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -6598,7 +6964,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -6609,7 +6975,7 @@
           "id": "milan-fretin",
           "name": "FRETIN Milan",
           "team": "Cofidis",
-          "ranking": 48,
+          "ranking": 49,
           "nationality": "Belgium",
           "nationalityCode": "BE",
           "specialties": [
@@ -6710,7 +7076,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -6865,7 +7231,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -6878,7 +7244,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -6903,7 +7269,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -6914,7 +7280,7 @@
           "id": "mathys-rondel",
           "name": "RONDEL Mathys",
           "team": "Tudor Pro Cycling Team",
-          "ranking": 45,
+          "ranking": 46,
           "nationality": "France",
           "nationalityCode": "FR",
           "specialties": []
@@ -7073,7 +7439,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -7086,7 +7452,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -7217,7 +7583,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -7243,7 +7609,7 @@
           "team": "Red Bull - BORA - hansgrohe",
           "ranking": 22,
           "nationality": "Germany",
-          "nationalityCode": "GE",
+          "nationalityCode": "DE",
           "specialties": [
             "gc-contender",
             "climber"
@@ -8272,7 +8638,7 @@
           "team": "XDS Astana Team",
           "ranking": 39,
           "nationality": "Uruguay",
-          "nationalityCode": "UR",
+          "nationalityCode": "UY",
           "specialties": []
         }
       ],
@@ -8349,7 +8715,7 @@
           "team": "Lidl - Trek",
           "ranking": 17,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -8375,7 +8741,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 28,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "climber",
@@ -8482,7 +8848,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -8507,7 +8873,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -8640,7 +9006,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -8652,7 +9018,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -8816,7 +9182,7 @@
           "team": "Lidl - Trek",
           "ranking": 17,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -8842,7 +9208,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 28,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "climber",
@@ -9014,7 +9380,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -9039,7 +9405,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -9716,7 +10082,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -9729,7 +10095,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -9754,7 +10120,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -9780,7 +10146,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -9971,7 +10337,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -9993,13 +10359,26 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
+          ]
+        },
+        {
+          "id": "puck-pieterse",
+          "name": "PIETERSE Puck",
+          "team": "Fenix-Premier Tech",
+          "ranking": 17,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cyclocross",
+            "all-rounder",
+            "classics"
           ]
         },
         {
@@ -10347,7 +10726,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -10360,7 +10739,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 28,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "climber",
@@ -10995,7 +11374,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -11020,7 +11399,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 7,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -11059,7 +11438,7 @@
           "team": "Lidl - Trek",
           "ranking": 17,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -11072,7 +11451,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -11110,7 +11489,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -11123,7 +11502,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -11136,7 +11515,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -11691,7 +12070,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -11713,10 +12092,10 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
@@ -11811,7 +12190,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -12303,7 +12682,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -12316,7 +12695,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -12342,7 +12721,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -12355,7 +12734,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 28,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "climber",
@@ -12368,7 +12747,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -12381,7 +12760,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -12392,7 +12771,7 @@
           "team": "XDS Astana Team",
           "ranking": 39,
           "nationality": "Uruguay",
-          "nationalityCode": "UR",
+          "nationalityCode": "UY",
           "specialties": []
         },
         {
@@ -12539,7 +12918,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -12561,10 +12940,10 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
@@ -13043,7 +13422,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -13056,7 +13435,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -13069,7 +13448,7 @@
           "team": "Lidl - Trek",
           "ranking": 15,
           "nationality": "Austria",
-          "nationalityCode": "AU",
+          "nationalityCode": "AT",
           "specialties": [
             "climber",
             "gc-contender"
@@ -13093,7 +13472,7 @@
           "team": "Red Bull - BORA - hansgrohe",
           "ranking": 22,
           "nationality": "Germany",
-          "nationalityCode": "GE",
+          "nationalityCode": "DE",
           "specialties": [
             "gc-contender",
             "climber"
@@ -13117,7 +13496,7 @@
           "team": "Movistar Team",
           "ranking": 29,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -13130,7 +13509,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -13141,9 +13520,9 @@
           "id": "sepp-kuss",
           "name": "KUSS Sepp",
           "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 44,
+          "ranking": 45,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "climber",
             "gc-contender"
@@ -13153,7 +13532,7 @@
           "id": "mathys-rondel",
           "name": "RONDEL Mathys",
           "team": "Tudor Pro Cycling Team",
-          "ranking": 45,
+          "ranking": 46,
           "nationality": "France",
           "nationalityCode": "FR",
           "specialties": []
@@ -13644,7 +14023,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -13736,7 +14115,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -13749,7 +14128,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -13762,7 +14141,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -13894,7 +14273,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -13907,7 +14286,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -13932,7 +14311,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -13945,7 +14324,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -14059,7 +14438,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -14619,7 +14998,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -14632,7 +15011,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -14645,7 +15024,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -14814,7 +15193,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -15104,7 +15483,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -15130,7 +15509,7 @@
           "team": "Alpecin-Premier Tech",
           "ranking": 10,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "one-day",
             "puncheur",
@@ -15156,7 +15535,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -15169,7 +15548,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -15296,7 +15675,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -15308,7 +15687,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -15338,6 +15717,19 @@
             "classics",
             "sprinter",
             "all-rounder"
+          ]
+        },
+        {
+          "id": "puck-pieterse",
+          "name": "PIETERSE Puck",
+          "team": "Fenix-Premier Tech",
+          "ranking": 17,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cyclocross",
+            "all-rounder",
+            "classics"
           ]
         },
         {
@@ -15472,7 +15864,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 7,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -15485,7 +15877,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -16086,7 +16478,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -16099,7 +16491,7 @@
           "team": "Alpecin-Premier Tech",
           "ranking": 10,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "one-day",
             "puncheur",
@@ -16125,7 +16517,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -16150,7 +16542,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -16163,7 +16555,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -16436,7 +16828,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -16703,7 +17095,7 @@
           "team": "Lidl - Trek",
           "ranking": 17,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -17210,7 +17602,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -17248,7 +17640,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -17273,7 +17665,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 14,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "puncheur",
             "climber",
@@ -17286,7 +17678,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -17414,7 +17806,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -17426,7 +17818,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -17448,13 +17840,26 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
           ]
         },
         {
@@ -17463,7 +17868,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 19,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "climber",
             "gc-contender",
@@ -17960,7 +18365,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -17985,7 +18390,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -18010,7 +18415,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 14,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "puncheur",
             "climber",
@@ -18023,7 +18428,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -18062,7 +18467,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -18189,7 +18594,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -18211,13 +18616,26 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
+          ]
+        },
+        {
+          "id": "puck-pieterse",
+          "name": "PIETERSE Puck",
+          "team": "Fenix-Premier Tech",
+          "ranking": 17,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cyclocross",
+            "all-rounder",
+            "classics"
           ]
         },
         {
@@ -18226,7 +18644,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 19,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "climber",
             "gc-contender",
@@ -18712,7 +19130,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -18750,7 +19168,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -18775,7 +19193,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -18826,7 +19244,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -18991,7 +19409,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -19013,13 +19431,26 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
+          ]
+        },
+        {
+          "id": "puck-pieterse",
+          "name": "PIETERSE Puck",
+          "team": "Fenix-Premier Tech",
+          "ranking": 17,
+          "nationality": "Netherlands",
+          "nationalityCode": "NL",
+          "specialties": [
+            "cyclocross",
+            "all-rounder",
+            "classics"
           ]
         },
         {
@@ -19028,7 +19459,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 19,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "climber",
             "gc-contender",
@@ -19604,7 +20035,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 7,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -19617,7 +20048,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -20837,7 +21268,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -20875,7 +21306,7 @@
           "team": "Lidl - Trek",
           "ranking": 15,
           "nationality": "Austria",
-          "nationalityCode": "AU",
+          "nationalityCode": "AT",
           "specialties": [
             "climber",
             "gc-contender"
@@ -20887,7 +21318,7 @@
           "team": "Lidl - Trek",
           "ranking": 17,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -20925,7 +21356,7 @@
           "team": "Red Bull - BORA - hansgrohe",
           "ranking": 22,
           "nationality": "Germany",
-          "nationalityCode": "GE",
+          "nationalityCode": "DE",
           "specialties": [
             "gc-contender",
             "climber"
@@ -20950,7 +21381,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -20963,7 +21394,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 27,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -20976,7 +21407,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 28,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "climber",
@@ -20989,7 +21420,7 @@
           "team": "Movistar Team",
           "ranking": 29,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -21002,16 +21433,16 @@
           "team": "XDS Astana Team",
           "ranking": 39,
           "nationality": "Uruguay",
-          "nationalityCode": "UR",
+          "nationalityCode": "UY",
           "specialties": []
         },
         {
           "id": "sepp-kuss",
           "name": "KUSS Sepp",
           "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 44,
+          "ranking": 45,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "climber",
             "gc-contender"
@@ -21021,7 +21452,7 @@
           "id": "mathys-rondel",
           "name": "RONDEL Mathys",
           "team": "Tudor Pro Cycling Team",
-          "ranking": 45,
+          "ranking": 46,
           "nationality": "France",
           "nationalityCode": "FR",
           "specialties": []
@@ -24447,7 +24878,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -24459,7 +24890,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -24481,10 +24912,10 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
@@ -24509,7 +24940,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 19,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "climber",
             "gc-contender",
@@ -25937,7 +26368,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -26743,7 +27174,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -26889,7 +27320,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -26914,7 +27345,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -26927,7 +27358,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 7,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -27225,7 +27656,7 @@
           "id": "mathys-rondel",
           "name": "RONDEL Mathys",
           "team": "Tudor Pro Cycling Team",
-          "ranking": 45,
+          "ranking": 46,
           "nationality": "France",
           "nationalityCode": "FR",
           "specialties": []
@@ -27943,7 +28374,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -27981,7 +28412,7 @@
           "team": "Pinarello-Q36.5 Pro Cycling Team",
           "ranking": 5,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "one-day",
             "climber",
@@ -27994,7 +28425,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 7,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -28020,7 +28451,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -28045,7 +28476,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -28070,7 +28501,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -28095,7 +28526,7 @@
           "team": "Decathlon CMA CGM Team",
           "ranking": 33,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day",
@@ -28108,7 +28539,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 34,
           "nationality": "Great Britain",
-          "nationalityCode": "GR",
+          "nationalityCode": "GB",
           "specialties": [
             "puncheur"
           ]
@@ -28119,7 +28550,7 @@
           "team": "Lidl - Trek",
           "ranking": 40,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "one-day",
             "puncheur",
@@ -28143,18 +28574,18 @@
           "id": "marco-brenner",
           "name": "BRENNER Marco",
           "team": "Tudor Pro Cycling Team",
-          "ranking": 43,
+          "ranking": 44,
           "nationality": "Germany",
-          "nationalityCode": "GE",
+          "nationalityCode": "DE",
           "specialties": []
         },
         {
           "id": "sepp-kuss",
           "name": "KUSS Sepp",
           "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 44,
+          "ranking": 45,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "climber",
             "gc-contender"
@@ -28164,7 +28595,7 @@
           "id": "milan-fretin",
           "name": "FRETIN Milan",
           "team": "Cofidis",
-          "ranking": 48,
+          "ranking": 49,
           "nationality": "Belgium",
           "nationalityCode": "BE",
           "specialties": [
@@ -30776,7 +31207,7 @@
           "team": "Lidl - Trek",
           "ranking": 17,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "gc-contender",
             "climber",
@@ -30789,7 +31220,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -30913,7 +31344,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 2,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "sprinter",
             "one-day"
@@ -30925,7 +31356,7 @@
           "team": "Lidl - Trek",
           "ranking": 3,
           "nationality": "Poland",
-          "nationalityCode": "PO",
+          "nationalityCode": "PL",
           "specialties": [
             "climber",
             "gc-contender"
@@ -30947,10 +31378,10 @@
         {
           "id": "noemi-ruegg",
           "name": "RÜEGG Noemi",
-          "team": "EF Education-Oatly",
+          "team": "EF Education",
           "ranking": 9,
           "nationality": "Switzerland",
-          "nationalityCode": "SW",
+          "nationalityCode": "CH",
           "specialties": [
             "climber",
             "gc-contender"
@@ -30975,7 +31406,7 @@
           "team": "Fenix-Premier Tech",
           "ranking": 17,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "cyclocross",
             "all-rounder",
@@ -30988,7 +31419,7 @@
           "team": "Team SD Worx - Protime",
           "ranking": 19,
           "nationality": "Netherlands",
-          "nationalityCode": "NE",
+          "nationalityCode": "NL",
           "specialties": [
             "climber",
             "gc-contender",
@@ -32786,7 +33217,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -33119,7 +33550,7 @@
           "team": "Lidl - Trek",
           "ranking": 25,
           "nationality": "Denmark",
-          "nationalityCode": "DE",
+          "nationalityCode": "DK",
           "specialties": [
             "one-day",
             "puncheur",
@@ -33132,7 +33563,7 @@
           "team": "Lease a Bike Men's Pro Cycling Team",
           "ranking": 28,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "climber",
@@ -33889,21 +34320,7 @@
       ],
       "gender": "men",
       "discipline": "gravel",
-      "topRiders": [
-        {
-          "id": "wout-van-aert",
-          "name": "VAN AERT Wout",
-          "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 11,
-          "nationality": "Belgium",
-          "nationalityCode": "BE",
-          "specialties": [
-            "one-day",
-            "puncheur",
-            "time-trialist"
-          ]
-        }
-      ],
+      "topRiders": [],
       "broadcast": {
         "lastUpdated": "2026-12-30T00:00:00.000Z",
         "geos": {
@@ -34117,7 +34534,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 1,
           "nationality": "Slovenia",
-          "nationalityCode": "SL",
+          "nationalityCode": "SI",
           "specialties": [
             "climber",
             "one-day",
@@ -34772,44 +35189,6 @@
       "discipline": "road",
       "topRiders": [
         {
-          "id": "tadej-pogacar",
-          "name": "POGAČAR Tadej",
-          "team": "UAE Team Emirates - XRG",
-          "ranking": 1,
-          "nationality": "Slovenia",
-          "nationalityCode": "SL",
-          "specialties": [
-            "climber",
-            "one-day",
-            "gc-contender"
-          ]
-        },
-        {
-          "id": "wout-van-aert",
-          "name": "VAN AERT Wout",
-          "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 11,
-          "nationality": "Belgium",
-          "nationalityCode": "BE",
-          "specialties": [
-            "one-day",
-            "puncheur",
-            "time-trialist"
-          ]
-        },
-        {
-          "id": "felix-gall",
-          "name": "GALL Felix",
-          "team": "Lidl - Trek",
-          "ranking": 15,
-          "nationality": "Austria",
-          "nationalityCode": "AU",
-          "specialties": [
-            "climber",
-            "gc-contender"
-          ]
-        },
-        {
           "id": "davide-piganzoli",
           "name": "PIGANZOLI Davide",
           "team": "Lease a Bike Men's Pro Cycling Team",
@@ -34822,42 +35201,16 @@
           ]
         },
         {
-          "id": "matteo-jorgenson",
-          "name": "JORGENSON Matteo",
-          "team": "Lease a Bike Men's Pro Cycling Team",
-          "ranking": 28,
-          "nationality": "United States",
-          "nationalityCode": "UN",
-          "specialties": [
-            "gc-contender",
-            "climber",
-            "puncheur"
-          ]
-        },
-        {
           "id": "enric-mas",
           "name": "MAS Enric",
           "team": "Movistar Team",
           "ranking": 29,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
             "puncheur"
-          ]
-        },
-        {
-          "id": "juan-ayuso-pesquera",
-          "name": "AYUSO Juan",
-          "team": "Lidl - Trek",
-          "ranking": 30,
-          "nationality": "Spain",
-          "nationalityCode": "SP",
-          "specialties": [
-            "climber",
-            "gc-contender",
-            "one-day"
           ]
         }
       ],
@@ -35271,7 +35624,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -35757,7 +36110,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 19,
           "nationality": "United States",
-          "nationalityCode": "UN",
+          "nationalityCode": "US",
           "specialties": [
             "gc-contender",
             "time-trialist",
@@ -39243,7 +39596,7 @@
           "team": "UAE Team Emirates - XRG",
           "ranking": 3,
           "nationality": "Mexico",
-          "nationalityCode": "ME",
+          "nationalityCode": "MX",
           "specialties": [
             "one-day",
             "climber",
@@ -39269,7 +39622,7 @@
           "team": "Movistar Team",
           "ranking": 29,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -39282,7 +39635,7 @@
           "team": "Lidl - Trek",
           "ranking": 30,
           "nationality": "Spain",
-          "nationalityCode": "SP",
+          "nationalityCode": "ES",
           "specialties": [
             "climber",
             "gc-contender",
@@ -39293,7 +39646,7 @@
           "id": "mathys-rondel",
           "name": "RONDEL Mathys",
           "team": "Tudor Pro Cycling Team",
-          "ranking": 45,
+          "ranking": 46,
           "nationality": "France",
           "nationalityCode": "FR",
           "specialties": []

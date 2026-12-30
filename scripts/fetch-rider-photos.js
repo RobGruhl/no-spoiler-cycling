@@ -36,9 +36,11 @@ const DELAY_MS = 2000;
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 const ROSTERS = {
-  men:       { path: season.dataPath('riders.json'),       label: 'men',       supportsPrograms: true  },
-  women:     { path: season.dataPath('riders-women.json'), label: 'women',     supportsPrograms: true  },
-  outsiders: { path: season.dataPath('outsiders.json'),    label: 'outsiders', supportsPrograms: true  },
+  // `gender` = the peloton, which decides the race a PCS programme slug maps to
+  // (lib/race-slug-map.js).
+  men:       { path: season.dataPath('riders.json'),       label: 'men',       supportsPrograms: true, gender: 'men'   },
+  women:     { path: season.dataPath('riders-women.json'), label: 'women',     supportsPrograms: true, gender: 'women' },
+  outsiders: { path: season.dataPath('outsiders.json'),    label: 'outsiders', supportsPrograms: true, gender: 'men'   },
 };
 
 function loadRoster(key) {
@@ -60,7 +62,7 @@ function hasLocalPhoto(rider) {
   return rider.photoUrl.startsWith('riders/');
 }
 
-async function processRider(rider, { force, skipProgram, supportsPrograms }) {
+async function processRider(rider, { force, skipProgram, supportsPrograms, gender = 'men' }) {
   const slug = rider.slug || rider.id;
   if (!slug) return { result: 'no-slug' };
 
@@ -101,7 +103,7 @@ async function processRider(rider, { force, skipProgram, supportsPrograms }) {
 
   if (needProgram) {
     try {
-      const program = await scrapeRiderProgram(slug);
+      const program = await scrapeRiderProgram(slug, { gender });
       if (program?.races?.length) {
         rider.raceProgram = program;
         programResult = 'updated';
@@ -133,7 +135,7 @@ async function processRoster(rosterKey, opts) {
 
     let out;
     try {
-      out = await processRider(r, { force: opts.force, skipProgram: opts.skipProgram, supportsPrograms: cfg.supportsPrograms });
+      out = await processRider(r, { force: opts.force, skipProgram: opts.skipProgram, supportsPrograms: cfg.supportsPrograms, gender: cfg.gender });
     } catch (e) {
       console.log(`  ❌ ${e.message}`);
       continue;
