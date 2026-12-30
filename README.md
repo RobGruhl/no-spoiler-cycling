@@ -20,15 +20,16 @@ A curated UCI calendar of professional races with direct links to spoiler-safe c
 
 Every link is evaluated for spoiler safety before being added.
 
-The live season is 2027; its calendar is being filled in as races are confirmed. The complete [2026 season](https://nospoilercycling.com/2026/) stays browsable as an archive.
+The live season is 2027: 378 races on the calendar, each date checked against the UCI calendar, with course notes for every race and full stage lists where the 2027 route is published. Pages say plainly what is not announced yet. The complete [2026 season](https://nospoilercycling.com/2026/) stays browsable as an archive.
 
 ## Features
 
-- **UCI calendar, season by season** — Grand Tours, Monuments, Classics, Worlds, Cyclocross; 2027 live (being filled in), 2026 archived in full
+- **UCI calendar, season by season** — Grand Tours, Monuments, Classics, Worlds, Cyclocross, Gravel; 2027 live, 2026 archived in full
 - **Men's & Women's** — full coverage of both calendars with dedicated rider indexes
 - **Stage races** — per-stage detail pages with terrain, climbs, key sectors, GC context
 - **Filtering** — by rating, discipline, gender, format, terrain, and prestige
-- **Top riders** — ranked riders confirmed for each race, pulled from PCS
+- **Top riders** — the top 50 men and women by ProCyclingStats ranking with their announced programmes, and the announced starters on each race page
+- **Race status** — cancelled races and unsettled dates carry the story: what happened, why, who said what, what happens next, with sources
 - **Broadcast guide** — region-by-region rights, primary + alternatives, subscription info
 
 ## Design
