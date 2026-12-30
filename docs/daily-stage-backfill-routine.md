@@ -131,11 +131,13 @@ and overwrite an existing JSON). The research steps (2a–2c) are identical for 
 **Prefix EVERY research command** (`2a` and `2b`, and any ad-hoc query you add)
 with `NSC_COST_LEDGER=/tmp/nsc-cost.jsonl` so the call is counted for the cost
 report — the var must be on the same command, not exported in a prior step.
+`<YEAR>` in the queries is the season year: `event.year` in `data/race-data.json`
+(the year in the race id).
 
 ```bash
 NSC_COST_LEDGER=/tmp/nsc-cost.jsonl node -e "
 import('./lib/perplexity-utils.js').then(async m => {
-  const r = await m.perplexitySearch('<Race> 2026 Stage <N> result winner podium GC <date>', { recencyFilter: 'week', maxResults: 6 });
+  const r = await m.perplexitySearch('<Race> <YEAR> Stage <N> result winner podium GC <date>', { recencyFilter: 'week', maxResults: 6 });
   console.log('answer:', r.answer || '(none)');
   (r.results||[]).forEach((x,i)=>{console.log(i+1,x.title);console.log('  ',x.url);console.log('  ',(x.snippet||'').slice(0,240));});
 });
@@ -175,7 +177,7 @@ only for tracked riders (`data/riders.json` + `data/outsiders.json`). Schema:
   "raceId": "<race-id>",
   "stageNumber": 5,
   "stageName": "Town A → Town B",
-  "stageDate": "2026-06-21",
+  "stageDate": "<YYYY-MM-DD>",
   "stageType": "mountain",
   "researchedAt": "<ISO timestamp>",
   "tldr": "1–3 sentences: winner + key GC change + setup for next stage.",
@@ -223,7 +225,7 @@ cloud follow this inlined shape (the `narrative` key is `narrative`, never
 
 ```jsonc
 {
-  "raceId": "<race-id>", "raceName": "<name>", "raceDate": "2026-06-21",
+  "raceId": "<race-id>", "raceName": "<name>", "raceDate": "<YYYY-MM-DD>",
   "researchedAt": "<ISO timestamp>",
   "inProgress": false,              // true for an ONGOING stage race → relaxes podium/narrative
   "tldr": "1–3 sentences: winner + headline.",

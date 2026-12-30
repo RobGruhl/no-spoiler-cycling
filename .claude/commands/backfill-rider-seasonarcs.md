@@ -55,12 +55,12 @@ Read each match. Collect: races/stages where the rider featured, their `position
 
 ### 2b. Perplexity research (gap-fill)
 
-For the rider's broader 2026 context — wins not in our data yet, target races, injury/illness status — run:
+For the rider's broader season context (`<YEAR>` = the season year, `event.year` in `data/race-data.json`) — wins not in our data yet, target races, injury/illness status — run:
 
 ```bash
 node -e "
 import('./lib/perplexity-utils.js').then(async m => {
-  const r = await m.perplexitySearch('<rider name> 2026 season results highlights cycling target races', { recencyFilter: 'month', maxResults: 6 });
+  const r = await m.perplexitySearch('<rider name> <YEAR> season results highlights cycling target races', { recencyFilter: 'month', maxResults: 6 });
   console.log('answer:', (r.answer || '').slice(0, 800));
   (r.results || []).slice(0, 5).forEach((x, i) => {
     console.log(i+1, '-', x.title);
@@ -79,7 +79,7 @@ Read snippets carefully — `answer` is often null. Cross-check at least two sou
 cat > /tmp/seasonarc-<slug>.json << 'EOF'
 {
   "riderId": "<slug>",
-  "year": 2026,
+  "year": <YEAR>,
   "lastUpdated": "<UTC timestamp>",
   "seasonArc": "<4-8 sentence paragraph. Inline race names + finishing positions. The shape of the season: which races targeted, where peaked, headline result, where they go next. Don't invent results — only state what the existing riderPerformances + Perplexity-verified facts support.>"
 }

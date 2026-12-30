@@ -41,12 +41,16 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { canonicalTeam } from '../lib/team-names.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+import season from '../lib/season.js';
+
+// Active season (lib/season.js): DATA = its data directory, OUT = its output
+// root — data/ + the repo root for the live season, data/seasons/<year>/ +
+// <year>/ for an archive (NSC_SEASON=2026 / --season 2026).
+const DATA = season.dataDir;
+const OUT = season.outDir;
+const lsJson = dir => (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json'));
 
 const args = process.argv.slice(2);
 const STRICT = args.includes('--strict');
@@ -63,17 +67,18 @@ const useColour = !JSON_OUT && process.stdout.isTTY;
 const paint = (s, code) => useColour ? code + s + c.reset : s;
 
 // ---- Data ----
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
-const RIDERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/riders.json'), 'utf8')).riders;
-const OUTSIDERS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/outsiders.json'), 'utf8')).riders; } catch { return []; } })();
+const RACE_DATA = JSON.parse(fs.readFileSync(path.join(DATA, 'race-data.json'), 'utf8'));
+const RIDERS = JSON.parse(fs.readFileSync(path.join(DATA, 'riders.json'), 'utf8')).riders;
+const OUTSIDERS = (() => { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'outsiders.json'), 'utf8')).riders; } catch { return []; } })();
 const ALL_TRACKED = [...RIDERS, ...OUTSIDERS];
 
 const TODAY = new Date().toISOString().slice(0, 10);
 
 // ---- Exclusion rules ----
+const CX_WORLDS_MEN = `cx-world-championships-${season.year}-men`;
 // Cyclocross races are national-team; don't expect every road rider to feature.
 const isCyclocrossRace = id =>
-  id.startsWith('cx-world-cup-') || id === 'cx-world-championships-2026-men';
+  id.startsWith('cx-world-cup-') || id === CX_WORLDS_MEN;
 
 // Principal WorldTour teams whose spring storylines we expect to see at least once
 const PRINCIPAL_TEAMS = [
@@ -133,14 +138,14 @@ function isStageStub(result) {
 // ---- Section: Race overviews ----
 function checkRaces() {
   const expected = RACE_DATA.races.filter(r => isPastRace(r) && !isCyclocrossRace(r.id));
-  const expectedCx = RACE_DATA.races.filter(r => isPastRace(r) && r.id === 'cx-world-championships-2026-men');
+  const expectedCx = RACE_DATA.races.filter(r => isPastRace(r) && r.id === CX_WORLDS_MEN);
   const errors = [];
   const warnings = [];
   const details = [];
 
   for (const race of [...expected, ...expectedCx]) {
-    const jsonPath = path.join(ROOT, 'data/results/races', `${race.id}.json`);
-    const htmlPath = path.join(ROOT, 'results/race', `${race.id}.html`);
+    const jsonPath = path.join(DATA, 'results/races', `${race.id}.json`);
+    const htmlPath = path.join(OUT, 'results/race', `${race.id}.html`);
     const hasJson = fs.existsSync(jsonPath);
     const hasHtml = fs.existsSync(htmlPath);
     const result = hasJson ? readJson(jsonPath) : null;
@@ -183,8 +188,8 @@ function checkStages() {
   const details = [];
   for (const x of expected) {
     const stageId = `${x.raceId}-stage-${x.stageNumber}`;
-    const jsonPath = path.join(ROOT, 'data/results/stages', `${stageId}.json`);
-    const htmlPath = path.join(ROOT, 'results/race', `${stageId}.html`);
+    const jsonPath = path.join(DATA, 'results/stages', `${stageId}.json`);
+    const htmlPath = path.join(OUT, 'results/race', `${stageId}.html`);
     const hasJson = fs.existsSync(jsonPath);
     const hasHtml = fs.existsSync(htmlPath);
     const result = hasJson ? readJson(jsonPath) : null;
@@ -205,8 +210,8 @@ function checkStages() {
 function checkRiders() {
   // Build the set of tracked riderIds that appear in any race or stage performance entry
   const performingRiders = new Set();
-  for (const dir of ['data/results/races', 'data/results/stages']) {
-    const d = path.join(ROOT, dir);
+  for (const dir of ['results/races', 'results/stages']) {
+    const d = path.join(DATA, dir);
     if (!fs.existsSync(d)) continue;
     for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) {
       const r = readJson(path.join(d, f));
@@ -216,7 +221,7 @@ function checkRiders() {
     }
   }
 
-  const ridersDir = path.join(ROOT, 'data/results/riders');
+  const ridersDir = path.join(DATA, 'results/riders');
   const errors = [];
   const warnings = [];
   const details = [];
@@ -224,7 +229,7 @@ function checkRiders() {
     const rider = findRider(rid);
     const slug = rider?.slug || rid;
     const jsonPath = path.join(ridersDir, `${rid}.json`);
-    const htmlPath = path.join(ROOT, 'results/rider', `${slug}.html`);
+    const htmlPath = path.join(OUT, 'results/rider', `${slug}.html`);
     const hasJson = fs.existsSync(jsonPath);
     const hasHtml = fs.existsSync(htmlPath);
     const data = hasJson ? readJson(jsonPath) : null;
@@ -244,8 +249,8 @@ function checkRiders() {
 function checkTeamCoverage() {
   // Collect every team name mentioned in teamStories[] across all race result JSONs
   const seen = new Map(); // matchKey → [ {raceId, team} ]
-  for (const f of fs.readdirSync(path.join(ROOT, 'data/results/races')).filter(f => f.endsWith('.json'))) {
-    const result = readJson(path.join(ROOT, 'data/results/races', f));
+  for (const f of lsJson(path.join(DATA, 'results/races'))) {
+    const result = readJson(path.join(DATA, 'results/races', f));
     if (!result?.teamStories) continue;
     const raceId = f.replace('.json', '');
     for (const story of result.teamStories) {
@@ -268,8 +273,8 @@ function checkTeamCoverage() {
   // routine writes whatever the source article used). Soft warning only —
   // fix with: node scripts/normalize-team-names.js --write
   const drift = new Map();
-  for (const f of fs.readdirSync(path.join(ROOT, 'data/results/races')).filter(f => f.endsWith('.json'))) {
-    const result = readJson(path.join(ROOT, 'data/results/races', f));
+  for (const f of lsJson(path.join(DATA, 'results/races'))) {
+    const result = readJson(path.join(DATA, 'results/races', f));
     if (!result?.teamStories) continue;
     const meta = RACE_DATA.races.find(r => r.id === f.replace('.json', ''));
     for (const story of result.teamStories) {
@@ -277,6 +282,12 @@ function checkTeamCoverage() {
       const c = canonicalTeam(story.team, { gender: meta?.gender, date: result.raceDate || meta?.raceDate });
       if (c.name !== story.team && !c.former) drift.set(`${story.team} → ${c.name}`, (drift.get(`${story.team} → ${c.name}`) || 0) + 1);
     }
+  }
+  // A season with no race results yet (right after a rollover) has nothing to
+  // cover — eight "no coverage" warnings there would be noise, and would fail
+  // --strict for no reason.
+  if (lsJson(path.join(DATA, 'results/races')).length === 0) {
+    return { expected: 0, errors, warnings, details };
   }
   for (const [k, n] of drift) warnings.push(`team name not house spelling (${n}×): ${k} — run scripts/normalize-team-names.js --write`);
   for (const team of PRINCIPAL_TEAMS) {
@@ -300,12 +311,12 @@ function checkCrossLinks() {
   const warnings = [];
   const details = [];
 
-  const stagesDir = path.join(ROOT, 'data/results/stages');
-  const racesDir = path.join(ROOT, 'data/results/races');
-  const ridersDir = path.join(ROOT, 'data/results/riders');
-  const calendarStagesDir = path.join(ROOT, 'race-details');
-  const calendarRidersDir = path.join(ROOT, 'riders');
-  const calendarRidersWomenDir = path.join(ROOT, 'riders-women');
+  const stagesDir = path.join(DATA, 'results/stages');
+  const racesDir = path.join(DATA, 'results/races');
+  const ridersDir = path.join(DATA, 'results/riders');
+  const calendarStagesDir = path.join(OUT, 'race-details');
+  const calendarRidersDir = path.join(OUT, 'riders');
+  const calendarRidersWomenDir = path.join(OUT, 'riders-women');
 
   // Stage cross-links: each past stage results JSON must be linked from its
   // calendar-side stage detail page.
@@ -391,14 +402,14 @@ function checkPhotos() {
   const details = [];
 
   const rostersToCheck = [
-    { path: 'data/riders.json', label: 'men' },
-    { path: 'data/riders-women.json', label: 'women' },
-    { path: 'data/outsiders.json', label: 'outsiders' },
+    { path: 'riders.json', label: 'men' },
+    { path: 'riders-women.json', label: 'women' },
+    { path: 'outsiders.json', label: 'outsiders' },
   ];
 
   // Guard against a stale photoUrl re-appearing (e.g. fetch-rider-photos re-run).
   for (const roster of rostersToCheck) {
-    const fp = path.join(ROOT, roster.path);
+    const fp = path.join(DATA, roster.path);
     if (!fs.existsSync(fp)) continue;
     const data = readJson(fp);
     for (const r of (data?.riders || [])) {
@@ -412,7 +423,7 @@ function checkPhotos() {
 
   // Placeholders must render in the generated index. Absence means the
   // placeholder wiring is broken and cards would show empty photo frames.
-  const riderIndexHtml = path.join(ROOT, 'riders.html');
+  const riderIndexHtml = path.join(OUT, 'riders.html');
   if (fs.existsSync(riderIndexHtml)) {
     const html = fs.readFileSync(riderIndexHtml, 'utf8');
     const count = (html.match(/class="rider-ph"/g) || []).length;
@@ -429,15 +440,15 @@ function checkPhotos() {
 function checkManifest() {
   const errors = [];
   const warnings = [];
-  const manifestPath = path.join(ROOT, 'results/_assets/manifest.json');
+  const manifestPath = path.join(OUT, 'results/_assets/manifest.json');
   if (!fs.existsSync(manifestPath)) {
-    errors.push(`manifest missing: results/_assets/manifest.json`);
+    errors.push(`manifest missing: ${season.rel(manifestPath)} — run npm run build:assets`);
     return { errors, warnings, details: null };
   }
   const m = readJson(manifestPath);
-  const racesDisk = new Set(fs.readdirSync(path.join(ROOT, 'data/results/races')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
-  const stagesDisk = new Set(fs.readdirSync(path.join(ROOT, 'data/results/stages')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
-  const ridersDisk = new Set(fs.readdirSync(path.join(ROOT, 'data/results/riders')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')));
+  const racesDisk = new Set(lsJson(path.join(DATA, 'results/races')).map(f => f.replace('.json', '')));
+  const stagesDisk = new Set(lsJson(path.join(DATA, 'results/stages')).map(f => f.replace('.json', '')));
+  const ridersDisk = new Set(lsJson(path.join(DATA, 'results/riders')).map(f => f.replace('.json', '')));
   const manifestRaces = new Set(m.races || []);
   const manifestStages = new Set(m.stages || []);
   const manifestRiders = new Set(m.riders || []);
@@ -465,6 +476,45 @@ function checkManifest() {
   };
 }
 
+// ---- Section: Spoiler gates (season-scoped localStorage keys) ----
+// SAFETY CRITICAL. A reader who ticked "I'm caught up" in one season must not
+// find another season's results pre-unlocked. lib/season.js#storageKey decides
+// the key names; this asserts every generated results page actually uses them:
+//   - the season's own all-clear key, and no other season's
+//   - rider / teams "seen" keys scoped the same way
+//   - the "stop asking" checkbox names this season
+function checkGateKeys() {
+  const errors = [];
+  const warnings = [];
+  const allClear = season.storageKey('all-clear');
+  const seenRider = season.storageKey('seen-rider');
+  const seenTeams = season.storageKey('seen-teams');
+  const label = `for the rest of the ${season.year} season`;
+  const pages = [];
+  for (const dir of ['results/race', 'results/rider']) {
+    const d = path.join(OUT, dir);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter(f => f.endsWith('.html'))) pages.push({ rel: `${dir}/${f}`, kind: dir === 'results/rider' ? 'rider' : 'race' });
+  }
+  if (fs.existsSync(path.join(OUT, 'results/teams.html'))) pages.push({ rel: 'results/teams.html', kind: 'teams' });
+
+  for (const p of pages) {
+    const html = fs.readFileSync(path.join(OUT, p.rel), 'utf8');
+    const keys = [...html.matchAll(/'(nsc:results:[^']*)'/g)].map(m => m[1]);
+    if (!keys.includes(allClear)) errors.push(`${p.rel}: gate does not use this season's all-clear key "${allClear}"`);
+    for (const k of keys) {
+      if (/^nsc:results:all-clear(:|$)/.test(k) && k !== allClear) errors.push(`${p.rel}: gate reads another season's key "${k}"`);
+      if (/^nsc:results:seen-rider(:|$)/.test(k) && k !== `${seenRider}:`) errors.push(`${p.rel}: rider gate key "${k}" is not season-scoped (expected "${seenRider}:")`);
+      if (/^nsc:results:seen-teams(:|$)/.test(k) && k !== seenTeams) errors.push(`${p.rel}: teams gate key "${k}" is not season-scoped (expected "${seenTeams}")`);
+    }
+    if (p.kind === 'rider' && !keys.includes(`${seenRider}:`)) errors.push(`${p.rel}: rider gate key "${seenRider}:" not found`);
+    if (p.kind === 'teams' && !keys.includes(seenTeams)) errors.push(`${p.rel}: teams gate key "${seenTeams}" not found`);
+    if (!html.includes(label)) errors.push(`${p.rel}: "stop asking" checkbox does not name the ${season.year} season`);
+    if (!html.includes('id="spoiler-gate"') || !html.includes('<div id="content" hidden>')) errors.push(`${p.rel}: spoiler gate markup missing`);
+  }
+  return { expected: pages.length, errors: errors.slice(0, 40), warnings, details: null };
+}
+
 // ---- Run all checks ----
 function run() {
   const sections = {
@@ -475,6 +525,7 @@ function run() {
     crossLinks: checkCrossLinks(),
     photos: checkPhotos(),
     manifest: checkManifest(),
+    gateKeys: checkGateKeys(),
   };
 
   // Under --strict (nightly report), promote backfill-in-progress warnings to
@@ -513,7 +564,7 @@ function print(sections) {
   const totalErrors = Object.values(sections).reduce((a, s) => a + (s.errors?.length || 0), 0);
   const totalWarnings = Object.values(sections).reduce((a, s) => a + (s.warnings?.length || 0), 0);
 
-  console.log(paint('═══ Results Subsystem Completeness ═══', c.bold));
+  console.log(paint(`═══ Results Subsystem Completeness — ${season.year}${season.isArchive ? ' (archive)' : ''} ═══`, c.bold));
   console.log(`As of ${TODAY} · ${ALL_TRACKED.length} tracked riders · ${RACE_DATA.races.length} total races on calendar\n`);
 
   printSection('Race overviews',      sections.races,    'race');
@@ -523,6 +574,7 @@ function print(sections) {
   printSection('Cross-links (calendar → results)', sections.crossLinks, null);
   printSection('Photos',              sections.photos,   'photo');
   printSection('Manifest consistency',sections.manifest, null);
+  printSection('Spoiler gates (season keys)', sections.gateKeys, null);
 
   console.log(paint('═══ Summary ═══', c.bold));
   const stat = (k, n, code) => paint(`${k}: ${n}`, code);

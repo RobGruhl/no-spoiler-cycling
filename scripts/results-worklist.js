@@ -34,8 +34,13 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import season from '../lib/season.js';
 
+// Repo-relative paths in the output ("data/results/races/<id>.json") are kept
+// relative to the repo root so the routine can stage them as printed; DATA_REL
+// is "data" for the live season and "data/seasons/<year>" for an archive.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA_REL = season.rel(season.dataDir);
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; };
 const JSON_OUT = args.includes('--json');
@@ -50,9 +55,9 @@ const FROM = (() => {
 })();
 const inWindow = d => !!d && d >= FROM && d <= TODAY;
 
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
+const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
 
-const isCyclocross = id => id.startsWith('cx-world-cup-') || id === 'cx-world-championships-2026-men';
+const isCyclocross = id => id.startsWith('cx-world-cup-') || id === `cx-world-championships-${season.year}-men`;
 const isTracked = r => r.gender === 'men' && (r.rating === 4 || r.rating === 5) && !isCyclocross(r.id);
 
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
@@ -94,7 +99,7 @@ const provisional = (data, date) => {
 function hubStaleReason(race, stages, hub) {
   if (!hub || !hub.inProgress || stages.length === 0) return null;
   const hubDay = (hub.researchedAt || '').slice(0, 10);
-  const withResult = stages.filter(s => exists(`data/results/stages/${race.id}-stage-${s.stageNumber}.json`));
+  const withResult = stages.filter(s => exists(`${DATA_REL}/results/stages/${race.id}-stage-${s.stageNumber}.json`));
   if (withResult.length === 0) return null;
   const lastStage = stages.map(s => s.date).sort().pop();
   if (withResult.some(s => s.date === lastStage)) return 'race finished';
@@ -117,7 +122,7 @@ for (const race of RACE_DATA.races) {
   if (!stageInWindow && !oneDayInWindow) {
     // Still allow refresh of an existing one-day/hub results JSON that's in window
     // even if untracked (e.g. women's race we've started covering).
-    const rf = `data/results/races/${race.id}.json`;
+    const rf = `${DATA_REL}/results/races/${race.id}.json`;
     if (exists(rf)) {
       const data = readJson(path.join(ROOT, rf));
       if (inWindow(data?.raceDate)) pushRefresh('race', race.id, data.raceDate, data);
@@ -126,7 +131,7 @@ for (const race of RACE_DATA.races) {
   }
 
   // --- Overview / one-day race result (data/results/races/<id>.json) ---
-  const raceJsonRel = `data/results/races/${race.id}.json`;
+  const raceJsonRel = `${DATA_REL}/results/races/${race.id}.json`;
   const hasRaceJson = exists(raceJsonRel);
   if (isTracked(race)) {
     if (!hasRaceJson) {
@@ -146,7 +151,7 @@ for (const race of RACE_DATA.races) {
   for (const s of stages) {
     if (!inWindow(s.date)) continue;
     const stageId = `${race.id}-stage-${s.stageNumber}`;
-    const stageJsonRel = `data/results/stages/${stageId}.json`;
+    const stageJsonRel = `${DATA_REL}/results/stages/${stageId}.json`;
     if (!exists(stageJsonRel)) {
       if (isTracked(race)) gaps.push({ kind: 'stage', id: stageId, raceId: race.id, name: race.name, stage: s.stageNumber, date: s.date });
     } else {

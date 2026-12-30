@@ -12,6 +12,10 @@
  *   - name: race display name
  *   - raceDate: ISO date string (YYYY-MM-DD)
  *
+ * Writes the CURRENT season's race-data.json (lib/season.js). The id must carry
+ * that season's year ("…-2027"): the results spoiler gates key on race ids, so
+ * ids must stay unique across seasons, and the 404 page routes old URLs by year.
+ *
  * The script will:
  *   - Validate the race has required fields
  *   - Check for duplicate IDs
@@ -23,8 +27,9 @@ import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataPath = join(__dirname, '../data/race-data.json');
+import season from '../lib/season.js';
+
+const dataPath = season.dataPath('race-data.json');
 
 // Required fields for a valid race
 const REQUIRED_FIELDS = ['id', 'name', 'raceDate'];
@@ -35,6 +40,7 @@ const dryRun = args.includes('--dry-run');
 const useStdin = args.includes('--stdin');
 const fileIndex = args.indexOf('--file');
 const inputFile = fileIndex !== -1 ? args[fileIndex + 1] : null;
+if (!dryRun) season.assertWritable('scripts/add-race.js');
 
 if (!useStdin && !inputFile) {
   console.error('Usage: node scripts/add-race.js --file <path> [--dry-run]');
@@ -72,6 +78,9 @@ function validateRace(race) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(race.raceDate)) {
     throw new Error(`Invalid raceDate format: ${race.raceDate} (expected YYYY-MM-DD)`);
   }
+
+  // Ids must name their season (see header).
+  season.assertOwnsId(race.id);
 
   return true;
 }
@@ -117,7 +126,7 @@ async function main() {
     console.log(`✓ Valid race: ${newRace.id}`);
 
     // Load existing data
-    console.log('Loading race-data.json...');
+    console.log(`Loading ${season.rel(dataPath)} (season ${season.year})...`);
     const data = JSON.parse(readFileSync(dataPath, 'utf-8'));
 
     // Check for duplicate

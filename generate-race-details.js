@@ -16,8 +16,9 @@
 import fs from 'fs';
 import path from 'path';
 import { flamesForRace, flamesForStage, flamesForTour } from './lib/watchability.js';
-import { siteLegalFooter } from './lib/site-chrome.js';
-import { isFootageApproved } from './lib/footage-review.js';
+import season from './lib/season.js';
+import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
+import { isFootageApproved, watchNotesToRender } from './lib/footage-review.js';
 import { parseRiderName } from './lib/display-utils.js';
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -30,18 +31,36 @@ function parseUTC(ymd) {
   return new Date(Date.UTC(y, m - 1, d));
 }
 
-const TODAY = new Date().toISOString().slice(0, 10);
+// Build clock: the wall clock for the live season, the season's last day for an
+// archive (lib/season-core.js now()) — so an archive rebuild is reproducible.
+const TODAY = season.today();
+
+// Distances are curated as numbers (137.4) or as strings ("170.9km", "5.5 km",
+// "~34 km total"). Arithmetic on the raw value printed "NaN km" and the templates
+// doubled the unit ("170.9kmkm"), so every distance goes through one of these.
+const kmNum = v => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? n : null; };
+/** A length for display WITHOUT its unit: 137.4 → "137.4", "170.9km" → "170.9", "2-3 km" → "2-3". */
+const kmBare = v => htmlEscape(String(v ?? '').trim().replace(/\s*km$/i, ''));
+/** A sector length: one decimal when it is a plain number, the curated text otherwise ("~34 km total"). */
+const sectorLength = v => {
+  if (!v) return '';
+  const plain = /^\d+(\.\d+)?(\s*km)?$/i.test(String(v).trim());
+  return plain ? kmNum(v).toFixed(1) + ' km' : htmlEscape(String(v));
+};
+const RESULTS_DIR = season.dataPath('results');
+const RACE_DATA_PATH = season.dataPath('race-data.json');
+const OUTPUT_DIR = season.outPath('race-details');
 
 function isPastDate(ymd) {
   return !!ymd && ymd <= TODAY;
 }
 
 function hasStageResults(raceId, stageNumber) {
-  return fs.existsSync(`./data/results/stages/${raceId}-stage-${stageNumber}.json`);
+  return fs.existsSync(path.join(RESULTS_DIR, 'stages', `${raceId}-stage-${stageNumber}.json`));
 }
 
 function hasRaceResults(raceId) {
-  return fs.existsSync(`./data/results/races/${raceId}.json`);
+  return fs.existsSync(path.join(RESULTS_DIR, 'races', `${raceId}.json`));
 }
 
 function resultsStat(href) {
@@ -353,7 +372,13 @@ function renderStageWatchSection(race, stage) {
   if (stage.url && stage.url !== 'TBD' && stage.platform && isFootageApproved(stage)) {
     links.push({ label: stage.platform, url: stage.url, type: 'primary', tag: stage.duration ? `full · ${stage.duration}` : 'full replay' });
   }
-  if (stage.youtubeHighlights && stage.youtubeHighlights !== 'TBD') {
+  // Only a plain URL string is a link. A few stages carry the race-level ARRAY
+  // shape ([{ channel, url }]) here; interpolating that produced
+  // href="[object Object],[object Object]" — a dead link (caught by
+  // scripts/test-site-links.js). Those videos were never reachable and never went
+  // through the footage review gate, so they stay unrendered rather than being
+  // published unvetted. Curate them through scripts/set-race-footage.js instead.
+  if (typeof stage.youtubeHighlights === 'string' && stage.youtubeHighlights !== 'TBD') {
     links.push({ label: 'YouTube Highlights', url: stage.youtubeHighlights, type: 'highlights', tag: 'highlights' });
   }
   const geos = race.broadcast?.geos || {};
@@ -400,7 +425,7 @@ function renderStageWatchSection(race, stage) {
 // ============================================
 
 function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
-  const built = new Date().toISOString().slice(0, 10);
+  const built = season.today();
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -604,12 +629,12 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
 </style>
 </head>
 <body>
-  <div class="rainbow thick"></div>
+${archiveBanner(1)}  <div class="rainbow thick"></div>
   <header class="masthead">
     <div class="frame">
       <div class="masthead-inner">
         <div class="wordmark">No<span class="slash">/</span>Spoiler Cycling
-          <span class="sub">Unofficial spoiler-free cycling · Race Sheet · Season MMXXVI</span>
+          <span class="sub">Unofficial spoiler-free cycling · Race Sheet · Season ${season.roman}</span>
         </div>
         <div class="mast-meta">
           Document <b>${htmlEscape(docCode)}</b><br/>
@@ -621,7 +646,7 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
         <a href="../riders.html"${navOn==='men'?' class="on"':''}>02 — Men's Riders</a>
         <a href="../riders-women.html"${navOn==='women'?' class="on"':''}>03 — Women's Riders</a>
         <a href="../results/teams.html"${navOn==='teams'?' class="on"':''}>04 — Teams <sup style="color:var(--signal);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;font-weight:600">spoilers</sup></a>
-        <a href="../about.html"${navOn==='about'?' class="on"':''}>05 — About</a>
+        <a href="${season.rootHref(1)}about.html"${navOn==='about'?' class="on"':''}>05 — About</a>
         <span class="spacer"></span>
         <span class="edition mono">§ Race Sheet</span>
       </nav>
@@ -633,11 +658,11 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
     ${body}
     <footer class="foot">
       <div class="foot-row">
-        <span>No Spoiler Cycling · 2026 Roadbook</span>
+        <span>No Spoiler Cycling · ${season.year} Roadbook</span>
         <span>${htmlEscape(footerSection)}</span>
         <span>Built ${built}</span>
       </div>
-      ${siteLegalFooter('../')}
+      ${siteLegalFooter(1)}
     </footer>
   </main>
 </body>
@@ -699,7 +724,7 @@ function renderOneDay(race) {
             <div class="c first km">${kmFromStart}<small>km in</small></div>
             <div class="c"><span class="no">${no}</span></div>
             <div class="c"><span class="nm">${htmlEscape(s.name)}</span></div>
-            <div class="c ln">${s.length ? Number(s.length).toFixed(1) + ' km' : ''}</div>
+            <div class="c ln">${sectorLength(s.length)}</div>
             <div class="c rt">${stars(s.difficulty || 3)}</div>
           </div>`;
         }).join('')}
@@ -719,7 +744,7 @@ function renderOneDay(race) {
             <div class="c first km">${kmLabel}</div>
             <div class="c cat ${catCls}">${cat || '—'}</div>
             <div class="c"><span class="nm">${htmlEscape(c.name)}</span></div>
-            <div class="c ln">${c.length ? c.length + ' km' : ''}</div>
+            <div class="c ln">${c.length ? kmBare(c.length) + ' km' : ''}</div>
             <div class="c gr">${c.avgGradient || ''}${c.maxGradient ? ' · max ' + c.maxGradient : ''}</div>
           </div>`;
         }).join('')}
@@ -746,11 +771,12 @@ function renderOneDay(race) {
       ${narrativesHtml}
     </section>` : '';
 
-  const viewingNotesSection = rd.watchNotes ? `
+  const watchNotes = watchNotesToRender(race);
+  const viewingNotesSection = watchNotes ? `
     <section class="section">
       <div class="eyebrow">§ 07 — Viewing Notes</div>
       <h2>When to tune in</h2>
-      <p class="prose">${htmlEscape(rd.watchNotes)}</p>
+      <p class="prose">${htmlEscape(watchNotes)}</p>
     </section>` : '';
 
   const editorialNotesSection = renderEditorialNotes(race);
@@ -778,7 +804,7 @@ function renderOneDay(race) {
         <div class="stat"><span class="k">Key climbs</span><span class="v mono">${climbsCount || '—'}</span></div>
         <div class="stat"><span class="k">Coverage</span><span class="v sm">${htmlEscape(coverage || 'TBD')}</span></div>
         <div class="stat"><span class="k">Category</span><span class="v sm">${htmlEscape(category)}</span></div>
-        ${isPastDate(race.raceDate) && hasRaceResults(race.id) ? watchStat(flamesForRace(race.id, { resultsDir: './data/results' }) ?? flamesForTour(race.id, { resultsDir: './data/results' })) + resultsStat(`../results/race/${race.id}.html`) : ''}
+        ${isPastDate(race.raceDate) && hasRaceResults(race.id) ? watchStat(flamesForRace(race.id, { resultsDir: RESULTS_DIR }) ?? flamesForTour(race.id, { resultsDir: RESULTS_DIR })) + resultsStat(`../results/race/${race.id}.html`) : ''}
       </aside>
     </section>
 
@@ -831,7 +857,7 @@ function renderStageRace(race) {
   const dateRange = fmtDateRange(race.raceDate, race.endDate);
   const stages = race.stages || [];
   const racingStages = stages.filter(s => s.stageType !== 'rest-day');
-  const totalKm = stages.reduce((sum, s) => sum + (s.distance || 0), 0);
+  const totalKm = stages.reduce((sum, s) => sum + (kmNum(s.distance) || 0), 0);
   const pClass = prestigeClass(race);
   const codeCls = pClass === 'wc' ? 'code wc' : (category.includes('UWT') || category.includes('WWT')) ? 'code inv' : 'code';
 
@@ -871,7 +897,7 @@ function renderStageRace(race) {
     const stageCover = hasDetails ? `<a class="stage-cover" href="${href}" aria-label="Stage ${n === 0 ? 'Prologue' : n} details"></a>` : '';
     const showResults = isPastDate(s.date) && hasStageResults(race.id, n);
     const resultsBadge = showResults ? `<a class="res-tag" href="../results/race/${race.id}-stage-${n}.html" title="View stage results (spoilers)">R</a>` : '';
-    const stageFlames = showResults ? flamesForStage(race.id, n, { resultsDir: './data/results', rating: race.rating || 0 }) : null;
+    const stageFlames = showResults ? flamesForStage(race.id, n, { resultsDir: RESULTS_DIR, rating: race.rating || 0 }) : null;
     // dense stage table: only flag standouts — 🔥🔥 = 5, 🔥 = 4, nothing for ≤3
     const flameBadge = (stageFlames >= 4) ? `<span class="watch-flame" title="Worth-watching rating: ${stageFlames}/5">${'🔥'.repeat(stageFlames - 3)}</span>` : '';
     return `<div class="stage${isQueen ? ' qs' : ''}${hasDetails ? ' has-link' : ''}">${stageCover}
@@ -879,7 +905,7 @@ function renderStageRace(race) {
       <div class="c lbl">${code}${isQueen ? '<br/>QUEEN' : ''}</div>
       <div class="c dt">${fmtShortDate(s.date)}</div>
       <div class="c rt">${htmlEscape(routeText).replace(/→/g, '<span class="arr">→</span>')}</div>
-      <div class="c km">${s.distance || '—'}<small>km</small></div>
+      <div class="c km">${s.distance ? kmBare(s.distance) : '—'}<small>km</small></div>
       <div class="c terrcell">${terr}</div>
       <div class="c desc">${htmlEscape(s.description || '')}</div>
     </div>`;
@@ -930,7 +956,7 @@ function renderStageRace(race) {
         <div class="stat"><span class="k">Total km</span><span class="v mono">${totalKm ? Math.round(totalKm) : '—'}</span></div>
         <div class="stat"><span class="k">Coverage</span><span class="v sm">${htmlEscape(coverage || 'TBD')}</span></div>
         <div class="stat"><span class="k">Category</span><span class="v sm">${htmlEscape(category)}</span></div>
-        ${isPastDate(race.raceDate) && hasRaceResults(race.id) ? watchStat(flamesForRace(race.id, { resultsDir: './data/results' }) ?? flamesForTour(race.id, { resultsDir: './data/results' })) + resultsStat(`../results/race/${race.id}.html`) : ''}
+        ${isPastDate(race.raceDate) && hasRaceResults(race.id) ? watchStat(flamesForRace(race.id, { resultsDir: RESULTS_DIR }) ?? flamesForTour(race.id, { resultsDir: RESULTS_DIR })) + resultsStat(`../results/race/${race.id}.html`) : ''}
       </aside>
     </section>
 
@@ -981,11 +1007,11 @@ function renderStageRace(race) {
       <p class="prose">${htmlEscape(rd.historicalContext)}</p>
     </section>` : ''}
 
-    ${rd.watchNotes ? `
+    ${watchNotesToRender(race) ? `
     <section class="section">
       <div class="eyebrow">§ 07 — Viewing Notes</div>
       <h2>When to tune in</h2>
-      <p class="prose">${htmlEscape(rd.watchNotes)}</p>
+      <p class="prose">${htmlEscape(watchNotesToRender(race))}</p>
     </section>` : ''}
 
     ${renderEditorialNotes(race)}
@@ -1028,7 +1054,7 @@ function renderStage(race, stage) {
             <div class="c first km">${kmLabel}</div>
             <div class="c cat ${catCls}">${cat || '—'}</div>
             <div class="c"><span class="nm">${htmlEscape(c.name)}</span></div>
-            <div class="c ln">${c.length ? c.length + ' km' : ''}</div>
+            <div class="c ln">${c.length ? kmBare(c.length) + ' km' : ''}</div>
             <div class="c gr">${c.avgGradient || ''}${c.maxGradient ? ' · max ' + c.maxGradient : ''}</div>
           </div>`;
         }).join('')}
@@ -1044,7 +1070,7 @@ function renderStage(race, stage) {
           <div class="c first km">${s.kmFromFinish != null ? s.kmFromFinish : '—'}<small>km to go</small></div>
           <div class="c"><span class="no">${keySectors.length - i}</span></div>
           <div class="c"><span class="nm">${htmlEscape(s.name)}</span></div>
-          <div class="c ln">${s.length ? Number(s.length).toFixed(1) + ' km' : ''}</div>
+          <div class="c ln">${sectorLength(s.length)}</div>
           <div class="c rt">${stars(s.difficulty || 3)}</div>
         </div>`).join('')}
       </div>
@@ -1064,10 +1090,10 @@ function renderStage(race, stage) {
       </div>
       <aside>
         <div class="stat"><span class="k">Race</span><span class="v sm"><a href="${race.id}.html" style="border-bottom:1px solid var(--ink)">${htmlEscape(race.name)}</a></span></div>
-        <div class="stat"><span class="k">Distance</span><span class="v mono">${stage.distance || '—'}${stage.distance ? '<small style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;margin-left:4px">km</small>' : ''}</span></div>
+        <div class="stat"><span class="k">Distance</span><span class="v mono">${stage.distance ? kmBare(stage.distance) : '—'}${stage.distance ? '<small style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;margin-left:4px">km</small>' : ''}</span></div>
         <div class="stat"><span class="k">Terrain</span><span class="v sm">${htmlEscape(terrCodes)}</span></div>
         <div class="stat"><span class="k">Coverage</span><span class="v sm">${htmlEscape(coverage || 'TBD')}</span></div>
-        ${isPastDate(stage.date) && hasStageResults(race.id, stage.stageNumber) ? watchStat(flamesForStage(race.id, stage.stageNumber, { resultsDir: './data/results', rating: race.rating || 0 })) + resultsStat(`../results/race/${race.id}-stage-${stage.stageNumber}.html`) : ''}
+        ${isPastDate(stage.date) && hasStageResults(race.id, stage.stageNumber) ? watchStat(flamesForStage(race.id, stage.stageNumber, { resultsDir: RESULTS_DIR, rating: race.rating || 0 })) + resultsStat(`../results/race/${race.id}-stage-${stage.stageNumber}.html`) : ''}
       </aside>
     </section>
 
@@ -1233,14 +1259,14 @@ function generateRaceDetailsHTML(race) {
   return renderOneDay(race);
 }
 
-function generateRaceDetailsPage(race, outputDir = './race-details') {
+function generateRaceDetailsPage(race, outputDir = OUTPUT_DIR) {
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
   const filepath = path.join(outputDir, `${race.id}.html`);
   fs.writeFileSync(filepath, generateRaceDetailsHTML(race));
   return filepath;
 }
 
-function generateStageDetailsPage(race, stageNumber, outputDir = './race-details') {
+function generateStageDetailsPage(race, stageNumber, outputDir = OUTPUT_DIR) {
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
   const stage = race.stages.find(s => s.stageNumber === stageNumber);
   if (!stage) throw new Error(`Stage ${stageNumber} not found on ${race.id}`);
@@ -1249,7 +1275,7 @@ function generateStageDetailsPage(race, stageNumber, outputDir = './race-details
   return filepath;
 }
 
-function generateAllRaceDetailsPages(raceDataPath = './data/race-data.json', outputDir = './race-details') {
+function generateAllRaceDetailsPages(raceDataPath = RACE_DATA_PATH, outputDir = OUTPUT_DIR) {
   const data = JSON.parse(fs.readFileSync(raceDataPath, 'utf8'));
   let count = 0, stageCount = 0, skipped = 0;
 
@@ -1279,7 +1305,7 @@ if (args.includes('--all')) {
   generateAllRaceDetailsPages();
 } else if (args.includes('--stages') && args.length >= 2) {
   const raceId = args[args.indexOf('--stages') + 1];
-  const data = JSON.parse(fs.readFileSync('./data/race-data.json', 'utf8'));
+  const data = JSON.parse(fs.readFileSync(RACE_DATA_PATH, 'utf8'));
   const race = data.races.find(r => r.id === raceId);
   if (!race) { console.error(`❌ Race not found: ${raceId}`); process.exit(1); }
   if (!race.stages || !race.stages.length) { console.error(`❌ Race ${raceId} has no stages`); process.exit(1); }
@@ -1294,11 +1320,11 @@ if (args.includes('--all')) {
   console.log(`✓ ${race.name}: race sheet + ${n} stage sheets`);
 } else if (args.includes('--race') && args.length >= 2) {
   const raceId = args[args.indexOf('--race') + 1];
-  const data = JSON.parse(fs.readFileSync('./data/race-data.json', 'utf8'));
+  const data = JSON.parse(fs.readFileSync(RACE_DATA_PATH, 'utf8'));
   const race = data.races.find(r => r.id === raceId);
   if (!race) { console.error(`❌ Race not found: ${raceId}`); process.exit(1); }
   const out = generateRaceDetailsPage(race);
-  console.log(`✓ ${out}`);
+  console.log(`✓ ${season.rel(out)}`);
 } else if (args.includes('--help')) {
   console.log(`Race Details Page Generator (v2)
 
@@ -1308,8 +1334,10 @@ Usage:
   node generate-race-details.js --stages <id>     Generate race + stage sheets for a stage race
   node generate-race-details.js --help            Show this help
 
-Output: ./race-details/<race-id>.html
-        ./race-details/<race-id>-stage-<num>.html
+Season: the current one by default; --season YYYY or NSC_SEASON=YYYY for an archive.
+
+Output: <season root>/race-details/<race-id>.html
+        <season root>/race-details/<race-id>-stage-<num>.html
 `);
 } else {
   console.log('No arguments provided. Use --help for usage information.');

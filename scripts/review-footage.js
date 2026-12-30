@@ -22,16 +22,26 @@
  *
  * --reject keeps the record (status "rejected", URL retained) so the routine's
  * work-list sees the slot as filled and never re-adds the same video.
+ *
+ * Seasons: works on the live season by default. An ARCHIVED season's queue needs
+ * both the season and the archive-write override (an archive is frozen):
+ *   NSC_SEASON=2026 node scripts/review-footage.js --list
+ *   NSC_SEASON=2026 NSC_ARCHIVE_WRITE=1 node scripts/review-footage.js --approve <id…>
+ * then rebuild it: NSC_SEASON=2026 npm run build:archive
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { footageStatus, hasFootageUrl } from '../lib/footage-review.js';
+import season from '../lib/season.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA_PATH = path.join(ROOT, 'data/race-data.json');
-const argv = process.argv.slice(2);
+const DATA_PATH = season.dataPath('race-data.json');
+// Drop "--season YYYY" / "--season=YYYY" (lib/season.js already consumed it) so
+// the year is not mistaken for a footage id.
+const argv = process.argv.slice(2).filter((a, i, all) => !(a === '--season' || a.startsWith('--season=') || all[i - 1] === '--season'));
+// How to invoke this script for the active season (copy-pasteable in --list output and hints).
+const CMD = `${season.isArchive ? `NSC_SEASON=${season.year} NSC_ARCHIVE_WRITE=1 ` : ''}node scripts/review-footage.js`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
@@ -77,16 +87,28 @@ async function list() {
     console.log(`  url:      ${e.entry.url}`);
     console.log('');
   }
-  console.log('Approve:  node scripts/review-footage.js --approve ' + pending.map(e => e.id).join(' '));
-  console.log('Reject:   node scripts/review-footage.js --reject  <id> [<id>…]');
+  console.log(`Approve:  ${CMD} --approve ` + pending.map(e => e.id).join(' '));
+  console.log(`Reject:   ${CMD} --reject  <id> [<id>…]`);
+  if (season.isArchive) console.log(`Then:     NSC_SEASON=${season.year} npm run build:archive   (${season.year} is an archive — the override above is required to write it)`);
 }
 
 function setStatus(ids, status) {
   if (!ids.length) { console.error(`no ids given. usage: --${status === 'approved' ? 'approve' : 'reject'} <id> [<id>…]`); process.exit(2); }
-  let changed = 0;
+  // Refuse a frozen archive before touching anything (NSC_ARCHIVE_WRITE=1 overrides).
+  season.assertWritable('scripts/review-footage.js');
+  let changed = 0, unknown = 0;
   for (const id of ids) {
     const e = findById(id);
-    if (!e) { console.error(`✗ not a footage entry: ${id}`); continue; }
+    if (!e) {
+      unknown++;
+      // The usual cause after a rollover: the id belongs to another season.
+      const other = [season.currentYear, ...season.archives].find(y => y !== season.year && new RegExp(`(^|-)${y}(-|$)`).test(id));
+      const hint = other === undefined ? ''
+        : other === season.currentYear ? ` — it belongs to the live ${other} season: run without NSC_SEASON`
+        : ` — it belongs to the ${other} archive: NSC_SEASON=${other} NSC_ARCHIVE_WRITE=1 node scripts/review-footage.js --${status === 'approved' ? 'approve' : 'reject'} ${id}`;
+      console.error(`✗ not a footage entry in the ${season.year} season: ${id}${hint}`);
+      continue;
+    }
     const prev = footageStatus(e.entry);
     e.entry.review = { ...(e.entry.review || {}), status, reviewed: TODAY };
     console.log(`  ${id}: ${prev} → ${status}`);
@@ -94,9 +116,11 @@ function setStatus(ids, status) {
   }
   if (changed) {
     fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
-    console.log(`✓ ${changed} entr${changed === 1 ? 'y' : 'ies'} updated in data/race-data.json`);
-    console.log('  Run `npm run build:all` to (re)render approved footage; rejected stays hidden.');
+    console.log(`✓ ${changed} entr${changed === 1 ? 'y' : 'ies'} updated in ${season.rel(DATA_PATH)}`);
+    console.log(`  Run \`${season.isArchive ? `NSC_SEASON=${season.year} npm run build:archive` : 'npm run build:all'}\` to (re)render approved footage; rejected stays hidden.`);
   }
+  // An id that matched nothing is a failed request, not a no-op.
+  if (unknown) process.exitCode = 1;
 }
 
 const approveIdx = argv.indexOf('--approve');

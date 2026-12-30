@@ -28,11 +28,14 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+import season from '../lib/season.js';
+
 const verbose = process.argv.includes('--verbose');
 
-const raceData = JSON.parse(readFileSync(join(__dirname, '../data/race-data.json'), 'utf-8'));
-const registry = JSON.parse(readFileSync(join(__dirname, '../data/broadcast-rights.json'), 'utf-8'));
+// Race data is per season; the rights registry is shared and keyed by
+// (raceFamily, year), so only the active season's entries are checked here.
+const raceData = JSON.parse(readFileSync(season.dataPath('race-data.json'), 'utf-8'));
+const registry = JSON.parse(readFileSync(season.sharedDataPath('broadcast-rights.json'), 'utf-8'));
 
 const races = Array.isArray(raceData.races) ? raceData.races : Object.values(raceData.races || raceData);
 const raceById = new Map(races.map(r => [r.id, r]));
@@ -55,7 +58,9 @@ function broadcasterMatches(registryName, dataName) {
   return a === b || b.includes(a) || a.includes(b);
 }
 
+let otherSeasonEntries = 0;
 for (const entry of registry.entries) {
+  if (Number(entry.year) !== season.year) { otherSeasonEntries++; continue; }
   const raceId = `${entry.raceFamily}-${entry.year}`;
   const race = raceById.get(raceId);
   const label = `${raceId} ${entry.geo} = ${entry.broadcaster}`;
@@ -141,7 +146,7 @@ for (const race of races) {
 // Report
 // ---------------------------------------------------------------------------
 
-console.log(`Broadcast rights: ${passCount} checks passed, ${warnings.length} warnings, ${failures.length} failures`);
+console.log(`Broadcast rights (${season.year}): ${passCount} checks passed, ${warnings.length} warnings, ${failures.length} failures${otherSeasonEntries ? ` · ${otherSeasonEntries} registry entries belong to other seasons` : ''}`);
 for (const w of warnings) console.log(`  ⚠ ${w}`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 

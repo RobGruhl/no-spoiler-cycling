@@ -32,9 +32,12 @@ import {
   checkBroadcastEditionsBatch
 } from '../lib/broadcast-edition-checker.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+import season from '../lib/season.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const repoRoot = join(__dirname, '..');
-const dataPath = join(repoRoot, 'data/race-data.json');
+const dataPath = season.dataPath('race-data.json');
 const tmpDir = join(repoRoot, 'tmp');
 if (!existsSync(tmpDir)) mkdirSync(tmpDir, { recursive: true });
 
@@ -236,7 +239,10 @@ function applyFixes(fixesPath) {
     writeFileSync(patchPath, JSON.stringify(patch, null, 2), 'utf-8');
     const result = spawnSync('node', [join(repoRoot, 'scripts/update-race.js'), '--id', raceId, '--file', patchPath], {
       cwd: repoRoot,
-      stdio: 'inherit'
+      stdio: 'inherit',
+      // The child must patch the SAME season this audit read (a --season flag
+      // on our command line does not reach it; the environment does).
+      env: { ...process.env, NSC_SEASON: String(season.year) }
     });
     if (result.status === 0) {
       applied++;

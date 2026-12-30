@@ -5,7 +5,8 @@
 // generate-riders-women-index.js. Reuses the same buildRidersIndex() renderer.
 
 import fs from 'fs';
-import { riderPlaceholder, siteLegalFooter } from './lib/site-chrome.js';
+import season from './lib/season.js';
+import { riderPlaceholder, archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { shortRiderName } from './lib/display-utils.js';
 
 const SPECIALTY_LABELS = {
@@ -45,7 +46,7 @@ function buildRidersIndex(riders, opts = {}) {
   const {
     pageTitle = 'Men\'s Riders',
     pageEyebrow = 'UCI Men\'s World Tour Ranking',
-    docCode = 'NSC/RID/26',
+    docCode = `NSC/RID/${season.yy}`,
     gender = 'men',
     navOn = 'men',
     riderPagesDir = 'riders',
@@ -53,7 +54,7 @@ function buildRidersIndex(riders, opts = {}) {
     outsiders = [],
   } = opts;
 
-  const built = new Date().toISOString().slice(0, 10);
+  const built = season.today();
   const updateLabel = lastUpdated ? parseUTC(String(lastUpdated).slice(0, 10)) : null;
   const updateStr = updateLabel
     ? `${String(updateLabel.getUTCDate()).padStart(2,'0')} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][updateLabel.getUTCMonth()]} ${updateLabel.getUTCFullYear()}`
@@ -79,12 +80,12 @@ function buildRidersIndex(riders, opts = {}) {
       specialtyData,
       programCount,
       slug: r.slug || r.id,
-      hasSeason: fs.existsSync(`./data/results/riders/${r.slug || r.id}.json`),
+      hasSeason: fs.existsSync(season.dataPath('results', 'riders', `${r.slug || r.id}.json`)),
     };
   });
 
   const seasonBadge = (r) => r.hasSeason
-    ? `<a class="rc-season" href="results/rider/${htmlEscape(r.slug)}.html" title="2026 season log — contains spoilers">season log<span class="sp">spoilers</span></a>`
+    ? `<a class="rc-season" href="results/rider/${htmlEscape(r.slug)}.html" title="${season.year} season log — contains spoilers">season log<span class="sp">spoilers</span></a>`
     : '';
 
   const cardsHtml = riderRows.map(r => `<div class="rc" data-sp="${htmlEscape(r.specialtyData)}" data-href="${riderPagesDir}/${htmlEscape(r.slug)}.html" role="link" tabindex="0" aria-label="${r.name}">
@@ -116,7 +117,7 @@ function buildRidersIndex(riders, opts = {}) {
       programCount,
       slug: r.slug || r.id,
       note: htmlEscape(r.outsiderNote || ''),
-      hasSeason: fs.existsSync(`./data/results/riders/${r.slug || r.id}.json`),
+      hasSeason: fs.existsSync(season.dataPath('results', 'riders', `${r.slug || r.id}.json`)),
     };
   });
 
@@ -133,7 +134,7 @@ function buildRidersIndex(riders, opts = {}) {
     </div>
   </div>`).join('');
 
-  const title = gender === 'women' ? 'Top Women Riders 2026' : 'Top Men Riders 2026';
+  const title = gender === 'women' ? `Top Women Riders ${season.year}` : `Top Men Riders ${season.year}`;
 
   return `<!doctype html>
 <html lang="en">
@@ -198,12 +199,12 @@ function buildRidersIndex(riders, opts = {}) {
 </style>
 </head>
 <body>
-  <div class="rainbow thick"></div>
+${archiveBanner(0)}  <div class="rainbow thick"></div>
   <header class="masthead">
     <div class="frame">
       <div class="masthead-inner">
         <div class="wordmark">No<span class="slash">/</span>Spoiler Cycling
-          <span class="sub">Unofficial spoiler-free cycling · Startlist · Season MMXXVI</span>
+          <span class="sub">Unofficial spoiler-free cycling · Startlist · Season ${season.roman}</span>
         </div>
         <div class="mast-meta">
           Document <b>${docCode}</b><br/>
@@ -215,7 +216,7 @@ function buildRidersIndex(riders, opts = {}) {
         <a href="riders.html"${navOn==='men'?' class="on"':''}>02 — Men's Riders</a>
         <a href="riders-women.html"${navOn==='women'?' class="on"':''}>03 — Women's Riders</a>
         <a href="results/teams.html">04 — Teams <sup style="color:var(--signal);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;font-weight:600">spoilers</sup></a>
-        <a href="about.html">05 — About</a>
+        <a href="${season.rootHref(0)}about.html">05 — About</a>
         <span class="spacer"></span>
         <span class="edition mono">EN</span>
       </nav>
@@ -226,7 +227,7 @@ function buildRidersIndex(riders, opts = {}) {
 
     <section class="hero">
       <div>
-        <div class="eyebrow">${htmlEscape(pageEyebrow)} · 2026</div>
+        <div class="eyebrow">${htmlEscape(pageEyebrow)} · ${season.year}</div>
         <h1>${htmlEscape(pageTitle.split(' ')[0])}<br/><span class="em">${htmlEscape(pageTitle.split(' ').slice(1).join(' '))}</span></h1>
         <p class="lead">Top ${riders.length} riders by UCI ranking. Click through for each rider's announced race program.</p>
       </div>
@@ -264,11 +265,11 @@ function buildRidersIndex(riders, opts = {}) {
 
     <footer class="foot">
       <div class="foot-row">
-        <span>No Spoiler Cycling · 2026 Roadbook</span>
+        <span>No Spoiler Cycling · ${season.year} Roadbook</span>
         <span>§ ${gender === 'women' ? '03 — Women\'s Riders' : '02 — Men\'s Riders'}</span>
         <span>Built ${built}</span>
       </div>
-      ${siteLegalFooter('')}
+      ${siteLegalFooter(0)}
     </footer>
   </main>
 
@@ -310,20 +311,21 @@ function buildRidersIndex(riders, opts = {}) {
 `;
 }
 
-function generateRidersIndexPage(ridersDataPath = './data/riders.json', outputPath = './riders.html', opts = {}) {
+function generateRidersIndexPage(ridersDataPath = season.dataPath('riders.json'), outputPath = season.outPath('riders.html'), opts = {}) {
   const ridersData = JSON.parse(fs.readFileSync(ridersDataPath, 'utf8'));
   // Only the men's index pulls in outsiders.json; women's index has its own generator.
   let outsiders = [];
   const isWomen = opts.gender === 'women';
   if (!isWomen) {
-    const outsidersPath = './data/outsiders.json';
+    const outsidersPath = season.dataPath('outsiders.json');
     if (fs.existsSync(outsidersPath)) {
       outsiders = JSON.parse(fs.readFileSync(outsidersPath, 'utf8')).riders || [];
     }
   }
   const html = buildRidersIndex(ridersData.riders, { lastUpdated: ridersData.lastUpdated, outsiders, ...opts });
+  fs.mkdirSync(season.outDir, { recursive: true });
   fs.writeFileSync(outputPath, html);
-  console.log(`✓ wrote ${outputPath} — ${ridersData.riders.length} riders${outsiders.length ? ` + ${outsiders.length} outsiders` : ''}`);
+  console.log(`✓ wrote ${season.rel(outputPath)} — ${ridersData.riders.length} riders${outsiders.length ? ` + ${outsiders.length} outsiders` : ''}`);
   return outputPath;
 }
 

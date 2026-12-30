@@ -24,7 +24,9 @@
  *   {
  *     "raceLevelUrl":   "https://www.youtube.com/watch?v=...",   // optional
  *     "raceLevelTitle": "Tour de Suisse 2026 – Stage 1 Highlights", // required if raceLevelUrl set
- *     "watchNote":      "…Disable autoplay, avoid sidebar/comments…", // optional
+ *     "watchNote":      "…Disable autoplay, avoid sidebar/comments…", // optional; never
+ *                       // replaces curated raceDetails.watchNotes, and is printed only
+ *                       // once a linked video is approved (lib/footage-review.js)
  *     "spoilerSafe":    true,   // optional, default true
  *     "stages": [ { "stageNumber": 1, "url": "https://youtu.be/…", "title": "… Stage 1 Highlights" } ]
  *   }
@@ -38,14 +40,16 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { titleLeaksResult } from '../lib/spoiler-scanner.js';
+import { isFootageWatchNote } from '../lib/footage-review.js';
+import season from '../lib/season.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const opt = (n) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : undefined; };
 const DRY = argv.includes('--dry-run');
 const RACE_ID = opt('id');
 const FILE = opt('file');
 const INLINE = opt('json');
+if (!DRY) season.assertWritable('scripts/set-race-footage.js');
 
 if (!RACE_ID || (!FILE && !INLINE)) {
   console.error('usage: node scripts/set-race-footage.js --id RACE_ID (--file f.json | --json \'{…}\') [--dry-run] [--approved]');
@@ -110,7 +114,7 @@ if (errors.length) {
 for (const r of resolved) console.log(`   ✓ vetted [${r.author}] ${r.title}`);
 
 // ── Apply ───────────────────────────────────────────────────────────────
-const DATA_PATH = path.join(ROOT, 'data/race-data.json');
+const DATA_PATH = season.dataPath('race-data.json');
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 const races = Array.isArray(data) ? data : data.races;
 const race = races.find((r) => r.id === RACE_ID);
@@ -129,8 +133,21 @@ if (payload.raceLevelUrl) {
 if (payload.watchNote || payload.spoilerSafe !== undefined || payload.raceLevelUrl) {
   if (!race.raceDetails || typeof race.raceDetails !== 'object') race.raceDetails = {};
   race.raceDetails.spoilerSafe = payload.spoilerSafe === undefined ? true : !!payload.spoilerSafe;
-  if (payload.watchNote) race.raceDetails.watchNotes = payload.watchNote;
-  changes.push(`raceDetails.spoilerSafe=${race.raceDetails.spoilerSafe}${payload.watchNote ? ' +watchNotes' : ''}`);
+  // Never replace CURATED viewing advice with the footage boilerplate. watchNotes
+  // is also the hand-written "When to tune in" text; an earlier version of this
+  // tool overwrote it (two 2026 championship pages lost theirs). The footage note
+  // goes in only when the field is empty or already holds a footage note.
+  let noteMsg = '';
+  if (payload.watchNote) {
+    const existing = race.raceDetails.watchNotes;
+    if (existing && !isFootageWatchNote(existing) && existing !== payload.watchNote) {
+      noteMsg = ' (kept the curated watchNotes — footage note not written)';
+    } else {
+      race.raceDetails.watchNotes = payload.watchNote;
+      noteMsg = ' +watchNotes';
+    }
+  }
+  changes.push(`raceDetails.spoilerSafe=${race.raceDetails.spoilerSafe}${noteMsg}`);
 }
 for (const sIn of payload.stages || []) {
   const stage = (race.stages || []).find((s) => s.stageNumber === sIn.stageNumber);
@@ -148,5 +165,5 @@ for (const c of changes) console.log('   ' + c);
 
 if (!DRY) {
   fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
-  console.log('✓ written to data/race-data.json');
+  console.log(`✓ written to ${season.rel(DATA_PATH)}`);
 }

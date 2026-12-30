@@ -10,7 +10,7 @@
  * Fetch rider data from ProCyclingStats.
  *
  * Downloads high-res rider photos (the /images/riders/<2>/<2>/<slug>-<year>.jpg
- * form — no thumbnails) and the rider's 2026 race program, then writes back
+ * form — no thumbnails) and the rider's race program for the active season, then writes back
  * to data/riders.json, data/riders-women.json, or data/outsiders.json.
  *
  * Usage:
@@ -29,15 +29,16 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { scrapeRiderProfile, downloadRiderPhoto, scrapeRiderProgram } from '../lib/rider-utils.js';
+import season from '../lib/season.js';
 
 const DELAY_MS = 2000;
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 const ROSTERS = {
-  men:       { path: './data/riders.json',         label: 'men',       supportsPrograms: true  },
-  women:     { path: './data/riders-women.json',   label: 'women',     supportsPrograms: true  },
-  outsiders: { path: './data/outsiders.json',      label: 'outsiders', supportsPrograms: true  },
+  men:       { path: season.dataPath('riders.json'),       label: 'men',       supportsPrograms: true  },
+  women:     { path: season.dataPath('riders-women.json'), label: 'women',     supportsPrograms: true  },
+  outsiders: { path: season.dataPath('outsiders.json'),    label: 'outsiders', supportsPrograms: true  },
 };
 
 function loadRoster(key) {
@@ -47,6 +48,7 @@ function loadRoster(key) {
 }
 
 function saveRoster({ cfg, data }) {
+  season.assertWritable('scripts/fetch-rider-photos.js');
   data.lastUpdated = new Date().toISOString();
   writeFileSync(cfg.path, JSON.stringify(data, null, 2));
 }
@@ -65,7 +67,7 @@ async function processRider(rider, { force, skipProgram, supportsPrograms }) {
   let photoResult = 'skipped';
   let programResult = 'skipped';
 
-  const needPhoto = force || !hasLocalPhoto(rider) || !existsSync(`./${rider.photoUrl}`);
+  const needPhoto = force || !hasLocalPhoto(rider) || !existsSync(season.outPath(rider.photoUrl));
   const hasAnnouncedProgram = rider.raceProgram?.status === 'announced' && rider.raceProgram?.races?.length > 0;
   const needProgram = supportsPrograms && !skipProgram && !hasAnnouncedProgram;
 
@@ -164,6 +166,8 @@ async function processRoster(rosterKey, opts) {
 
 async function main() {
   const args = process.argv.slice(2);
+  // Refuse a frozen archive before the first scrape, not at the first save.
+  if (!args.includes('--help')) season.assertWritable('scripts/fetch-rider-photos.js');
   if (args.includes('--help')) {
     console.log(`
 Rider Data Fetcher (ProCyclingStats)

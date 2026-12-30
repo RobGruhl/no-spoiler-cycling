@@ -12,7 +12,7 @@ Cycling fans who can't watch races live face a dilemma: finding race footage wit
 
 ## The Solution
 
-A curated 2026 UCI calendar of 294 professional races with direct links to spoiler-safe content:
+A curated UCI calendar of professional races with direct links to spoiler-safe content:
 
 - **Full race replays** — complete coverage from start to finish
 - **Safe highlights** — winner revealed only at the natural finish, neutral titles
@@ -20,9 +20,11 @@ A curated 2026 UCI calendar of 294 professional races with direct links to spoil
 
 Every link is evaluated for spoiler safety before being added.
 
+The live season is 2027; its calendar is being filled in as races are confirmed. The complete [2026 season](https://nospoilercycling.com/2026/) stays browsable as an archive.
+
 ## Features
 
-- **2026 UCI calendar** — 294 races: Grand Tours, Monuments, Classics, Worlds, Cyclocross
+- **UCI calendar, season by season** — Grand Tours, Monuments, Classics, Worlds, Cyclocross; 2027 live (being filled in), 2026 archived in full
 - **Men's & Women's** — full coverage of both calendars with dedicated rider indexes
 - **Stage races** — per-stage detail pages with terrain, climbs, key sectors, GC context
 - **Filtering** — by rating, discipline, gender, format, terrain, and prestige
@@ -44,19 +46,46 @@ Both systems link to each other — the calendar page for a finished stage has a
 
 Data is curated, not scraped at request time. `data/race-data.json` is the spoiler-safe calendar source; `data/results/{races,stages,riders}/*.json` is the results-subsystem source. Generators turn JSON into HTML. See `CLAUDE.md` for the full architecture + skill recipes.
 
+### Seasons
+
+The site holds one **live** season and any number of **archived** ones. `lib/season.js` is the single place that decides which season a generator, script or test works on and where its files live.
+
+| | Data | Output |
+|---|---|---|
+| Live season (`event.year` in `data/race-data.json`, now 2027) | `data/race-data.json`, `data/riders*.json`, `data/outsiders.json`, `data/results/**` | the repo root: `index.html`, `riders.html`, `riders-women.html`, `riders/`, `riders-women/`, `race-details/`, `results/`, `404.html` |
+| Archived season `Y` (2026) | `data/seasons/Y/` — same file names and structure | `Y/` — same relative structure, plus its own `shared.css` and `results/_assets/` |
+
+Shared by every season: `data/broadcasters.json`, `data/broadcast-rights.json` (keyed by race family + year), `lib/`, and the hand-maintained root pages (`about.html`, `privacy.html`, `site-info.html`).
+
+- **Select a season** with `NSC_SEASON=2026` in the environment. With nothing set, everything works on the live season. A season that is neither live nor archived is an error, never a silent fallback. `--season 2026` also works, but only on a direct `node <file>` call: npm appends extra arguments to the last command of a chained script (`build:all`, `build:results`, `test`, `test:ci`), so `npm run build:all -- --season 2026` would build the live season and is refused with an error. Use `NSC_SEASON` with npm scripts.
+- **An archive's clock is frozen** at the last day of its season (`season.now()` in `lib/season-core.js`): rider ages, "is this race past" and the build stamps do not move when an archive is rebuilt in a later year, and rider season logs are stamped from their data. Rebuilding an unchanged archive reproduces it byte for byte.
+- **An archive is a complete, frozen snapshot.** It carries its own stylesheet and results assets, so the live design can change without breaking it, and it links out only to the root pages and the live calendar. Every archive page wears a banner saying the season is complete, with a link to the current one; live pages link back under "Past seasons". Scripts that write season data refuse an archive unless `NSC_ARCHIVE_WRITE=1` is set for a deliberate repair.
+- **Spoiler gates are per season.** The results pages remember consent in `localStorage`. 2026 keeps its original key names; every later season adds its year to the keys that are not already unique to it (`nsc:results:all-clear:2027`, `nsc:results:seen-rider:2027:<slug>`, `nsc:results:seen-teams:2027`), so ticking "I'm caught up" in one season never unlocks another. Race ids must carry their season year (`paris-roubaix-2027`) — the per-race keys and the old-URL redirect rely on it.
+- **Old URLs** such as `/race-details/paris-roubaix-2026.html` are caught by `404.html`, which sends an id from an archived year to the same path under `/2026/` (a results URL lands on the same gated page) and otherwise offers the live calendar and the archives.
+- **A new year** is one command: `node scripts/rollover-season.js --to 2028 --dry-run`, then without `--dry-run`. It moves the current season's data to `data/seasons/<year>/`, clears its generated pages from the root, seeds an empty new season (riders carried over with their race programmes reset), and prints the follow-up checklist.
+
 ## For Developers
 
 Static site: vanilla HTML/CSS/JS, generated from `data/race-data.json` and `data/results/*`. No backend, no database, deployed on GitHub Pages.
 
 ```bash
-# Regenerate everything
-npm run build:all
+# Regenerate the live season
+npm run build:all                 # calendar system (+ 404.html, results manifest)
+npm run build:results             # results system (build:all does not cover it)
 
 # Individual builds
 npm run build                     # calendar
 npm run build:riders              # men's riders index
 npm run build:riders-women        # women's riders index
 node generate-race-details.js --all   # per-race detail pages
+
+# Rebuild an archived season (output under 2026/, asset snapshot included)
+NSC_SEASON=2026 npm run build:archive
+
+# Verify (add NSC_SEASON=2026 to check the archive instead of the live season)
+npm test && npm run test:smoke && npm run test:results
+npm run test:site-links           # every internal link and #anchor, live season + all archives
+npm run test:archives             # smoke + spoiler-gate keys + footage gate for every archive
 ```
 
 **Never edit `race-data.json` by hand** — use the scripts:
@@ -66,6 +95,8 @@ node scripts/update-race.js --id RACE_ID --file /tmp/updates.json
 node scripts/add-race.js --file /tmp/new-race.json
 node scripts/test-race-quality.js --race RACE_ID
 ```
+
+A brand-new season's `data/race-data.json` is written only by `scripts/rollover-season.js`; races are then added with `scripts/add-race.js`.
 
 See [`CLAUDE.md`](./CLAUDE.md) for the full working-session flow, data schema, and content rules.
 

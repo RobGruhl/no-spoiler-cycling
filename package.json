@@ -11,8 +11,11 @@
     "build:rider-details": "node generate-rider-details.js --all",
     "build:rider-details-women": "node generate-rider-details.js --all --gender women",
     "build:teams": "node generate-teams.js",
-    "build:results": "node generate-results.js --all && node generate-stage-results.js --all && node generate-rider-season.js --all && node generate-teams.js",
-    "build:all": "node generate-page.js && node generate-riders-index.js && node generate-riders-women-index.js && node generate-rider-details.js --all && node generate-rider-details.js --all --gender women && node generate-race-details.js --all && node generate-teams.js",
+    "build:results": "node generate-results.js --all && node generate-stage-results.js --all && node generate-rider-season.js --all && node generate-teams.js && node scripts/build-season-assets.js",
+    "build:assets": "node scripts/build-season-assets.js",
+    "build:404": "node generate-404.js",
+    "build:archive": "node scripts/build-archive.js",
+    "build:all": "node generate-page.js && node generate-riders-index.js && node generate-riders-women-index.js && node generate-rider-details.js --all && node generate-rider-details.js --all --gender women && node generate-race-details.js --all && node generate-teams.js && node generate-404.js && node scripts/build-season-assets.js",
     "test": "node scripts/test-race-quality.js --all --compact && node scripts/test-footage-review.js && node scripts/test-broadcast-rights.js",
     "test:quick": "node scripts/test-race-quality.js --all --compact",
     "test:footage": "node scripts/test-footage-review.js",
@@ -24,7 +27,9 @@
     "test:results": "node scripts/test-results-completeness.js",
     "test:results-strict": "node scripts/test-results-completeness.js --strict",
     "test:results-verbose": "node scripts/test-results-completeness.js --verbose",
-    "test:ci": "npm run test:quick && npm run test:rights && npm run build:all && npm run test:smoke && npm run test:results"
+    "test:site-links": "node scripts/test-site-links.js",
+    "test:archives": "node scripts/test-archives.js",
+    "test:ci": "npm run test:quick && npm run test:rights && npm run build:all && npm run test:smoke && npm run test:results && npm run test:site-links && npm run test:archives"
   },
   "engines": {
     "node": ">=20"

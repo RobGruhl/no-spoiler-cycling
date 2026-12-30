@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Page not found — No Spoiler Cycling</title>
+<meta name="robots" content="noindex"/>
+<!-- Fonts: system stack (see shared.css); no external font requests. -->
+<link rel="stylesheet" href="/shared.css"/>
+<script>
+// Old-URL rescue: an archived season's race pages now live under /<year>/.
+// Only prepends "/<year>" to the requested path; never sends a reader anywhere else.
+(function () {
+  var ARCHIVES = [2026];
+  // Rider pages each archive holds (no year in their file names).
+  var YEARLESS = {"2026":{"riders":["adam-yates","albert-withen-philipsen","alex-baudin","antonio-tiberi","arnaud-de-lie","ben-healy","biniam-girmay","brandon-mcnulty","christian-scaroni","corbin-strong","egan-bernal","emilien-jeanniere","felix-gall","filippo-ganna","florian-lipowitz","franziska-koch","giulio-ciccone","giulio-pellizzari","isaac-del-toro","jakob-soderqvist","jan-christen","jarno-widar","jasper-philipsen","jay-vine","jhonatan-narvaez","joao-almeida","johannes-staune-mittet","jonas-vingegaard","jonathan-milan","jordi-meeus","juan-ayuso-pesquera","kevin-vauquelin","lenny-martinez","leo-bisiaux","lorenzo-finn","lorenzo-fortunato","mads-pedersen","mathieu-van-der-poel","matteo-jorgenson","matthew-brennan","matthew-riccitello","mattias-skjelmose-jensen","michael-matthews","michael-storer","neilson-powless","olav-kooij","oscar-onley","pablo-torres","paul-magnier","paul-seixas","pello-bilbao","primoz-roglic","remco-evenepoel","richard-carapaz","romain-gregoire1","simon-yates","soren-waerenskjold","tadej-pogacar","thomas-pidcock","thymen-arensman","tim-merlier","tim-rex","tobias-lund-andresen","tom-pidcock","wout-van-aert"],"riders-women":["ally-wollaston","amanda-spratt","anna-henderson","anna-van-der-breggen","antonia-niedermaier","barbara-malcotti","caroline-andersson","cat-ferguson","cedrine-kerbaol","chiara-consonni","chloe-dygert","demi-vollering","dominika-wlodarczyk","eleonora-camilla-gasparrini","eline-jansen","elisa-balsamo","elisa-longo-borghini","elise-chabbey","ellen-van-dijk","evita-muzic","juliette-berthet","karlijn-swinkels","kasia-niewiadoma","katrine-aalerud","kimberley-le-court-pienaar","lara-gillespie","liane-lippert","linda-zanetti","lorena-wiebes","lotte-kopecky","magdeleine-vallieres","marianne-vos","marlen-reusser","mavi-garcia","mie-bjorndal-ottestad","mischa-bredewold","monica-trinca-colonel","niamh-fisher-black","nienke-veenhoven","noemi-ruegg","paula-blasi","pauline-ferrand-prevot","puck-pieterse","riejanne-markus","sarah-van-dam","silvia-persico","susanne-andersen","urska-zigart","usoa-ostolaza","yara-kastelijn"],"results/rider":["adam-yates","alex-baudin","ally-wollaston","anna-van-der-breggen","antonia-niedermaier","antonio-tiberi","arnaud-de-lie","barbara-malcotti","ben-healy","biniam-girmay","brandon-mcnulty","cat-ferguson","cedrine-kerbaol","chiara-consonni","christian-scaroni","corbin-strong","demi-vollering","dominika-wlodarczyk","egan-bernal","eleonora-camilla-gasparrini","eline-jansen","elisa-balsamo","elisa-longo-borghini","elise-chabbey","emilien-jeanniere","evita-muzic","felix-gall","filippo-ganna","florian-lipowitz","franziska-koch","giulio-ciccone","giulio-pellizzari","isaac-del-toro","jakob-soderqvist","jan-christen","jarno-widar","jasper-philipsen","jay-vine","jhonatan-narvaez","joao-almeida","jonas-vingegaard","jonathan-milan","jordi-meeus","juan-ayuso-pesquera","juliette-berthet","karlijn-swinkels","kasia-niewiadoma","kevin-vauquelin","kimberley-le-court-pienaar","lara-gillespie","lenny-martinez","leo-bisiaux","liane-lippert","linda-zanetti","lorena-wiebes","lorenzo-fortunato","lotte-kopecky","mads-pedersen","magdeleine-vallieres","marianne-vos","marlen-reusser","mathieu-van-der-poel","matteo-jorgenson","matthew-brennan","matthew-riccitello","mattias-skjelmose-jensen","michael-matthews","michael-storer","mie-bjorndal-ottestad","mischa-bredewold","monica-trinca-colonel","neilson-powless","niamh-fisher-black","nienke-veenhoven","noemi-ruegg","olav-kooij","oscar-onley","paul-magnier","paul-seixas","paula-blasi","pauline-ferrand-prevot","pello-bilbao","primoz-roglic","puck-pieterse","remco-evenepoel","richard-carapaz","romain-gregoire1","sarah-van-dam","silvia-persico","soren-waerenskjold","tadej-pogacar","thomas-pidcock","thymen-arensman","tim-merlier","tobias-lund-andresen","tom-pidcock","urska-zigart","usoa-ostolaza","wout-van-aert"]}};
+  var path = window.location.pathname;
+  if (/^\/\d{4}\//.test(path)) return;                       // already inside a season tree
+  function go(y) { window.location.replace('/' + y + path + window.location.search + window.location.hash); }
+  var i, y;
+  var rider = path.match(/^\/(riders|riders-women|results\/rider)\/([^\/]+)\.html$/);
+  if (rider) {                                                // newest archive that has this rider page
+    for (i = 0; i < ARCHIVES.length; i++) {
+      y = String(ARCHIVES[i]);
+      if (((YEARLESS[y] || {})[rider[1]] || []).indexOf(rider[2]) !== -1) { go(y); return; }
+    }
+    return;
+  }
+  if (!/^\/(race-details|results)\//.test(path)) return;      // only the sections that moved
+  var file = path.split('/').pop() || '';
+  for (i = 0; i < ARCHIVES.length; i++) {
+    y = String(ARCHIVES[i]);
+    if (new RegExp('(^|-)' + y + '(-|\\.|$)').test(file)) {  // "<id>-2026.html", "…-2026-stage-7.html"
+      go(y);
+      return;
+    }
+  }
+})();
+</script>
+<style>
+.nf{padding:56px 0 24px;border-bottom:1px solid var(--rule)}
+.nf h1{font-family:var(--font-sans);font-weight:800;font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:-.045em;margin:10px 0 0}
+.nf h1 .em{color:var(--signal)}
+.nf .lead{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-top:18px;line-height:1.8;max-width:70ch}
+.nf-list{margin-top:8px}
+.nf-row{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule-soft)}
+.nf-row:hover{background:var(--paper-2)}
+.nf-row .k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.nf-row .v{font-family:var(--font-sans);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.nf-row .go{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+@media (max-width:640px){.nf-row{grid-template-columns:1fr auto}.nf-row .k{display:none}}
+</style>
+</head>
+<body>
+  <div class="rainbow thick"></div>
+  <header class="masthead">
+    <div class="frame">
+      <div class="masthead-inner">
+        <div class="wordmark">No<span class="slash">/</span>Spoiler Cycling
+          <span class="sub">Unofficial spoiler-free cycling calendar · Season MMXXVII</span>
+        </div>
+        <div class="mast-meta">
+          Document <b>NSC/404</b><br/>
+          Status <b>Off route</b>
+        </div>
+      </div>
+      <nav class="navstrip">
+        <a href="/index.html">01 — Calendar</a>
+        <a href="/riders.html">02 — Men's Riders</a>
+        <a href="/riders-women.html">03 — Women's Riders</a>
+        <a href="/about.html">05 — About</a>
+        <span class="spacer"></span>
+        <span class="edition mono">404</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="nf">
+      <div class="eyebrow">Error 404 · Page not found</div>
+      <h1>Off the<br/><span class="em">roadbook.</span></h1>
+      <p class="lead">That page is not on the route sheet. It may have moved when a season was archived — race pages from past seasons now live under their year. Nothing here will spoil a result.</p>
+    </section>
+
+    <section class="nf-list">
+          <a class="nf-row" href="/index.html"><span class="k mono">Current</span><span class="v">The 2027 calendar</span><span class="go mono">Open →</span></a>
+          <a class="nf-row" href="/2026/index.html"><span class="k mono">Archive</span><span class="v">The 2026 season</span><span class="go mono">Open →</span></a>
+          <a class="nf-row" href="/riders.html"><span class="k mono">Startlist</span><span class="v">Men's riders</span><span class="go mono">Open →</span></a>
+          <a class="nf-row" href="/riders-women.html"><span class="k mono">Startlist</span><span class="v">Women's riders</span><span class="go mono">Open →</span></a>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-row">
+        <span>No Spoiler Cycling · 2027 Roadbook</span>
+        <span>§ — Page not found</span>
+        <span>NSC/404</span>
+      </div>
+      <div class="site-legal">
+        <nav class="site-legal-links mono">
+          <a href="/privacy.html">Privacy</a> · <a href="https://github.com/RobGruhl/no-spoiler-cycling/issues">Contact</a> · <a href="/site-info.html#accessibility">Accessibility</a> · <a href="/site-info.html#takedown">Takedown</a> · <span class="past-seasons">Past seasons: <a href="/2026/index.html">2026</a></span>
+        </nav>
+        <p class="site-legal-note mono">Unofficial fan project — not affiliated with the UCI, race organizers, teams, or broadcasters.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

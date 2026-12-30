@@ -133,3 +133,19 @@ footer.foot{border-top:1px solid var(--rule);margin-top:60px;padding:22px 0 40px
 .site-legal-links a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .site-legal-note{margin:0;font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);line-height:1.5;text-transform:none}
 .rider-ph{display:block;width:100%;height:100%}
+
+/* ——— Seasons: archive banner + past-seasons links (lib/site-chrome.js) ——— */
+.season-archive{background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:3px solid var(--uci-yellow)}
+.season-archive .frame{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-top:9px;padding-bottom:9px}
+.season-archive b{font-weight:700;color:var(--uci-yellow)}
+.season-archive a.sa-live{color:var(--paper);border-bottom:1px solid var(--paper);white-space:nowrap}
+.season-archive a.sa-live:hover{color:var(--uci-yellow);border-bottom-color:var(--uci-yellow)}
+.navstrip .past-seasons{padding:10px 18px;color:var(--ink-3);border-right:1px solid var(--rule-soft);white-space:nowrap}
+.navstrip .past-seasons a{padding:0;border-right:0;color:var(--ink);border-bottom:1px solid var(--ink)}
+.navstrip .past-seasons a:hover:not(.on){background:transparent;color:var(--signal);border-bottom-color:var(--signal)}
+.site-legal-links .past-seasons a{color:var(--ink-2);border-bottom-color:var(--rule-soft)}
+/* Phones: the navstrip is already wider than the screen; the nav copy of the link
+   would add ~180px of sideways scroll per archive. The footer carries it instead. */
+@media (max-width:640px){.navstrip .past-seasons{display:none}}
+.cal-empty{padding:60px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;line-height:2}
+.cal-empty a{color:var(--ink);border-bottom:1px solid var(--ink)}

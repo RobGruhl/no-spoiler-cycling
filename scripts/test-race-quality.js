@@ -44,8 +44,11 @@ import { loadRiderIndex, checkCrossRefs } from '../lib/race-cross-references.js'
 import { scanRaceForSpoilers } from '../lib/spoiler-scanner.js';
 import { execSync } from 'child_process';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataPath = join(__dirname, '../data/race-data.json');
+import season from '../lib/season.js';
+
+// The active season's race data: data/race-data.json for the live season,
+// data/seasons/<year>/race-data.json with NSC_SEASON / --season (lib/season.js).
+const dataPath = season.dataPath('race-data.json');
 
 // Parse command line arguments
 function parseArgs() {
@@ -360,7 +363,8 @@ function checkInvariants(race, context = {}, options = {}) {
  */
 function loadPrevRaceIndex() {
   try {
-    const raw = execSync('git show HEAD~1:data/race-data.json', {
+    const raw = execSync(`git show HEAD~1:${season.rel(dataPath)}`, {
+      cwd: season.repoRoot,
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: 64 * 1024 * 1024, // race-data.json is ~6MB and growing
     });
@@ -388,6 +392,16 @@ function checkDatasetInvariants(races) {
     label: 'unique race IDs',
     status: dupIds.length === 0 ? 'pass' : 'fail',
     value: dupIds.length === 0 ? `${races.length} ids OK` : `dupes: ${dupIds.join(', ')}`,
+  });
+
+  // Every id names its season. The results spoiler gates key on race ids, so an
+  // id reused across seasons would carry a reader's "I've watched this" consent
+  // from one year into the next; the 404 page also routes old URLs by this year.
+  const foreignIds = races.filter(r => !season.ownsId(r.id)).map(r => r.id);
+  checks.push({
+    label: `race IDs carry the season year (${season.year})`,
+    status: foreignIds.length === 0 ? 'pass' : 'fail',
+    value: foreignIds.length === 0 ? 'OK' : `missing year: ${foreignIds.slice(0, 8).join(', ')}${foreignIds.length > 8 ? ` … +${foreignIds.length - 8}` : ''}`,
   });
 
   // Unique (raceId, stageNumber)
@@ -987,6 +1001,13 @@ async function main() {
   // Load data
   const data = loadRaceData();
   const races = findRaces(data, options);
+
+  // A brand-new season (right after scripts/rollover-season.js) has no races yet.
+  // That is a valid state, not a failure — there is simply nothing to test.
+  if (data.races.length === 0 && !options.raceId) {
+    console.log(`${colors.green}✓${colors.reset} Season ${season.year} has no races yet (${season.rel(dataPath)}) — nothing to test.`);
+    process.exit(0);
+  }
 
   if (races.length === 0) {
     console.error('No races found matching criteria');

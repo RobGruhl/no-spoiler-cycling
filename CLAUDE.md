@@ -9,13 +9,13 @@ docs, and git history cannot tell you.
 
 ## Hard rules
 
-- Never edit `data/race-data.json` by hand (1.9MB — it exceeds your file-read limit; read it with
-  `node -e` or Grep). Write via `scripts/update-race.js` / `scripts/add-race.js`. Footage URLs go
-  ONLY through `scripts/set-race-footage.js`, which vets the video's real oEmbed title and writes
-  the review record the render gate requires. Script headers document usage.
-- Everything under `race-details/`, `results/`, `riders/`, `riders-women/`, plus `index.html`,
-  `riders.html`, `riders-women.html` is GENERATED. Fix the data or the generator, rebuild — never
-  the HTML. (`about.html`, `privacy.html`, `site-info.html` are hand-maintained.)
+- Never edit `data/race-data.json` by hand (it outgrows your file-read limit — 1.9MB by season's
+  end; read it with `node -e` or Grep). Write via `scripts/update-race.js` / `scripts/add-race.js`.
+  Footage URLs go ONLY through `scripts/set-race-footage.js`, which vets the video's real oEmbed
+  title and writes the review record the render gate requires. Script headers document usage.
+- Everything under `race-details/`, `results/`, `riders/`, `riders-women/`, every `<year>/` tree,
+  plus `index.html`, `riders.html`, `riders-women.html`, `404.html` is GENERATED. Fix the data or
+  the generator, rebuild — never HTML. (`about.html`, `privacy.html`, `site-info.html`: by hand.)
 - Spoiler-safety canon: `no-spoiler-youtube-explainer.md` (verdict ladder — winner revealed only at
   the natural finish) plus the guardrails in `docs/daily-calendar-footage-routine.md`. When in
   doubt, skip: a missing highlight is a non-event; a leaked result is the project's worst failure.
@@ -26,13 +26,22 @@ docs, and git history cannot tell you.
 
 ## Commands
 
-- Build: `npm run build:all` (calendar system) + `npm run build:results` (results system —
-  `build:all` does NOT cover it). Verify: `npm run test:smoke` + `npm run test:results`.
+- Build: `npm run build:all` (calendar) + `npm run build:results` (results — `build:all` does NOT
+  cover it). Verify: `npm run test:smoke` + `npm run test:results` + `npm run test:site-links`.
 - Test: `npm test` (all races + footage-review leak check, ~2s); one race:
-  `npm run test:race -- RACE_ID`; CI runs `npm run test:ci`.
-- Schema enums (terrain, stage types, gender) live in `lib/race-schema.js` — read them there. The
-  icon tables formerly in this file had drifted from the shipped v2 design (pages render text codes
-  like `SUM`, not emoji) and were deleted.
+  `npm run test:race -- RACE_ID`; archives: `npm run test:archives`; CI runs `npm run test:ci`.
+- Schema enums (terrain, stage types, gender): `lib/race-schema.js` (pages render `SUM`, no emoji).
+
+## Seasons
+
+- Live season (`event.year` in `data/race-data.json`): data in `data/`, output at the root.
+  Archived season Y: `data/seasons/Y/` → `Y/`, a complete snapshot. `lib/season.js` alone decides
+  years, paths and the build clock; `NSC_SEASON=Y` selects an archive (`--season Y` only on
+  direct `node` calls). Research helpers in `lib/` still default `year` to 2026 — pass the year.
+- Archives are FROZEN (clock pinned to Y-12-31): writers refuse them unless `NSC_ARCHIVE_WRITE=1`;
+  rebuild with `NSC_SEASON=Y npm run build:archive`. New year: `scripts/rollover-season.js --to Y+1`.
+- Gate keys (spoiler-critical): 2026 keeps the legacy `nsc:results:*` localStorage names, later
+  seasons suffix the year (`…all-clear:2027`); race ids must contain their season year.
 
 ## Cross-repo and environment facts (not discoverable from this repo)
 
@@ -55,8 +64,8 @@ docs, and git history cannot tell you.
   zone `51c5d807aa6566c53c738c13fb69572b`; SSL mode "Full", NOT strict — GitHub Pages cannot
   renew its Let's Encrypt origin cert while proxied, so strict 526'd the site 2026-10-02→04 when
   it expired; DNS edits now happen in the Cloudflare dash, NOT Porkbun — Porkbun only holds the
-  registration). Page views/visits are
-  counted at the edge, zero scripts on the site (privacy.html discloses this — keep it in sync).
+  registration). Page views/visits are counted at the edge, zero scripts on the site
+  (privacy.html discloses this — keep it in sync).
   Dashboard: https://robgruhl.github.io/apollo-telemetry/nsc.html, regenerated 4×/hour by
   `~/Projects/apollo-telemetry` (`scripts/refresh.py`, day-series history in
   `data/nsc-history.json`). Caveat: Porkbun's MX email-forwarding records were carried over, but

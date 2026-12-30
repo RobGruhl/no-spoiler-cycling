@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tour de France 2026 — No Spoiler Cycling</title>
+<!-- Fonts: system stack (see shared.css); no external font requests. -->
+<link rel="stylesheet" href="../shared.css"/>
+<style>
+.crumbs{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);padding:16px 0;border-bottom:1px solid var(--rule-soft)}
+.crumbs a{color:var(--ink-3);border-bottom:1px solid transparent}
+.crumbs a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.crumbs .sep{margin:0 10px;color:var(--rule-soft)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;padding:40px 0 32px;border-bottom:3px solid var(--ink);position:relative}
+.hero .tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.hero h1{font-family:var(--font-sans);font-weight:800;font-size:clamp(56px,6.5vw,104px);line-height:.86;letter-spacing:-.04em;margin:0}
+.hero h1 .em{font-style:italic;font-weight:500;color:var(--signal)}
+.hero .sub{font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;color:var(--ink-2);margin-top:18px;max-width:62ch;line-height:1.5}
+.hero aside{border-left:1px solid var(--rule);padding-left:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;align-content:start}
+.stat{display:block}
+.stat .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.stat .v{font-family:var(--font-sans);font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1;margin-top:4px}
+.stat .v.sm{font-size:18px;line-height:1.15}
+.stat .v.mono{font-family:var(--font-mono);font-weight:600;letter-spacing:-.01em}
+.section{padding:28px 0;border-bottom:1px solid var(--rule-soft)}
+.section h2{font-family:var(--font-sans);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+.section .eyebrow{margin-bottom:4px}
+.placeholder{display:inline-block;border:1px dashed var(--ink-3);padding:2px 8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-left:10px;vertical-align:middle;border-radius:2px}
+.section.watch{background:linear-gradient(180deg, rgba(200,16,46,.04), transparent 70%)}
+.wtable{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule);margin-top:14px}
+.wrow{display:grid;grid-template-columns:200px 1fr 120px;gap:0;padding:16px 0;border-bottom:1px solid var(--rule-soft);align-items:center}
+.wrow .w-geo{display:flex;align-items:center;gap:10px;padding:0 10px 0 0}
+.wrow .w-flag{font-size:24px;line-height:1}
+.wrow .w-name{font-family:var(--font-sans);font-weight:600;font-size:14px;letter-spacing:-.005em}
+.wrow .w-bc{padding:0 16px;min-width:0}
+.wrow .w-bc-name{font-family:var(--font-sans);font-weight:600;font-size:15px;letter-spacing:-.005em;line-height:1.2}
+.wrow .w-bc-meta{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.wrow .w-bc-notes{font-family:var(--font-sans);font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+.wrow .w-alts{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 14px;font-family:var(--font-mono);font-size:11px}
+.wrow .w-alt{display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+.wrow .w-alt a{border-bottom:1px solid var(--rule-soft);color:var(--ink)}
+.wrow .w-alt a:hover{border-bottom-color:var(--ink)}
+.wrow .w-altmeta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.wrow .w-cta{text-align:right}
+.watch-cta{display:inline-flex;align-items:center;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border:1px solid var(--ink);line-height:1;transition:background .12s,color .12s}
+.watch-cta:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+.watch-cta.disabled{background:transparent;color:var(--ink-3);border-color:var(--rule-soft);cursor:default}
+.w-yt{margin-top:18px;padding:14px;border:1px dashed var(--rule);display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:11.5px;letter-spacing:.08em}
+.w-yt-lbl{font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
+.w-yt a{border-bottom:1px solid var(--rule-soft);color:var(--ink)}
+.w-yt a:hover{border-bottom-color:var(--ink)}
+.w-yt .sep{color:var(--rule-soft);margin:0 4px}
+.yh-block{margin-top:18px;border:1px solid var(--rule);padding:14px}
+.yh-lbl{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.yh-cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.yh-cards{grid-template-columns:repeat(2,1fr)}}
+.yh-card{display:block;padding:12px 14px;border:1px solid var(--rule);background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .12s,background .12s}
+.yh-card:hover{border-color:var(--ink);background:var(--paper-2)}
+.yh-card-head{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.yh-icon{color:var(--signal);font-size:13px}
+.yh-title{font-weight:500;font-size:14px;line-height:1.3}
+.yh-card-meta{font-size:11px;letter-spacing:.06em;color:var(--ink-3);text-transform:lowercase;margin-bottom:6px}
+.yh-card-note{font-size:12px;line-height:1.45;color:var(--ink-2)}
+.stage-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.stage-cta{display:inline-grid;grid-template-rows:auto auto;gap:4px;padding:14px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);transition:background .12s,color .12s}
+.stage-cta.primary:hover{background:var(--signal);border-color:var(--signal)}
+.stage-cta.highlights{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.stage-cta.highlights:hover{background:var(--paper-2)}
+.stage-cta-label{font-family:var(--font-sans);font-weight:700;font-size:15px;letter-spacing:-.005em;line-height:1}
+.stage-cta-meta{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.stage-geo-links{margin-top:16px;padding:12px 14px;border:1px solid var(--rule-soft);display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:11.5px;letter-spacing:.08em}
+.stage-geo-lbl{font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
+.stage-geo-links a{border-bottom:1px solid var(--rule-soft);color:var(--ink)}
+.stage-geo-links a:hover{border-bottom-color:var(--ink)}
+.stage-geo-links .sep{color:var(--rule-soft);margin:0 4px}
+.statband{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:18px}
+.statband .s{padding:20px 16px;border-right:1px solid var(--rule-soft)}
+.statband .s:last-child{border-right:0}
+.statband .s .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.statband .s .v{font-family:var(--font-sans);font-weight:700;font-size:30px;letter-spacing:-.02em;margin-top:6px;line-height:1}
+.statband .s .v small{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;margin-left:4px}
+.statband .s .v.sm{font-size:16px;line-height:1.2}
+.statband .s .v.mono{font-family:var(--font-mono);font-weight:600}
+.sectors{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule);margin-top:14px}
+.sec{display:grid;grid-template-columns:80px 56px 1fr 90px 90px;gap:0;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:center}
+.sec .c{padding:0 10px;min-width:0}
+.sec .c.first{padding-left:0}
+.sec .km{font-family:var(--font-mono);font-weight:600;font-size:14px}
+.sec .km small{color:var(--ink-3);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:2px}
+.sec .no{font-family:var(--font-sans);font-weight:800;font-size:24px;letter-spacing:-.03em}
+.sec .nm{font-family:var(--font-sans);font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis}
+.sec .ln{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);text-align:right}
+.sec .rt{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-align:right}
+.sec.five{background:linear-gradient(90deg, rgba(200,16,46,.08), transparent 55%)}
+.sec.five .no{color:var(--signal)}
+.sec:hover{background:var(--paper-2)}
+.climbs{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule);margin-top:14px}
+.climb{display:grid;grid-template-columns:80px 70px 1fr 90px 120px;gap:0;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:center}
+.climb .c{padding:0 10px;min-width:0}
+.climb .c.first{padding-left:0}
+.climb .km{font-family:var(--font-mono);font-weight:600;font-size:14px}
+.climb .km small{color:var(--ink-3);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:2px}
+.climb .cat{font-family:var(--font-mono);font-weight:700;font-size:14px;letter-spacing:.1em}
+.climb .cat.hc{color:var(--signal)}
+.climb .nm{font-family:var(--font-sans);font-weight:600;font-size:16px}
+.climb .ln{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);text-align:right}
+.climb .gr{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-align:right;color:var(--ink-2)}
+.climb:hover{background:var(--paper-2)}
+.fav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);margin-top:14px}
+.fav .card{padding:18px;border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);display:grid;grid-template-rows:auto auto auto;gap:6px}
+.fav .card:nth-child(3n){border-right:0}
+.fav .card .no{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--ink-3)}
+.fav .card .nm{font-family:var(--font-sans);font-weight:700;font-size:20px;letter-spacing:-.015em}
+.fav .card .tm{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
+.fav .card .ft .st{color:var(--ink)}
+.fav .card.outsider{background:var(--paper-2)}
+.fav .card.outsider .no{color:var(--signal)}
+.fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
+.fav .sub{grid-column:1/-1;padding:10px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid var(--rule-soft);border-top:1px solid var(--rule)}
+.sl .sub{grid-column:1/-1;padding:10px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-top:1px solid var(--rule)}
+.sl .riderx.outsider::before{content:"✦  ";color:var(--signal);font-weight:600}
+.route{margin-top:14px}
+.route svg{width:100%;height:220px;display:block;border:1px solid var(--rule);background:var(--paper)}
+.route .cap{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+.winners{display:grid;grid-template-columns:60px 1fr 1fr 80px;border-top:1px solid var(--rule);margin-top:14px}
+.winners > *{padding:10px;border-bottom:1px solid var(--rule-soft);font-family:var(--font-sans)}
+.winners .yr{font-family:var(--font-mono);font-weight:600;color:var(--ink-3)}
+.winners .who{font-weight:600}
+.winners .tm{font-family:var(--font-mono);color:var(--ink-2);font-size:12px}
+.winners .gp{font-family:var(--font-mono);text-align:right;color:var(--ink-3);font-size:12px}
+.narratives{margin-top:10px}
+.narratives li{font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--ink-2);margin:8px 0;padding-left:18px;position:relative}
+.narratives li::before{content:"§";position:absolute;left:0;color:var(--ink-3);font-family:var(--font-mono);font-weight:600}
+.ed-notes{list-style:none;padding:0;margin:14px 0 0}
+.ed-notes li{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:baseline;padding:12px 14px;border:1px solid var(--rule-soft);margin-bottom:8px;background:var(--paper-2)}
+@media (max-width:640px){.ed-notes li{grid-template-columns:1fr;gap:4px}}
+.ed-notes .en-kind{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.ed-notes .en-text{font-family:var(--font-sans);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.prose{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink-2);margin:10px 0;max-width:72ch}
+.cxl-banner{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding:16px 18px;border:2px solid var(--uci-red);background:rgba(200,16,46,.06)}
+.cxl-banner .cxl-mark{font-family:var(--font-mono);font-weight:700;font-size:22px;color:var(--uci-red);line-height:1}
+.cxl-banner .cxl-text{font-family:var(--font-sans);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.cxl-banner .cxl-text b{color:var(--uci-red);letter-spacing:.02em}
+.stamp{position:absolute;top:40px;right:0;transform:rotate(-6deg);border:2px solid var(--signal);color:var(--signal);padding:8px 14px;font-family:var(--font-mono);font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;line-height:1.1;text-align:center;pointer-events:none}
+.stamp b{display:block;font-size:16px;letter-spacing:.06em;color:var(--signal);margin-top:2px}
+.stages{display:grid;grid-template-columns:1fr;gap:0;margin-top:16px;border-top:1px solid var(--rule)}
+.stage{position:relative;display:grid;grid-template-columns:68px 80px 120px 1.2fr 80px 80px 1fr;gap:0;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:center;color:inherit}
+.stage.qs{background:linear-gradient(90deg, rgba(200,16,46,.08), transparent 60%)}
+.stage.has-link{cursor:pointer}
+.stage-cover{position:absolute;inset:0;z-index:1;border:0;font-size:0;line-height:0}
+.stage .c{padding:0 10px;min-width:0}
+.stage .res-tag{position:relative;z-index:2}
+.stage .c.first{padding-left:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;justify-content:center}
+.stage .no{font-family:var(--font-sans);font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1}
+.stage .no.qs{color:var(--signal)}
+.stage .badges{position:relative;z-index:2;display:flex;align-items:center;gap:5px}
+.stage .res-tag{display:inline-block;padding:2px 6px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--signal);color:var(--paper);border:1px solid var(--signal);text-decoration:none}
+.stage .res-tag:hover{background:var(--ink);border-color:var(--ink)}
+.stage .watch-flame{font-family:var(--font-mono);font-size:11px;font-weight:600;line-height:1;color:var(--ink-2);white-space:nowrap;cursor:default}
+.stage .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.stage .dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em}
+.stage .rt{font-family:var(--font-sans);font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage .rt .arr{color:var(--ink-3);margin:0 .4em}
+.stage .km{font-family:var(--font-mono);font-size:13px;font-weight:600;text-align:right;letter-spacing:.02em}
+.stage .km small{display:block;font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+.stage .terrcell{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+.stage .desc{font-family:var(--font-sans);font-size:12.5px;color:var(--ink-2);line-height:1.45;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.stage:hover{background:var(--paper-2)}
+.stage.qs:hover{background:rgba(200,16,46,.12)}
+.twocol{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;margin-top:14px}
+.sl{display:grid;grid-template-columns:44px 1fr 1fr;gap:0;border-top:1px solid var(--rule)}
+.sl > *{padding:10px 10px;border-bottom:1px solid var(--rule-soft);font-family:var(--font-sans)}
+.sl .num{font-family:var(--font-mono);font-weight:600;padding-left:0;color:var(--ink-3)}
+.sl .riderx{font-weight:600}
+.sl .team{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);letter-spacing:.02em}
+.jerseys{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.jersey{border:1px solid var(--rule);padding:14px;display:grid;grid-template-rows:36px auto auto auto;gap:6px}
+.jersey .band{height:36px;border:1px solid var(--rule-soft)}
+.jersey .native{font-family:var(--font-sans);font-weight:600;font-size:14px;color:var(--ink);font-style:italic}
+.jersey .name{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.jersey .desc{font-family:var(--font-sans);font-size:12.5px;color:var(--ink-2);line-height:1.4}
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:20px}
+  .statband{grid-template-columns:repeat(2,1fr)}
+  .statband .s{border-bottom:1px solid var(--rule-soft)}
+  .fav{grid-template-columns:1fr}
+  .stamp{display:none}
+  .stage{grid-template-columns:48px 70px 1fr 70px}
+  .stage .c.dt,.stage .c.terrcell,.stage .c.desc{display:none}
+  .twocol{grid-template-columns:1fr}
+  .jerseys{grid-template-columns:repeat(2,1fr)}
+  .sec{grid-template-columns:60px 40px 1fr 70px}
+  .sec .c.rt{display:none}
+  .climb{grid-template-columns:60px 50px 1fr 80px}
+  .climb .c.gr{display:none}
+  .wrow{grid-template-columns:1fr;gap:10px;padding:14px 10px}
+  .wrow .w-cta{text-align:left}
+}
+</style>
+</head>
+<body>
+  <aside class="season-archive" role="note" aria-label="Season archive"><div class="frame"><span class="sa-label"><b>2026 season archive</b> · this season is complete</span><a class="sa-live" href="../../index.html">Go to the current season →</a></div></aside>
+  <div class="rainbow thick"></div>
+  <header class="masthead">
+    <div class="frame">
+      <div class="masthead-inner">
+        <div class="wordmark">No<span class="slash">/</span>Spoiler Cycling
+          <span class="sub">Unofficial spoiler-free cycling · Race Sheet · Season MMXXVI</span>
+        </div>
+        <div class="mast-meta">
+          Document <b>NSC/TOUR-DE-FRANCE</b><br/>
+          Built <b>2026-12-31</b>
+        </div>
+      </div>
+      <nav class="navstrip">
+        <a href="../index.html" class="on">01 — Calendar</a>
+        <a href="../riders.html">02 — Men's Riders</a>
+        <a href="../riders-women.html">03 — Women's Riders</a>
+        <a href="../results/teams.html">04 — Teams <sup style="color:var(--signal);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;font-weight:600">spoilers</sup></a>
+        <a href="../../about.html">05 — About</a>
+        <span class="spacer"></span>
+        <span class="edition mono">§ Race Sheet</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="crumbs"><a href="../index.html">Calendar</a><span class="sep">/</span>July 2026<span class="sep">/</span>Tour de France</div>
+    
+    <section class="hero">
+      <div>
+        <div class="tag">
+          <span class="code inv">2.UWT</span>
+          
+          <span>Stage race · 21 stages · 3332 km</span>
+          <span>★★★★★</span>
+        </div>
+        <h1>Tour de France</h1>
+        <p class="sub">The 2026 Tour de France starts in Barcelona, Spain for the first time in history, featuring 21 stages over 23 days covering approximately 3,332 km. The Grand Départ begins with a team time trial up Montjuïc, followed by three stages in Catalonia before crossing into France. The race features eight mountain stages including summit finishes at iconic climbs, two individual time trials, and rest days in key positions. The third week features a demanding finale through the Alps with classic climbs including Mont Ventoux and the Galibier region.</p>
+      </div>
+      <aside>
+        <div class="stat"><span class="k">Dates</span><span class="v sm">Jul 4–26 2026</span></div>
+        <div class="stat"><span class="k">Country</span><span class="v sm">France</span></div>
+        <div class="stat"><span class="k">Stages</span><span class="v">21</span></div>
+        <div class="stat"><span class="k">Total km</span><span class="v mono">3332</span></div>
+        <div class="stat"><span class="k">Coverage</span><span class="v sm">Peacock (NBC Sports)</span></div>
+        <div class="stat"><span class="k">Category</span><span class="v sm">2.UWT</span></div>
+        <div class="stat results-stat"><span class="k">Results</span><span class="v sm"><a href="../results/race/tour-de-france-2026.html" style="border-bottom:1px solid var(--signal);color:var(--signal);font-weight:600">View → <small style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:400">spoilers</small></a></span></div>
+      </aside>
+    </section>
+
+    
+
+    <section class="section watch">
+    <div class="eyebrow">§ Watch</div>
+    <h2>Where to watch</h2>
+    <div class="wtable"><div class="wrow">
+      <div class="w-geo"><span class="w-flag">🇺🇸</span><span class="w-name">United States</span></div>
+      <div class="w-bc">
+        <div class="w-bc-name">Peacock (NBC Sports)</div>
+        <div class="w-bc-meta mono">streaming · LIVE · $</div>
+        <div class="w-bc-notes">Exclusive US live home of all 21 stages (NBC Sports/ASO rights through 2029). Peacock Premium subscription required; select stages also air on the NBC broadcast network.</div>
+        
+      </div>
+      <div class="w-cta"><a class="watch-cta" href="https://www.peacocktv.com/sports/cycling" target="_blank" rel="noopener">Watch →</a></div>
+    </div><div class="wrow">
+      <div class="w-geo"><span class="w-flag">🇨🇦</span><span class="w-name">Canada</span></div>
+      <div class="w-bc">
+        <div class="w-bc-name">FloBikes</div>
+        <div class="w-bc-meta mono">streaming · LIVE · $</div>
+        <div class="w-bc-notes">Exclusive Canadian streaming home; world feed with English commentary. Geo-restricted to Canada.</div>
+        
+      </div>
+      <div class="w-cta"><a class="watch-cta" href="https://www.flobikes.com/events/14817735-2026-tour-de-france" target="_blank" rel="noopener">Watch →</a></div>
+    </div><div class="wrow">
+      <div class="w-geo"><span class="w-flag">🇬🇧</span><span class="w-name">United Kingdom</span></div>
+      <div class="w-bc">
+        <div class="w-bc-name">TNT Sports (via HBO Max)</div>
+        <div class="w-bc-meta mono">streaming · LIVE · $</div>
+        <div class="w-bc-notes">Warner Bros. Discovery holds exclusive UK &amp; Ireland rights for 2026 — ITV dropped cycling after 2025. Every stage live on TNT Sports, streamed via HBO Max. Broadcaster page may show live standings.</div>
+        <div class="w-alts"><span class="w-alt"><a href="https://www.s4c.cymru/en/" target="_blank" rel="noopener">S4C (free-to-air, ~7 stages) →</a><span class="w-altmeta mono">LIVE · free</span></span><span class="w-alt"><a href="https://www.channel5.com/" target="_blank" rel="noopener">Channel 5 (free-to-air highlights) →</a><span class="w-altmeta mono">HIGHLIGHTS · free</span></span></div>
+      </div>
+      <div class="w-cta"><a class="watch-cta" href="https://www.tntsports.co.uk/cycling/tour-de-france/" target="_blank" rel="noopener">Watch →</a></div>
+    </div><div class="wrow">
+      <div class="w-geo"><span class="w-flag">🇦🇺</span><span class="w-name">Australia</span></div>
+      <div class="w-bc">
+        <div class="w-bc-name">SBS</div>
+        <div class="w-bc-meta mono">free-to-air · LIVE · free</div>
+        <div class="w-bc-notes">Free-to-air: every stage live and free on SBS / SBS Viceland and streamed free on SBS On Demand (geo-restricted to Australia).</div>
+        
+      </div>
+      <div class="w-cta"><a class="watch-cta" href="https://www.sbs.com.au/sport/tour-de-france" target="_blank" rel="noopener">Watch →</a></div>
+    </div><div class="wrow">
+      <div class="w-geo"><span class="w-flag">🇫🇷</span><span class="w-name">France</span></div>
+      <div class="w-bc">
+        <div class="w-bc-name">France Télévisions</div>
+        <div class="w-bc-meta mono">free-to-air · LIVE · free</div>
+        <div class="w-bc-notes">Free-to-air: all 21 stages live and free on France 2/3 and france.tv (geo-restricted to France). ASO deal through 2030.</div>
+        
+      </div>
+      <div class="w-cta"><a class="watch-cta" href="https://www.france.tv/sport/tour-de-france/" target="_blank" rel="noopener">Watch →</a></div>
+    </div></div>
+    <div class="w-yt mono">
+    <span class="w-yt-lbl">YouTube</span>
+    <a href="https://www.youtube.com/%40LeTourDeFrance" target="_blank" rel="noopener">@LeTourDeFrance · extended-highlights</a><span class="sep">·</span><a href="https://www.youtube.com/%40NBCSports" target="_blank" rel="noopener">@NBCSports · extended-highlights</a><span class="sep">·</span><a href="https://www.youtube.com/%40gcnracing" target="_blank" rel="noopener">@gcnracing · highlights</a>
+  </div>
+    
+    <p class="prose" style="margin-top:10px;font-size:12px;letter-spacing:.04em">⚠️ Spoiler warning: live streams and broadcaster home pages may show current standings. Disable autoplay &amp; avoid sidebar recommendations on YouTube.</p>
+  </section>
+
+    <section class="section">
+      <div class="eyebrow">§ 02 — Stages</div>
+      <h2>The route, day by day</h2>
+      <div class="stages">
+        <div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-1.html" aria-label="Stage 1 details"></a>
+      <div class="c first"><span class="no">1</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-1.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">TTT</div>
+      <div class="c dt">Sat, Jul 4</div>
+      <div class="c rt">Barcelona <span class="arr">→</span> Barcelona</div>
+      <div class="c km">19.7<small>km</small></div>
+      <div class="c terrcell">CIRCUIT</div>
+      <div class="c desc">Team time trial with two climbs of Montjuïc; technical city-center course</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-2.html" aria-label="Stage 2 details"></a>
+      <div class="c first"><span class="no">2</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-2.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Sun, Jul 5</div>
+      <div class="c rt">Tarragona <span class="arr">→</span> Barcelona</div>
+      <div class="c km">180<small>km</small></div>
+      <div class="c terrcell">HILLY · SUMMIT-FINISH</div>
+      <div class="c desc">Repeated short climb to Montjuïc Castle (1.6 km at up to 13%), punchy circuit-style finish</div>
+    </div><div class="stage qs has-link"><a class="stage-cover" href="tour-de-france-2026-stage-3.html" aria-label="Stage 3 details"></a>
+      <div class="c first"><span class="no qs">3</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-3.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN<br/>QUEEN</div>
+      <div class="c dt">Mon, Jul 6</div>
+      <div class="c rt">Granollers <span class="arr">→</span> Les Angles</div>
+      <div class="c km">196<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">First summit finish at high Pyrenean ski station Les Angles</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-4.html" aria-label="Stage 4 details"></a>
+      <div class="c first"><span class="no">4</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-4.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Tue, Jul 7</div>
+      <div class="c rt">Carcassonne <span class="arr">→</span> Foix</div>
+      <div class="c km">182<small>km</small></div>
+      <div class="c terrcell">HILLY</div>
+      <div class="c desc">Hilly transition stage through the Pyrenean foothills</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-5.html" aria-label="Stage 5 details"></a>
+      <div class="c first"><span class="no">5</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-5.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Wed, Jul 8</div>
+      <div class="c rt">Lannemezan <span class="arr">→</span> Pau</div>
+      <div class="c km">158<small>km</small></div>
+      <div class="c terrcell">FLAT</div>
+      <div class="c desc">Flat sprinters&#39; stage</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-6.html" aria-label="Stage 6 details"></a>
+      <div class="c first"><span class="no">6</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-6.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Thu, Jul 9</div>
+      <div class="c rt">Pau <span class="arr">→</span> Gavarnie-Gèdre</div>
+      <div class="c km">186<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Classic Pyrenean giants: Col d&#39;Aspin and Col du Tourmalet before summit finish at Gavarnie-Gèdre</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-7.html" aria-label="Stage 7 details"></a>
+      <div class="c first"><span class="no">7</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-7.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Fri, Jul 10</div>
+      <div class="c rt">Hagetmau <span class="arr">→</span> Bordeaux</div>
+      <div class="c km">175<small>km</small></div>
+      <div class="c terrcell">FLAT</div>
+      <div class="c desc">Flat sprinters&#39; stage through the Landes forest</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-8.html" aria-label="Stage 8 details"></a>
+      <div class="c first"><span class="no">8</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-8.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Sat, Jul 11</div>
+      <div class="c rt">Périgueux <span class="arr">→</span> Bergerac</div>
+      <div class="c km">182<small>km</small></div>
+      <div class="c terrcell">FLAT</div>
+      <div class="c desc">Flat sprinters&#39; stage in the Dordogne</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-9.html" aria-label="Stage 9 details"></a>
+      <div class="c first"><span class="no">9</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-9.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Sun, Jul 12</div>
+      <div class="c rt">Malemort <span class="arr">→</span> Ussel</div>
+      <div class="c km">185<small>km</small></div>
+      <div class="c terrcell">HILLY</div>
+      <div class="c desc">Hilly breakaway terrain in the Corrèze</div>
+    </div><div class="stage">
+      <div class="c first"><span class="no">—</span><span class="badges"></span></div>
+      <div class="c lbl">REST</div>
+      <div class="c dt">Mon, Jul 13</div>
+      <div class="c rt">Cantal</div>
+      <div class="c km">—<small>km</small></div>
+      <div class="c terrcell"></div>
+      <div class="c desc">First rest day in the Cantal region</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-10.html" aria-label="Stage 10 details"></a>
+      <div class="c first"><span class="no">10</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-10.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Tue, Jul 14</div>
+      <div class="c rt">Aurillac <span class="arr">→</span> Le Lioran</div>
+      <div class="c km">167<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Bastille Day mountain stage in the Massif Central with summit finish at Le Lioran</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-11.html" aria-label="Stage 11 details"></a>
+      <div class="c first"><span class="no">11</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-11.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Wed, Jul 15</div>
+      <div class="c rt">Vichy <span class="arr">→</span> Nevers</div>
+      <div class="c km">161<small>km</small></div>
+      <div class="c terrcell">FLAT</div>
+      <div class="c desc">Flat transition stage</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-12.html" aria-label="Stage 12 details"></a>
+      <div class="c first"><span class="no">12</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-12.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Thu, Jul 16</div>
+      <div class="c rt">Magny-Cours <span class="arr">→</span> Chalon-sur-Saône</div>
+      <div class="c km">181<small>km</small></div>
+      <div class="c terrcell">FLAT</div>
+      <div class="c desc">Flat stage starting from the Magny-Cours racing circuit</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-13.html" aria-label="Stage 13 details"></a>
+      <div class="c first"><span class="no">13</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-13.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Fri, Jul 17</div>
+      <div class="c rt">Dole <span class="arr">→</span> Belfort</div>
+      <div class="c km">205<small>km</small></div>
+      <div class="c terrcell">HILLY</div>
+      <div class="c desc">Long hilly stage through the Jura foothills</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-14.html" aria-label="Stage 14 details"></a>
+      <div class="c first"><span class="no">14</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-14.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Sat, Jul 18</div>
+      <div class="c rt">Mulhouse <span class="arr">→</span> Le Markstein</div>
+      <div class="c km">155<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Vosges mountain stage: Grand Ballon, Col du Page, Ballon d&#39;Alsace, Col du Haag</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-15.html" aria-label="Stage 15 details"></a>
+      <div class="c first"><span class="no">15</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-15.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Sun, Jul 19</div>
+      <div class="c rt">Champagnole <span class="arr">→</span> Plateau de Solaison</div>
+      <div class="c km">184<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Very steep summit finish at Plateau de Solaison; includes Le Salève at ~11% avg over 4.7 km</div>
+    </div><div class="stage">
+      <div class="c first"><span class="no">—</span><span class="badges"></span></div>
+      <div class="c lbl">REST</div>
+      <div class="c dt">Mon, Jul 20</div>
+      <div class="c rt">Haute-Savoie</div>
+      <div class="c km">—<small>km</small></div>
+      <div class="c terrcell"></div>
+      <div class="c desc">Second rest day before the Alpine finale</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-16.html" aria-label="Stage 16 details"></a>
+      <div class="c first"><span class="no">16</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-16.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ITT</div>
+      <div class="c dt">Tue, Jul 21</div>
+      <div class="c rt">Évian-les-Bains <span class="arr">→</span> Thonon-les-Bains</div>
+      <div class="c km">26<small>km</small></div>
+      <div class="c terrcell">ITT</div>
+      <div class="c desc">Individual time trial along Lake Geneva</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-17.html" aria-label="Stage 17 details"></a>
+      <div class="c first"><span class="no">17</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-17.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Wed, Jul 22</div>
+      <div class="c rt">Chambéry <span class="arr">→</span> Voiron</div>
+      <div class="c km">175<small>km</small></div>
+      <div class="c terrcell">FLAT</div>
+      <div class="c desc">Flat transition stage before the Alpine finale</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-18.html" aria-label="Stage 18 details"></a>
+      <div class="c first"><span class="no">18</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-18.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Thu, Jul 23</div>
+      <div class="c rt">Voiron <span class="arr">→</span> Orcières-Merlette</div>
+      <div class="c km">185<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Mountain stage with summit finish at the ski station Orcières-Merlette</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-19.html" aria-label="Stage 19 details"></a>
+      <div class="c first"><span class="no">19</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-19.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Fri, Jul 24</div>
+      <div class="c rt">Gap <span class="arr">→</span> Alpe d&#39;Huez</div>
+      <div class="c km">128<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Short but brutal mountain stage finishing atop the legendary Alpe d&#39;Huez</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-20.html" aria-label="Stage 20 details"></a>
+      <div class="c first"><span class="no">20</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-20.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">MTN</div>
+      <div class="c dt">Sat, Jul 25</div>
+      <div class="c rt">Le Bourg-d&#39;Oisans <span class="arr">→</span> Alpe d&#39;Huez</div>
+      <div class="c km">171<small>km</small></div>
+      <div class="c terrcell">MOUNTAIN · SUMMIT-FINISH</div>
+      <div class="c desc">Queen stage: Col de la Croix de Fer, Col du Télégraphe, Col du Galibier (roof of the Tour), Col de Sarenne, Alpe d&#39;Huez. ~5,600m elevation gain</div>
+    </div><div class="stage has-link"><a class="stage-cover" href="tour-de-france-2026-stage-21.html" aria-label="Stage 21 details"></a>
+      <div class="c first"><span class="no">21</span><span class="badges"><a class="res-tag" href="../results/race/tour-de-france-2026-stage-21.html" title="View stage results (spoilers)">R</a></span></div>
+      <div class="c lbl">ROAD</div>
+      <div class="c dt">Sun, Jul 26</div>
+      <div class="c rt">Thoiry <span class="arr">→</span> Paris</div>
+      <div class="c km">130<small>km</small></div>
+      <div class="c terrcell">FLAT · CIRCUIT</div>
+      <div class="c desc">Ceremonial finale with multiple ascents of Rue Lepic/Montmartre before Champs-Élysées sprint</div>
+    </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">§ 03 — Startlist &amp; Jerseys</div>
+      <h2>Who to watch &amp; what to watch for</h2>
+      <div class="twocol">
+        <div>
+          <h3 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;font-weight:500">Top Starters</h3>
+          
+    <div class="sl">
+      <div class="num">01</div>
+            <div class="riderx">T. Pogačar</div>
+            <div class="team">UAE Team Emirates - XRG</div><div class="num">02</div>
+            <div class="riderx">I. Del Toro</div>
+            <div class="team">UAE Team Emirates - XRG</div><div class="num">03</div>
+            <div class="riderx">J. Vingegaard</div>
+            <div class="team">Team Visma | Lease a Bike</div><div class="num">04</div>
+            <div class="riderx">M. Pedersen</div>
+            <div class="team">Lidl - Trek</div><div class="num">05</div>
+            <div class="riderx">R. Evenepoel</div>
+            <div class="team">Red Bull - BORA - hansgrohe</div><div class="num">06</div>
+            <div class="riderx">M. Van der Poel</div>
+            <div class="team">Alpecin-Premier Tech</div><div class="num">07</div>
+            <div class="riderx">A. De Lie</div>
+            <div class="team">Lotto Intermarché</div><div class="num">08</div>
+            <div class="riderx">J. Ayuso</div>
+            <div class="team">Lidl - Trek</div><div class="num">09</div>
+            <div class="riderx">G. Ciccone</div>
+            <div class="team">Lidl - Trek</div><div class="num">10</div>
+            <div class="riderx">B. McNulty</div>
+            <div class="team">UAE Team Emirates - XRG</div><div class="num">11</div>
+            <div class="riderx">K. Vauquelin</div>
+            <div class="team">Netcompany INEOS Cycling Team</div><div class="num">12</div>
+            <div class="riderx">T. Merlier</div>
+            <div class="team">Soudal Quick-Step</div><div class="num">13</div>
+            <div class="riderx">W. Van Aert</div>
+            <div class="team">Team Visma | Lease a Bike</div><div class="num">14</div>
+            <div class="riderx">J. Philipsen</div>
+            <div class="team">Alpecin-Premier Tech</div>
+      <div class="sub">✦ Outsiders &amp; Espoirs</div>
+      <div class="num">15</div>
+            <div class="riderx outsider">P. Seixas</div>
+            <div class="team">Decathlon CMA CGM Team</div><div class="num">16</div>
+            <div class="riderx outsider">A. Tiberi</div>
+            <div class="team">Bahrain - Victorious</div><div class="num">17</div>
+            <div class="riderx outsider">T. Pidcock</div>
+            <div class="team">Pinarello-Q36.5 Pro Cycling Team</div>
+    </div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;font-weight:500">Jerseys</h3>
+          <div class="jerseys"><div class="jersey">
+    <div class="band" style="background:#fde047"></div>
+    <div class="native">Maillot Jaune</div>
+    <div class="name">Yellow Jersey</div>
+    <div class="desc">Overall GC leader on aggregate time — the most prestigious jersey in cycling.</div>
+  </div><div class="jersey">
+    <div class="band" style="background:#22c55e"></div>
+    <div class="native">Maillot Vert</div>
+    <div class="name">Green Jersey</div>
+    <div class="desc">Points classification leader — sprint stages and intermediate sprints.</div>
+  </div><div class="jersey">
+    <div class="band" style="background:#ffffff;background-image:radial-gradient(#dc2626 22%,transparent 24%);background-size:14px 14px;background-position:0 0,7px 7px"></div>
+    <div class="native">Maillot à Pois Rouges</div>
+    <div class="name">Polka Dot Jersey</div>
+    <div class="desc">King of the Mountains — best climber across categorised ascents.</div>
+  </div><div class="jersey">
+    <div class="band" style="background:#ffffff"></div>
+    <div class="native">Maillot Blanc</div>
+    <div class="name">White Jersey</div>
+    <div class="desc">Best Young Rider — top GC rider under 26.</div>
+  </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">§ 04 — GC Favourites</div>
+      <h2>Fight for the overall</h2>
+      <div class="fav"><div class="card">
+        <div class="no">№ 01 · CLIMBER</div>
+        <div class="nm">T. Pogačar</div>
+        <div class="tm">UAE Team Emirates - XRG</div>
+        <div class="ft"><span>UCI #1</span><span class="st">★★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 02 · ONE-DAY</div>
+        <div class="nm">I. Del Toro</div>
+        <div class="tm">UAE Team Emirates - XRG</div>
+        <div class="ft"><span>UCI #2</span><span class="st">★★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 03 · GC-CONTENDER</div>
+        <div class="nm">J. Vingegaard</div>
+        <div class="tm">Team Visma | Lease a Bike</div>
+        <div class="ft"><span>UCI #3</span><span class="st">★★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 04 · ONE-DAY</div>
+        <div class="nm">M. Pedersen</div>
+        <div class="tm">Lidl - Trek</div>
+        <div class="ft"><span>UCI #5</span><span class="st">★★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 05 · TIME-TRIALIST</div>
+        <div class="nm">R. Evenepoel</div>
+        <div class="tm">Red Bull - BORA - hansgrohe</div>
+        <div class="ft"><span>UCI #6</span><span class="st">★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 06 · ONE-DAY</div>
+        <div class="nm">M. Van der Poel</div>
+        <div class="tm">Alpecin-Premier Tech</div>
+        <div class="ft"><span>UCI #8</span><span class="st">★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 07 · ONE-DAY</div>
+        <div class="nm">A. De Lie</div>
+        <div class="tm">Lotto Intermarché</div>
+        <div class="ft"><span>UCI #10</span><span class="st">★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 08 · CLIMBER</div>
+        <div class="nm">J. Ayuso</div>
+        <div class="tm">Lidl - Trek</div>
+        <div class="ft"><span>UCI #12</span><span class="st">★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 09 · CLIMBER</div>
+        <div class="nm">G. Ciccone</div>
+        <div class="tm">Lidl - Trek</div>
+        <div class="ft"><span>UCI #13</span><span class="st">★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 10 · GC-CONTENDER</div>
+        <div class="nm">B. McNulty</div>
+        <div class="tm">UAE Team Emirates - XRG</div>
+        <div class="ft"><span>UCI #15</span><span class="st">★★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 11 · GC-CONTENDER</div>
+        <div class="nm">K. Vauquelin</div>
+        <div class="tm">Netcompany INEOS Cycling Team</div>
+        <div class="ft"><span>UCI #16</span><span class="st">★★★</span></div>
+      </div><div class="card">
+        <div class="no">№ 12 · SPRINTER</div>
+        <div class="nm">T. Merlier</div>
+        <div class="tm">Soudal Quick-Step</div>
+        <div class="ft"><span>UCI #17</span><span class="st">★★★</span></div>
+      </div><div class="sub">✦ Outsiders &amp; Espoirs</div><div class="card outsider">
+        <div class="no">№ 01 · CLIMBER</div>
+        <div class="nm">P. Seixas</div>
+        <div class="tm">Decathlon CMA CGM Team</div>
+        <div class="ft"><span>OUTSIDER</span><span class="st"></span></div>
+      </div><div class="card outsider">
+        <div class="no">№ 02 · CLIMBER</div>
+        <div class="nm">A. Tiberi</div>
+        <div class="tm">Bahrain - Victorious</div>
+        <div class="ft"><span>OUTSIDER</span><span class="st"></span></div>
+      </div><div class="card outsider">
+        <div class="no">№ 03 · ONE-DAY</div>
+        <div class="nm">T. Pidcock</div>
+        <div class="tm">Pinarello-Q36.5 Pro Cycling Team</div>
+        <div class="ft"><span>OUTSIDER</span><span class="st"></span></div>
+      </div></div>
+    </section>
+
+    
+    <section class="section">
+      <div class="eyebrow">§ 05 — Storylines</div>
+      <h2>Narratives to watch</h2>
+      <ul class="narratives"><li>Barcelona Grand Départ brings Spanish crowds and a historic first for Catalunya</li><li>Third week Alps gauntlet: Mont Ventoux, Galibier, and Alpe d&#39;Huez in final 5 stages</li><li>Two time trials (TTT + ITT) create significant time gaps for TT specialists</li><li>Can the yellow jersey survive three consecutive mountain stages before Paris?</li><li>New generation of GC riders challenging established order</li></ul>
+    </section>
+
+    
+    <section class="section">
+      <div class="eyebrow">§ 06 — Historical Context</div>
+      <h2>Form book &amp; lore</h2>
+      <p class="prose">The Tour de France is cycling&#39;s most prestigious race, first held in 1903. This will be the first Grand Départ from Barcelona. Previous Spanish starts have come from Bilbao (2023) and San Sebastian. The race has shaped legends from Coppi and Merckx to Indurain and modern champions. The yellow jersey (maillot jaune) has been the symbol of race leadership since 1919.</p>
+    </section>
+
+    
+
+    
+  
+    <footer class="foot">
+      <div class="foot-row">
+        <span>No Spoiler Cycling · 2026 Roadbook</span>
+        <span>§ Race Manual · Tour de France</span>
+        <span>Built 2026-12-31</span>
+      </div>
+      <div class="site-legal">
+        <nav class="site-legal-links mono">
+          <a href="../../privacy.html">Privacy</a> · <a href="https://github.com/RobGruhl/no-spoiler-cycling/issues">Contact</a> · <a href="../../site-info.html#accessibility">Accessibility</a> · <a href="../../site-info.html#takedown">Takedown</a>
+        </nav>
+        <p class="site-legal-note mono">Unofficial fan project — not affiliated with the UCI, race organizers, teams, or broadcasters.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

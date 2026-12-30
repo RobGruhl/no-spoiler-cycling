@@ -9,6 +9,8 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
+import season from './lib/season.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -28,7 +30,7 @@ const RACE_SLUG_MAPPING = {
 };
 
 function loadRiders() {
-  const ridersPath = join(__dirname, 'data', 'riders.json');
+  const ridersPath = season.dataPath('riders.json');
   if (!existsSync(ridersPath)) {
     return { lastUpdated: null, riders: [] };
   }
@@ -36,7 +38,7 @@ function loadRiders() {
 }
 
 function loadOutsiders() {
-  const outsidersPath = join(__dirname, 'data', 'outsiders.json');
+  const outsidersPath = season.dataPath('outsiders.json');
   if (!existsSync(outsidersPath)) {
     return { lastUpdated: null, riders: [] };
   }
@@ -44,7 +46,7 @@ function loadOutsiders() {
 }
 
 function loadRaceData() {
-  const raceDataPath = join(__dirname, 'data', 'race-data.json');
+  const raceDataPath = season.dataPath('race-data.json');
   if (!existsSync(raceDataPath)) {
     return { lastUpdated: null, races: [] };
   }
@@ -52,7 +54,8 @@ function loadRaceData() {
 }
 
 function saveRaceData(raceData) {
-  const raceDataPath = join(__dirname, 'data', 'race-data.json');
+  season.assertWritable('populate-race-riders.js');
+  const raceDataPath = season.dataPath('race-data.json');
   raceData.lastUpdated = new Date().toISOString();
   writeFileSync(raceDataPath, JSON.stringify(raceData, null, 2));
   console.log(`✅ Saved race data with ${raceData.races.length} races`);
@@ -62,8 +65,8 @@ function saveRaceData(raceData) {
  * Find race ID from rider's race slug
  */
 function findRaceId(raceSlug, raceIds) {
-  // Direct match: slug-2026
-  const directId = `${raceSlug}-2026`;
+  // Direct match: slug-<season year>
+  const directId = season.raceId(raceSlug);
   if (raceIds.has(directId)) {
     return directId;
   }
@@ -71,7 +74,7 @@ function findRaceId(raceSlug, raceIds) {
   // Try mapped slug
   const mappedSlug = RACE_SLUG_MAPPING[raceSlug];
   if (mappedSlug) {
-    const mappedId = `${mappedSlug}-2026`;
+    const mappedId = season.raceId(mappedSlug);
     if (raceIds.has(mappedId)) {
       return mappedId;
     }

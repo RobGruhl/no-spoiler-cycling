@@ -12,8 +12,18 @@ import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataPath = join(__dirname, '../data/race-data.json');
+import season from '../lib/season.js';
+
+// One-off seeding script: the data embedded below IS the 2026 edition, so it
+// may only ever run against the 2026 season (now an archive — which also needs
+// NSC_ARCHIVE_WRITE=1). Kept for provenance; write a new script for a new year.
+const SCRIPT_SEASON = 2026;
+if (season.year !== SCRIPT_SEASON) {
+  console.error(`✗ add-women-races.js seeds ${SCRIPT_SEASON} data; the active season is ${season.year}. Refusing to run.`);
+  process.exit(1);
+}
+season.assertWritable('scripts/add-women-races.js');
+const dataPath = season.dataPath('race-data.json');
 
 // ============================================
 // WOMEN'S RACE KNOWLEDGE BASE

@@ -10,12 +10,14 @@
 
 import fs from 'fs';
 import path from 'path';
-import { siteLegalFooter } from './lib/site-chrome.js';
+import season from './lib/season.js';
+import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname));
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
-const RIDERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/riders.json'), 'utf8')).riders;
-const OUTSIDERS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/outsiders.json'), 'utf8')).riders; } catch { return []; } })();
+const DEPTH = 2; // results/race/<id>-stage-N.html sits two directories below the season root
+const STAGES_DIR = season.dataPath('results', 'stages');
+const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
+const RIDERS = JSON.parse(fs.readFileSync(season.dataPath('riders.json'), 'utf8')).riders;
+const OUTSIDERS = (() => { try { return JSON.parse(fs.readFileSync(season.dataPath('outsiders.json'), 'utf8')).riders; } catch { return []; } })();
 const ALL_TRACKED = [...RIDERS, ...OUTSIDERS];
 
 function htmlEscape(s) {
@@ -64,14 +66,15 @@ function renderStagePage(raceId, stageNumber) {
   const stageMeta = (race.stages || []).find(s => s.stageNumber === stageNumber);
   if (!stageMeta) throw new Error(`Stage not found: ${raceId} stage ${stageNumber}`);
 
-  const dataPath = path.join(ROOT, 'data/results/stages', `${raceId}-stage-${stageNumber}.json`);
+  season.assertOwnsId(raceId); // gate keys rely on ids being unique across seasons
+  const dataPath = path.join(STAGES_DIR, `${raceId}-stage-${stageNumber}.json`);
   if (!fs.existsSync(dataPath)) throw new Error(`No stage result data: ${dataPath}`);
   const result = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
   // All stages of this race, sorted by date (rest days included for context)
   const allStages = (race.stages || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   // Which stages actually have a published results JSON (rest days never do)
-  const stagesDir = path.join(ROOT, 'data/results/stages');
+  const stagesDir = STAGES_DIR;
   const publishedSet = new Set();
   if (fs.existsSync(stagesDir)) {
     for (const f of fs.readdirSync(stagesDir)) {
@@ -85,9 +88,19 @@ function renderStagePage(raceId, stageNumber) {
   const prevStage = idx > 0 ? publishedStages[idx - 1] : null;
   const nextStage = idx >= 0 && idx < publishedStages.length - 1 ? publishedStages[idx + 1] : null;
   // Does the race overview page exist?
-  const overviewExists = fs.existsSync(path.join(ROOT, 'data/results/races', `${raceId}.json`));
+  const overviewExists = fs.existsSync(season.dataPath('results', 'races', `${raceId}.json`));
 
   const stageId = `${raceId}-stage-${stageNumber}`;
+
+  // The race overview (results/race/<id>.html) may not exist yet while a stage
+  // race is in progress. Link to it only when it does — otherwise the masthead
+  // and breadcrumb pointed at a page that is not there (scripts/test-site-links.js).
+  const overviewNav = overviewExists
+    ? `<a href="${raceId}.html">↺ ${htmlEscape(race.name)} overview</a>`
+    : `<span class="edition mono">↺ overview pending</span>`;
+  const overviewCrumb = overviewExists
+    ? `<a href="${raceId}.html">Race results</a>`
+    : `<span>Race results</span>`;
 
   const html = `<!doctype html>
 <html lang="en">
@@ -104,7 +117,7 @@ function renderStagePage(raceId, stageNumber) {
 <body class="needs-consent">
 
 <div id="spoiler-gate" class="spoiler-gate">
-  <div class="spoiler-rainbow"><span></span><span></span><span></span><span></span><span></span></div>
+${archiveBanner(DEPTH)}  <div class="spoiler-rainbow"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="frame">
     <div class="gate-inner">
       <div class="gate-mark mono">NSC / RESULTS — SPOILERS FOR THIS STAGE</div>
@@ -124,34 +137,34 @@ function renderStagePage(raceId, stageNumber) {
       </div>
       <div class="gate-checks">
         <label><input type="checkbox" id="gate-allclear"/>
-          <span>Stop asking me for the rest of the 2026 season — I'm caught up.</span></label>
+          <span>Stop asking me for the rest of the ${season.year} season — I'm caught up.</span></label>
       </div>
     </div>
   </div>
 </div>
 
 <div id="content" hidden>
-  <div class="rainbow thick"></div>
+${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
   <header class="masthead results-masthead">
     <div class="frame">
       <div class="masthead-inner">
         <div>
           <div class="wordmark">No<span class="slash">/</span>Spoiler<br/>Cycling
-            <span class="sub">Results · Stage Analysis · Édition 2026</span>
+            <span class="sub">Results · Stage Analysis · Édition ${season.year}</span>
           </div>
         </div>
         <div class="mast-meta">
           <span class="results-badge mono">RESULTS</span><br/>
           Document <b>NSC/RES/STAGE</b><br/>
-          Updated <b>${new Date(result.researchedAt || Date.now()).toUTCString().slice(5, 16).toUpperCase()}</b>
+          Updated <b>${new Date(result.researchedAt || season.now()).toUTCString().slice(5, 16).toUpperCase()}</b>
         </div>
       </div>
       <nav class="navstrip">
         <a href="../../index.html">01 — Calendar</a>
         <a href="../../riders.html">02 — Men's Riders</a>
-        <a href="${raceId}.html">↺ ${htmlEscape(race.name)} overview</a>
+        ${overviewNav}
         <a href="../teams.html">04 — Teams <sup style="color:var(--signal);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;font-weight:600">spoilers</sup></a>
-        <a href="../../about.html">05 — About</a>
+        <a href="${season.rootHref(DEPTH)}about.html">05 — About</a>
         <span class="spacer"></span>
         <a href="../../race-details/${raceId}.html" class="back-spoilerfree mono">← spoiler-free page</a>
       </nav>
@@ -163,7 +176,7 @@ function renderStagePage(raceId, stageNumber) {
     <div class="crumbs mono">
       <a href="../../index.html">Calendar</a><span class="sep">›</span>
       <a href="../../race-details/${raceId}.html">${htmlEscape(race.name)}</a><span class="sep">›</span>
-      <a href="${raceId}.html">Race results</a><span class="sep">›</span>
+      ${overviewCrumb}<span class="sep">›</span>
       <span>Stage ${stageNumber}</span>
     </div>
 
@@ -367,8 +380,8 @@ function renderStagePage(raceId, stageNumber) {
     </section>` : ''}
 
     <footer class="r-footer">
-      <p class="mono">Compiled ${new Date(result.researchedAt || Date.now()).toUTCString()}. Stage research via Perplexity. Synthesis by Claude in a sober, tactical house style.</p>
-      ${siteLegalFooter('../../')}
+      <p class="mono">Compiled ${new Date(result.researchedAt || season.now()).toUTCString()}. Stage research via Perplexity. Synthesis by Claude in a sober, tactical house style.</p>
+      ${siteLegalFooter(DEPTH)}
     </footer>
 
   </main>
@@ -378,9 +391,9 @@ function renderStagePage(raceId, stageNumber) {
 (function() {
   const stageId = ${JSON.stringify(stageId)};
   const raceId = ${JSON.stringify(raceId)};
-  const SEEN = 'nsc:results:seen-stage:' + stageId;
-  const RACE_SEEN = 'nsc:results:seen:' + raceId;
-  const ALLCLEAR = 'nsc:results:all-clear';
+  const SEEN = '${season.storageKey('seen-stage')}:' + stageId;
+  const RACE_SEEN = '${season.storageKey('seen')}:' + raceId;
+  const ALLCLEAR = '${season.storageKey('all-clear')}';
   const gate = document.getElementById('spoiler-gate');
   const content = document.getElementById('content');
   function reveal() { gate.hidden = true; content.hidden = false; document.body.classList.remove('needs-consent'); }
@@ -414,7 +427,7 @@ function main() {
 
   let work = [];
   if (all) {
-    const stagesDir = path.join(ROOT, 'data/results/stages');
+    const stagesDir = STAGES_DIR;
     if (fs.existsSync(stagesDir)) {
       for (const f of fs.readdirSync(stagesDir).filter(f => f.endsWith('.json'))) {
         const m = f.match(/^(.+?)-stage-(\d+)\.json$/);
@@ -423,24 +436,29 @@ function main() {
     }
   } else if (raceIdx !== -1) {
     const raceId = args[raceIdx + 1];
-    const stagesDir = path.join(ROOT, 'data/results/stages');
-    for (const f of fs.readdirSync(stagesDir).filter(f => f.startsWith(`${raceId}-stage-`) && f.endsWith('.json'))) {
+    const stagesDir = STAGES_DIR;
+    for (const f of (fs.existsSync(stagesDir) ? fs.readdirSync(stagesDir) : []).filter(f => f.startsWith(`${raceId}-stage-`) && f.endsWith('.json'))) {
       const m = f.match(/-stage-(\d+)\.json$/);
       if (m) work.push({ raceId, stageNumber: parseInt(m[1], 10) });
     }
   }
 
+  if (all && !work.length) {
+    console.log(`✓ no stage results published yet for ${season.year} — nothing to generate`);
+    return;
+  }
   if (!work.length) {
     console.error('Usage: node generate-stage-results.js --all | --race <race-id>');
     process.exit(1);
   }
 
+  fs.mkdirSync(season.outPath('results', 'race'), { recursive: true });
   for (const { raceId, stageNumber } of work) {
     try {
       const html = renderStagePage(raceId, stageNumber);
-      const out = path.join(ROOT, 'results/race', `${raceId}-stage-${stageNumber}.html`);
+      const out = season.outPath('results', 'race', `${raceId}-stage-${stageNumber}.html`);
       fs.writeFileSync(out, html);
-      console.log(`✓ ${out}`);
+      console.log(`✓ ${season.rel(out)}`);
     } catch (e) {
       console.error(`✗ ${raceId} stage ${stageNumber}: ${e.message}`);
       process.exitCode = 1;

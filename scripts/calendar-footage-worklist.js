@@ -33,9 +33,8 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import season from '../lib/season.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; };
 const JSON_OUT = args.includes('--json');
@@ -51,7 +50,7 @@ const FROM = (() => {
 const inWindow = d => !!d && d >= FROM && d <= TODAY;
 const hasRun = d => !!d && d <= TODAY;
 
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
+const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
 const races = Array.isArray(RACE_DATA) ? RACE_DATA : RACE_DATA.races;
 
 const isCyclocross = r =>

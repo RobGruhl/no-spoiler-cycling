@@ -9,8 +9,18 @@ import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataPath = join(__dirname, '../data/race-data.json');
+import season from '../lib/season.js';
+
+// A one-off writer with no dry run: it rewrites race-data.json as soon as it
+// runs, whatever arguments it is given. --help must not do that.
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(`Usage: node scripts/add-gender-field.js
+  One-off migration: sets/corrects "gender" on EVERY race of the active season
+  (${season.year}) and writes ${season.rel(season.dataPath('race-data.json'))}. There is no dry run.`);
+  process.exit(0);
+}
+season.assertWritable('scripts/add-gender-field.js');
+const dataPath = season.dataPath('race-data.json');
 
 // Women's race detection patterns
 const WOMEN_NAME_PATTERNS = [

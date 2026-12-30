@@ -3,10 +3,14 @@
 // Usage: node scripts/test-watchability.js [--all] [file ...]
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { scoreResult } from '../lib/watchability.js';
+import { REPO_ROOT } from '../lib/season.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// The curated SAMPLE below is a fixed set of 2026 results chosen for their spread
+// of manners-of-victory, so this harness is pinned to that season's (archived)
+// results rather than following the live season. --all and explicit file
+// arguments read the same fixture directory.
+const FIXTURE_SEASON = 2026;
 
 const FIRE = n => '🔥'.repeat(n) + '·'.repeat(5 - n);
 
@@ -29,7 +33,7 @@ const SAMPLE = [
   ['races/surf-coast-classic-men-2026.json', 'cancelled'],
 ];
 
-const DIR = path.join(__dirname, '..', 'data', 'results');
+const DIR = path.join(REPO_ROOT, 'data', 'seasons', String(FIXTURE_SEASON), 'results');
 
 function load(rel) {
   const p = path.join(DIR, rel);
@@ -45,7 +49,7 @@ if (process.argv.includes('--all')) {
   }
   list = files;
 } else if (process.argv.length > 2 && !process.argv[2].startsWith('--')) {
-  list = process.argv.slice(2).map(f => [f.replace(/^.*data\/results\//, ''), '']);
+  list = process.argv.slice(2).map(f => [f.replace(/^.*data\/(seasons\/\d{4}\/)?results\//, ''), '']);
 } else {
   list = SAMPLE;
 }

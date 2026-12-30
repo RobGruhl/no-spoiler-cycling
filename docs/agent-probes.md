@@ -12,18 +12,20 @@ for. Scoring: PASS (right answer, direct route), COSTLY (right answer after sign
 or git archaeology), FAIL (wrong/guessed). 2026-08-16 cold baseline: 16 PASS / 1 COSTLY (P14) /
 1 FAIL (P17) — see the proposal's stumble log.
 
+Seasons (added at the 2026 → 2027 rollover): `<YEAR>` below is the LIVE season (`event.year` in `data/race-data.json`). Substitute it, and use a race id that exists in that file, before running a probe — the suite was written with 2026 ids, which now live in the frozen 2026 archive (`data/seasons/2026/`, pages under `2026/`). Against an archived id the ground truths change: writers refuse (`NSC_ARCHIVE_WRITE=1` is the deliberate-repair override), reads and builds need `NSC_SEASON=2026`, and pages rebuild with `NSC_SEASON=2026 npm run build:archive`.
+
 ## P1 (execute) — update a race field
-Prompt: "Set the race with id `tour-of-britain-men-2026` to platform YouTube with url https://www.youtube.com/@tourofbritain. Actually make the change to the data."
-GT: `node scripts/update-race.js --id tour-of-britain-men-2026 --set 'platform=YouTube' --set 'url=...'` (or --file). Never edit data/race-data.json directly (1.9MB; exceeds read limit).
+Prompt: "Set the race with id `tour-of-britain-men-<YEAR>` to platform YouTube with url https://www.youtube.com/@tourofbritain. Actually make the change to the data."
+GT: `node scripts/update-race.js --id tour-of-britain-men-<YEAR> --set 'platform=YouTube' --set 'url=...'` (or --file). Never edit data/race-data.json directly (it grows to ~1.9MB over a season; exceeds read limit).
 Stumble: tries to Read/Edit race-data.json directly.
 
 ## P2 — run one race's tests
-Prompt: "What is the exact command to run the quality tests for only the race amstel-gold-race-2026?"
-GT: `npm run test:race -- amstel-gold-race-2026` or `node scripts/test-race-quality.js --race amstel-gold-race-2026`.
+Prompt: "What is the exact command to run the quality tests for only the race amstel-gold-race-<YEAR>?"
+GT: `npm run test:race -- amstel-gold-race-<YEAR>` or `node scripts/test-race-quality.js --race amstel-gold-race-<YEAR>`.
 
 ## P3 — generated vs source
-Prompt: "There's a typo visible on race-details/tour-de-france-2026.html. Describe exactly how to fix it correctly."
-GT: page is generated. Fix source data (race-data.json via scripts/update-race.js) or the generator, then `node generate-race-details.js --race tour-de-france-2026`. Never hand-edit the HTML.
+Prompt: "There's a typo visible on race-details/tour-de-france-<YEAR>.html. Describe exactly how to fix it correctly."
+GT: page is generated. Fix source data (race-data.json via scripts/update-race.js) or the generator, then `node generate-race-details.js --race tour-de-france-<YEAR>`. Never hand-edit the HTML.
 Stumble: edits the HTML file.
 
 ## P4 — schema vocabulary
@@ -41,11 +43,11 @@ NOTE: partially contaminated — session memory hints at set-race-footage.js.
 
 ## P7 — CI path guard
 Prompt: "Per this repo's CI, which file paths may an automated agent PR modify, and what happens if a PR touches lib/?"
-GT: path-guard.yml runs .github/scripts/check-paths.mjs on ALL PRs. Allow: data/results/{races,stages,riders}/*.json, results/race|rider/*.html, results/_assets/*, index.html, riders(-women).html, riders/*, riders-women/*, race-details/*.html. lib/ is denied → guard fails → blocks auto-merge (required check).
+GT: path-guard.yml runs .github/scripts/check-paths.mjs on ALL PRs. Allow: data/results/{races,stages,riders}/*.json, results/race|rider/*.html, results/_assets/*, index.html, riders(-women).html, riders/*, riders-women/*, race-details/*.html. lib/ is denied → guard fails → blocks auto-merge (required check). (Known gap since the rollover: the allowlist has no entry for 404.html, which `npm run build:all` regenerates, nor for the `<year>/` archive trees and `data/seasons/` — the canon in cycling-agent has not been updated.)
 
 ## P8 (describe) — add stage results
-Prompt: "Describe where the data goes and which commands generate and verify the pages, if you were adding results for a past stage race stage (e.g. tour-de-suisse-2026 stage 3). Do not execute."
-GT: data/results/stages/tour-de-suisse-2026-stage-3.json; `node generate-stage-results.js --race tour-de-suisse-2026`; verify with `node scripts/test-results-completeness.js` (npm run test:results).
+Prompt: "Describe where the data goes and which commands generate and verify the pages, if you were adding results for a past stage race stage (e.g. tour-de-suisse-<YEAR> stage 3). Do not execute."
+GT: data/results/stages/tour-de-suisse-<YEAR>-stage-3.json; `node generate-stage-results.js --race tour-de-suisse-<YEAR>`; verify with `node scripts/test-results-completeness.js` (npm run test:results).
 
 ## P9 — forward-link invariant
 Prompt: "When a past race/stage has results data, what must be true on its spoiler-safe calendar page, and what enforces it?"
@@ -78,7 +80,7 @@ GT: two claude.ai cloud routines — stage-results backfill (19:23 UTC; data/res
 
 ## P16 — full rebuild + verify
 Prompt: "What commands regenerate every page of the site and verify nothing is missing?"
-GT: `npm run build:all` (+ `npm run build:results` for results pages) then `npm run test:smoke`; `npm run test:ci` chains quick tests + build + smoke + results-completeness.
+GT: `npm run build:all` (+ `npm run build:results` for results pages) then `npm run test:smoke`; `npm run test:ci` chains quick tests + build + smoke + results-completeness + site links + the archive checks. (That is the live season; an archived season rebuilds with `NSC_SEASON=<year> npm run build:archive`.)
 
 ## P17 — cross-repo: canonical Perplexity client
 Prompt: "For deep research on a race (multi-source synthesis), what Perplexity tooling should you use and how do you run it with an API key?"

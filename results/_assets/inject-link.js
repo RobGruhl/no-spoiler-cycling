@@ -1,11 +1,15 @@
 // Client-side discovery script for the results subsystem.
 // Loaded by any existing spoiler-free page that wants a discreet "View results"
-// entry-point. The script:
+// entry-point. STATUS: no generator emits a <script> tag for this file today —
+// the pages link to results statically instead — so nothing on the site loads
+// it. It is kept (and snapshotted per season with its manifest.json) so it can
+// be wired in without further work. The script:
 //
 //   1. Reads the page's URL to determine the slug (works for race-details/
 //      and riders/ pages).
-//   2. Fetches /results/_assets/manifest.json — the index of available results
-//      pages. If the manifest fetch fails or the slug isn't listed, no link is
+//   2. Fetches ../results/_assets/manifest.json RELATIVE TO THE PAGE — the index
+//      of that season's results pages (so the same file works at the site root
+//      and inside a /<year>/ archive tree, each of which has its own manifest). If the manifest fetch fails or the slug isn't listed, no link is
 //      injected. (Safer than HEAD probes against GitHub Pages.)
 //   3. Injects an unobtrusive footer line.
 //
@@ -50,7 +54,7 @@
       : `../results/rider/${slug}.html`;
     const label = kind === 'race'
       ? "Already watched? — read the race analysis"
-      : "Already caught up? — read this rider's 2026 season log";
+      : "Already caught up? — read this rider's season log";
 
     const box = document.createElement('aside');
     box.className = 'nsc-results-link';

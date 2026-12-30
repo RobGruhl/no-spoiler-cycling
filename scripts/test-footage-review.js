@@ -17,9 +17,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { footageStatus, hasFootageUrl } from '../lib/footage-review.js';
+import season from '../lib/season.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
+// Scans the active season's build (repo root, or <year>/ for an archive).
+const ROOT = season.outDir;
+const data = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
 const races = Array.isArray(data) ? data : data.races;
 
 // Every footage URL, partitioned by whether ANY entry using it is approved.
@@ -50,7 +52,7 @@ const leaks = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   for (const url of blocked) {
-    if (html.includes(url)) leaks.push({ file: path.relative(ROOT, file), url });
+    if (html.includes(url)) leaks.push({ file: season.rel(file), url });
   }
 }
 
@@ -60,5 +62,5 @@ if (leaks.length) {
   for (const l of leaks) console.error(`   ${l.file}  ←  ${l.url}`);
   process.exit(1);
 }
-console.log(`✓ footage-review: 0 non-approved footage links in build (${blocked.length} quarantined URL(s) across ${pendingCount} non-approved entr${pendingCount === 1 ? 'y' : 'ies'}; ${htmlFiles.length} HTML files scanned)`);
+console.log(`✓ footage-review (${season.year}): 0 non-approved footage links in build (${blocked.length} quarantined URL(s) across ${pendingCount} non-approved entr${pendingCount === 1 ? 'y' : 'ies'}; ${htmlFiles.length} HTML files scanned)`);
 process.exit(0);

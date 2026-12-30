@@ -40,6 +40,8 @@ This skill captures the methodology for the **results subsystem** — the `/resu
 > `lib/perplexity-utils.js → perplexitySearch` below is this project's thin in-repo wrapper over the same
 > Search API; either works, but prefer the canonical client for synthesis (`chat`/`deepResearch`).
 
+(The worked examples in this skill are from the 2026 Giro. In your own queries use the season year — `event.year` in `data/race-data.json`, the year in the race id.)
+
 Use `lib/perplexity-utils.js → perplexitySearch` for a direct query. Don't use `searchRaceDetailsSafe` — that's date-filtered for the spoiler-safe calendar; for results work we WANT post-race coverage.
 
 ```bash
@@ -223,7 +225,7 @@ Slug must match `id` in `data/riders.json` or `data/outsiders.json`. The page is
 ```jsonc
 {
   "riderId": "giulio-pellizzari",
-  "year": 2026,
+  "year": 2026,                       // the season year (event.year in data/race-data.json) — 2026 in this worked example
   "lastUpdated": "2026-05-16T23:30:00Z",
   "seasonArc": "One long paragraph. The season-shape story: what races they targeted, where they peaked, what their headline result was, where they go next. 4–8 sentences. Mention specific races + finishing positions inline."
 }
@@ -269,7 +271,7 @@ The teams page (`results/teams.html`, built by `generate-teams.js`) shows one ca
 // ~/Projects/hello-perplexity/lib/perplexity.js
 import('/Users/robgruhl/Projects/hello-perplexity/lib/perplexity.js').then(async ({ chat }) => {
   const r = await chat(
-    "At the 2026 Giro d'Italia, did <Team> start, and what was their best result " +
+    "At the <YEAR> <Race>, did <Team> start, and what was their best result " +
     "(stage win, GC placing, jersey, or team-classification position)? If they did not start, say so.",
     { model: 'sonar-pro', maxTokens: 500 });
   console.log(r.answer); console.log(r.citations);
@@ -306,7 +308,7 @@ The completeness test ignores cyclocross races and treats Grand Tours currently 
 
 For an in-progress stage race (Giro in May, Tour in July, Vuelta in Aug–Sep), the daily pattern is:
 
-1. **Identify yesterday's stage**: `node -e "const d=require('./data/race-data.json'); const r=d.races.find(x=>x.id==='giro-d-italia-2026'); console.log(r.stages.filter(s=>s.date===new Date(Date.now()-86400000).toISOString().slice(0,10)));"`
+1. **Identify yesterday's stage**: `node -e "const d=require('./data/race-data.json'); const r=d.races.find(x=>x.id==='<RACE_ID>'); console.log(r.stages.filter(s=>s.date===new Date(Date.now()-86400000).toISOString().slice(0,10)));"` (`<RACE_ID>` = the race's id in the live season, e.g. `giro-d-italia-<YEAR>`; `data/race-data.json` holds the live season only — an archived season's file is `data/seasons/<YEAR>/race-data.json`)
 2. **Perplexity discovery** with `recencyFilter: 'day'` for that stage's winner + GC.
 3. **Firecrawl scrape** the cyclingstage.com per-stage URL.
 4. **Write `data/results/stages/<race-id>-stage-N.json`** following the schema above. Cross-check GC leader against 2+ sources.

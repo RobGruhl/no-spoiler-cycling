@@ -9,6 +9,8 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
+import season from '../lib/season.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -28,7 +30,7 @@ const RACE_SLUG_MAPPING = {
 };
 
 function loadRidersWomen() {
-  const ridersPath = join(__dirname, '../data/riders-women.json');
+  const ridersPath = season.dataPath('riders-women.json');
   if (!existsSync(ridersPath)) {
     return { lastUpdated: null, riders: [] };
   }
@@ -36,7 +38,7 @@ function loadRidersWomen() {
 }
 
 function loadRaceData() {
-  const raceDataPath = join(__dirname, '../data/race-data.json');
+  const raceDataPath = season.dataPath('race-data.json');
   if (!existsSync(raceDataPath)) {
     return { lastUpdated: null, races: [] };
   }
@@ -44,7 +46,8 @@ function loadRaceData() {
 }
 
 function saveRaceData(raceData) {
-  const raceDataPath = join(__dirname, '../data/race-data.json');
+  season.assertWritable('scripts/populate-riders-women.js');
+  const raceDataPath = season.dataPath('race-data.json');
   raceData.lastUpdated = new Date().toISOString();
   writeFileSync(raceDataPath, JSON.stringify(raceData, null, 2));
   console.log(`Saved race data with ${raceData.races.length} races`);
@@ -54,8 +57,8 @@ function saveRaceData(raceData) {
  * Find race ID from rider's race slug
  */
 function findRaceId(raceSlug, raceIds) {
-  // Direct match: slug-2026
-  const directId = `${raceSlug}-2026`;
+  // Direct match: slug-<season year>
+  const directId = season.raceId(raceSlug);
   if (raceIds.has(directId)) {
     return directId;
   }
@@ -63,7 +66,7 @@ function findRaceId(raceSlug, raceIds) {
   // Try mapped slug
   const mappedSlug = RACE_SLUG_MAPPING[raceSlug];
   if (mappedSlug) {
-    const mappedId = `${mappedSlug}-2026`;
+    const mappedId = season.raceId(mappedSlug);
     if (raceIds.has(mappedId)) {
       return mappedId;
     }
@@ -173,5 +176,6 @@ function populateWomenRaceRiders() {
   console.log('\nDone!');
 }
 
-// Run
+// Run — refusing a frozen archive up front, before any work is done.
+season.assertWritable('scripts/populate-riders-women.js');
 populateWomenRaceRiders();

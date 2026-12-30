@@ -34,8 +34,9 @@ import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataPath = join(__dirname, '../data/race-data.json');
+import season from '../lib/season.js';
+
+const dataPath = season.dataPath('race-data.json');
 
 // Parse command line arguments
 const args = process.argv.slice(2);
@@ -45,6 +46,7 @@ const idIndex = args.indexOf('--id');
 const raceId = idIndex !== -1 ? args[idIndex + 1] : null;
 const fileIndex = args.indexOf('--file');
 const inputFile = fileIndex !== -1 ? args[fileIndex + 1] : null;
+if (!dryRun) season.assertWritable('scripts/update-race.js');
 
 // Parse --set arguments
 const setArgs = [];
@@ -204,13 +206,17 @@ function applyUpdates(race, updates) {
 async function main() {
   try {
     // Load existing data
-    console.log('Loading race-data.json...');
+    console.log(`Loading ${season.rel(dataPath)} (season ${season.year})...`);
     const data = JSON.parse(readFileSync(dataPath, 'utf-8'));
 
     // Find race
     const raceIndex = data.races.findIndex(r => r.id === raceId);
     if (raceIndex === -1) {
       console.error(`✗ Race not found: ${raceId}`);
+      const archived = season.archiveOwning(raceId);
+      if (archived && archived !== season.year) {
+        console.error(`  That id belongs to the ${archived} season archive (data/seasons/${archived}/), which is frozen.`);
+      }
       console.error('\nAvailable races (first 10):');
       data.races.slice(0, 10).forEach(r => console.error(`  ${r.id}`));
       process.exit(1);

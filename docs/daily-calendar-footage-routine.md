@@ -123,11 +123,12 @@ Prefix every Firecrawl command with `NSC_COST_LEDGER=/tmp/nsc-cost.jsonl`.
 ```bash
 NSC_COST_LEDGER=/tmp/nsc-cost.jsonl node -e "
 import('./lib/youtube-utils.js').then(m =>
-  m.discoverYouTubeContent('<Race Name>', 2026, { maxResults: 12 })
+  m.discoverYouTubeContent('<Race Name>', <YEAR>, { maxResults: 12 })
     .then(r => console.log(JSON.stringify(r.official.concat(r.trusted||[]), null, 0))))"
 ```
 If thin, add targeted per-stage searches: `m.discoverYouTubeContent` again, or
-`import('./lib/firecrawl-utils.js').then(m => m.youtubeSearch('<Race> 2026 Stage N highlights'))`.
+`import('./lib/firecrawl-utils.js').then(m => m.youtubeSearch('<Race> <YEAR> Stage N highlights'))`.
+`<YEAR>` is the season year — `event.year` in `data/race-data.json` (the year in the race id).
 
 **2b. Vet + select** (apply guardrails 2 + 3 above):
 - Disambiguate men's vs women's editions by title/route/distance — they run the
@@ -167,6 +168,12 @@ node scripts/set-race-footage.js --id <race-id> --file /tmp/footage.json
 **watchNote — use verbatim, never hand-write (guardrail lesson 2):**
 - Stage race: `Spoiler-safe stage highlights on YouTube — watch the linked videos directly and in stage order. Disable autoplay and avoid the sidebar, comments, and video descriptions, which can reveal results.`
 - One-day race: `Spoiler-safe race highlights on YouTube — watch the linked video directly. Disable autoplay and avoid the sidebar, comments, and video description, which can reveal results.`
+
+These two sentences are recognised by exact text (`lib/footage-review.js`, `FOOTAGE_WATCH_NOTES`),
+which is one more reason to use them verbatim: `set-race-footage.js` never replaces a race's
+curated `raceDetails.watchNotes` with one (it reports "kept the curated watchNotes"), and the
+generator prints the sentence only once an approved stage video is actually linked — while the
+footage is pending review the page says nothing about a "linked video".
 
 ## Phase 4 — Rebuild + regression gate (hard stop)
 

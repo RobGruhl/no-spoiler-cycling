@@ -12,21 +12,25 @@
 // matching the single "Teams (spoilers)" main-nav entry.
 //
 // Usage:
-//   node generate-teams.js
+//   node generate-teams.js                    (live season)
+//   NSC_SEASON=2026 node generate-teams.js    (an archive — see lib/season.js)
 
 import fs from 'fs';
 import path from 'path';
-import { siteLegalFooter } from './lib/site-chrome.js';
+import season from './lib/season.js';
+import { hasRiderSeasonPage } from './lib/results-index.js';
+import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { canonicalTeam } from './lib/team-names.js';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname));
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
-const RIDERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/riders.json'), 'utf8')).riders;
+const DEPTH = 1; // results/teams.html sits one directory below the season root
+const YEAR = season.year;
+const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
+const RIDERS = JSON.parse(fs.readFileSync(season.dataPath('riders.json'), 'utf8')).riders;
 const RIDERS_WOMEN = (() => {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/riders-women.json'), 'utf8')).riders; } catch { return []; }
+  try { return JSON.parse(fs.readFileSync(season.dataPath('riders-women.json'), 'utf8')).riders; } catch { return []; }
 })();
 const OUTSIDERS = (() => {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/outsiders.json'), 'utf8')).riders; } catch { return []; }
+  try { return JSON.parse(fs.readFileSync(season.dataPath('outsiders.json'), 'utf8')).riders; } catch { return []; }
 })();
 const ALL_TRACKED = [...RIDERS, ...RIDERS_WOMEN, ...OUTSIDERS];
 
@@ -55,8 +59,8 @@ function raceMeta(id) { return RACE_DATA.races.find(r => r.id === id) || null; }
 function collectTeams() {
   // genderKey → teamKey → { display, appearances:[], alsoAs:Set }
   const byGender = { men: new Map(), women: new Map(), mixed: new Map() };
-  const racesDir = path.join(ROOT, 'data/results/races');
-  for (const f of fs.readdirSync(racesDir).filter(f => f.endsWith('.json'))) {
+  const racesDir = season.dataPath('results', 'races');
+  for (const f of (fs.existsSync(racesDir) ? fs.readdirSync(racesDir) : []).filter(f => f.endsWith('.json'))) {
     const result = JSON.parse(fs.readFileSync(path.join(racesDir, f), 'utf8'));
     if (!Array.isArray(result.teamStories) || !result.teamStories.length) continue;
     const raceId = f.replace('.json', '');
@@ -115,7 +119,7 @@ function renderTeamCard(group) {
           if (!r) return htmlEscape(id);
           const slug = r.slug || r.id;
           // Only link riders who actually have a published season page.
-          return fs.existsSync(path.join(ROOT, 'results/rider', `${slug}.html`))
+          return hasRiderSeasonPage(slug)
             ? `<a href="rider/${slug}.html" class="r-team-rider">${htmlEscape(r.name)}</a>`
             : `<span class="r-team-rider-plain">${htmlEscape(r.name)}</span>`;
         }).join(', ')}</div>` : ''}
@@ -146,9 +150,9 @@ function renderPage() {
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Results — Teams 2026 — No Spoiler Cycling</title>
+<title>Results — Teams ${YEAR} — No Spoiler Cycling</title>
 <meta name="robots" content="noindex"/>
-<meta name="description" content="Spoiler-gated season-long team-by-team analysis. Read only if you are caught up on the 2026 season."/>
+<meta name="description" content="Spoiler-gated season-long team-by-team analysis. Read only if you are caught up on the ${YEAR} season."/>
 <!-- Fonts: system stack (see shared.css); no external font requests. -->
 <link rel="stylesheet" href="../shared.css"/>
 <link rel="stylesheet" href="_assets/results.css"/>
@@ -175,13 +179,13 @@ function renderPage() {
 
 <!-- =========== SPOILER INTERSTITIAL =========== -->
 <div id="spoiler-gate" class="spoiler-gate">
-  <div class="spoiler-rainbow"><span></span><span></span><span></span><span></span><span></span></div>
+${archiveBanner(DEPTH)}  <div class="spoiler-rainbow"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="frame">
     <div class="gate-inner">
       <div class="gate-mark mono">NSC / RESULTS — SPOILERS BEYOND THIS PAGE</div>
       <h1 class="gate-h1">You're about to read<br/><span class="em">how the teams' seasons went.</span></h1>
       <div class="gate-meta">
-        <div><span class="mono lbl">View</span><div class="val">Team-by-team · 2026</div></div>
+        <div><span class="mono lbl">View</span><div class="val">Team-by-team · ${YEAR}</div></div>
         <div><span class="mono lbl">Teams</span><div class="val">${teamCount} covered</div></div>
         <div><span class="mono lbl">Scope</span><div class="val">Every analysed race so far</div></div>
       </div>
@@ -196,7 +200,7 @@ function renderPage() {
       </div>
       <div class="gate-checks">
         <label><input type="checkbox" id="gate-allclear"/>
-          <span>Stop asking me for the rest of the 2026 season — I'm caught up.</span></label>
+          <span>Stop asking me for the rest of the ${YEAR} season — I'm caught up.</span></label>
       </div>
     </div>
   </div>
@@ -204,13 +208,13 @@ function renderPage() {
 
 <!-- =========== CONTENT (revealed after consent) =========== -->
 <div id="content" hidden>
-  <div class="rainbow thick"></div>
+${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
   <header class="masthead results-masthead">
     <div class="frame">
       <div class="masthead-inner">
         <div>
           <div class="wordmark">No<span class="slash">/</span>Spoiler<br/>Cycling
-            <span class="sub">Results · Team-by-Team · Édition 2026</span>
+            <span class="sub">Results · Team-by-Team · Édition ${YEAR}</span>
           </div>
         </div>
         <div class="mast-meta">
@@ -224,7 +228,7 @@ function renderPage() {
         <a href="../riders.html">02 — Men's Riders</a>
         <a href="../riders-women.html">03 — Women's Riders</a>
         <a href="teams.html" class="on">04 — Teams</a>
-        <a href="../about.html">05 — About</a>
+        <a href="${season.rootHref(DEPTH)}about.html">05 — About</a>
         <span class="spacer"></span>
         <a href="../index.html" class="back-spoilerfree mono">← spoiler-free site</a>
       </nav>
@@ -242,9 +246,9 @@ function renderPage() {
     <!-- HERO -->
     <section class="r-hero">
       <div>
-        <div class="r-eyebrow mono">§ R · TEAM-BY-TEAM · 2026</div>
+        <div class="r-eyebrow mono">§ R · TEAM-BY-TEAM · ${YEAR}</div>
         <h1 class="r-h1">The teams'<br/><span class="em">season so far.</span></h1>
-        <p class="r-lede">Every squad's 2026, assembled race by race from our post-race analysis — who pressed, who missed, and how the campaigns are shaping up. Spoiler-gated.</p>
+        <p class="r-lede">Every squad's ${YEAR}, assembled race by race from our post-race analysis — who pressed, who missed, and how the campaigns are shaping up. Spoiler-gated.</p>
       </div>
     </section>
 
@@ -261,8 +265,8 @@ function renderPage() {
     ${renderSection('Mixed Events (gravel)', 'mixed', mixed)}
 
     <footer class="r-footer">
-      <p class="mono">Aggregated from per-race team analysis across the 2026 season. Research via Perplexity (English + native-language press). Synthesis and prose by Claude.</p>
-      ${siteLegalFooter('../')}
+      <p class="mono">Aggregated from per-race team analysis across the ${YEAR} season. Research via Perplexity (English + native-language press). Synthesis and prose by Claude.</p>
+      ${siteLegalFooter(DEPTH)}
     </footer>
 
   </main>
@@ -271,8 +275,8 @@ function renderPage() {
 <!-- =========== GATE + TOGGLE SCRIPT =========== -->
 <script>
 (function() {
-  const SEEN = 'nsc:results:seen-teams';
-  const ALLCLEAR = 'nsc:results:all-clear';
+  const SEEN = '${season.storageKey('seen-teams')}';
+  const ALLCLEAR = '${season.storageKey('all-clear')}';
   const gate = document.getElementById('spoiler-gate');
   const content = document.getElementById('content');
   const body = document.body;
@@ -311,9 +315,10 @@ function renderPage() {
 
 function main() {
   const html = renderPage();
-  const out = path.join(ROOT, 'results', 'teams.html');
+  const out = season.outPath('results', 'teams.html');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
-  console.log(`✓ wrote ${out}`);
+  console.log(`✓ wrote ${season.rel(out)}`);
 }
 
 main();

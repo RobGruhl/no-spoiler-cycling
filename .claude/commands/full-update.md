@@ -12,7 +12,7 @@ Batch update all races for a given month:
 
 ## Arguments
 - `$ARGUMENTS`: First argument is month name or number (e.g., "march", "3", "march-april")
-- `--year YYYY`: Year (default: current year)
+- `--year YYYY`: Season year (default: the live season — `event.year` in `data/race-data.json`, which is NOT the calendar year around a season rollover)
 - `--min-stars N`: Only process races with N+ stars (default: 1 = all)
 - `--geos US,UK,CA`: Geographic regions for broadcast (default: US,UK,CA)
 - `--dry-run`: Preview changes without writing
@@ -52,7 +52,7 @@ const endMonthMatch = monthArg.match(/-(\w+)$/);
 const endMonth = endMonthMatch ? (monthMap[endMonthMatch[1].slice(0,3)] !== undefined ? monthMap[endMonthMatch[1].slice(0,3)] : startMonth) : startMonth;
 
 const yearMatch = args.match(/--year\s+(\d{4})/);
-const year = yearMatch ? parseInt(yearMatch[1]) : today.getFullYear();
+const year = yearMatch ? parseInt(yearMatch[1]) : data.event.year; // the live season, not today.getFullYear()
 
 const minStarsMatch = args.match(/--min-stars\s+(\d)/);
 const minStars = minStarsMatch ? parseInt(minStarsMatch[1]) : 1;

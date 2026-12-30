@@ -11,18 +11,29 @@
  *   - For every race in race-data.json: race-details/<id>.html ≥ 2KB
  *   - For every non-rest-day stage of a stage-race: race-details/<id>-stage-<n>.html ≥ 2KB
  *
- * Exit 1 if anything missing or undersized. No CLI args — run after
- * `npm run build:all && node generate-race-details.js --all`.
+ *   - No orphan pages in race-details/ (a page for a race/stage this season does
+ *     not hold — e.g. last season's pages left behind after a rollover)
+ *   - Season chrome: archive trees carry their banner + asset snapshot; the live
+ *     season carries no banner and has its 404.html
+ *   - Top-level pages render no literal "undefined"/"NaN" (empty-season safety)
+ *
+ * Works for a season with zero races (the state right after a rollover).
+ *
+ * Exit 1 if anything missing or undersized. Run after `npm run build:all`.
+ * Season: live by default; `NSC_SEASON=2026` / `--season 2026` for an archive.
  */
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { colors, symbols } from '../lib/test-reporter.js';
+import season from '../lib/season.js';
+import { ROOT_PAGES, rootPageInSync } from '../lib/root-pages.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, '..');
-const dataPath = join(root, 'data', 'race-data.json');
+// "root" is the SEASON's output root: the repo root for the live season,
+// <year>/ for an archive.
+const root = season.outDir;
+const dataPath = season.dataPath('race-data.json');
 
 const MIN_RACE_BYTES = 2048;
 const MIN_INDEX_BYTES = 5120;
@@ -191,19 +202,82 @@ function main() {
     }
   }
 
-  // ── Stale stage HTML files — generator silently leaves orphans
-  //    when stageDetails is later emptied. Catch them here. ──────
-  const stageHtmlFiles = readdirSync(join(root, 'race-details'))
-    .filter(f => /-stage-\d+\.html$/.test(f));
-  for (const f of stageHtmlFiles) {
-    if (!expectedStageFiles.has(f)) {
-      tooSmall.push(`race-details/${f} — stale stage page (no longer in race-data.json)`);
+  // ── Stale HTML files — the generator silently leaves orphans when
+  //    stageDetails is later emptied, and a rollover must not leave last
+  //    season's pages in the live tree. Catch both here. ─────────
+  const raceDetailsDir = join(root, 'race-details');
+  const expectedRaceFiles = new Set(data.races.map(r => `${r.id}.html`));
+  const detailFiles = existsSync(raceDetailsDir)
+    ? readdirSync(raceDetailsDir).filter(f => f.endsWith('.html'))
+    : [];
+  for (const f of detailFiles) {
+    if (/-stage-\d+\.html$/.test(f)) {
+      if (!expectedStageFiles.has(f)) tooSmall.push(`race-details/${f} — stale stage page (no longer in race-data.json)`);
+    } else if (!expectedRaceFiles.has(f)) {
+      tooSmall.push(`race-details/${f} — stale race page (not a ${season.year} race)`);
     }
+  }
+
+  // ── Season chrome ─────────────────────────────────────────────────
+  const read = rel => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf-8') : '');
+  const indexHtml = read('index.html');
+  totalChecked++;
+  if (indexHtml && !indexHtml.includes(`<title>No Spoiler Cycling — ${season.year} Calendar</title>`)) {
+    tooSmall.push(`index.html — title does not name the ${season.year} season`);
+  }
+  totalChecked++;
+  const hasBanner = indexHtml.includes('class="season-archive"');
+  if (season.isArchive && !hasBanner) tooSmall.push('index.html — archive banner missing');
+  if (!season.isArchive && hasBanner) tooSmall.push('index.html — live season must not carry the archive banner');
+  if (season.isArchive) {
+    // An archive is a complete snapshot: its own stylesheet and results assets.
+    for (const f of ['shared.css', 'results/_assets/results.css', 'results/_assets/inject-link.js', 'results/_assets/manifest.json']) {
+      totalChecked++;
+      const r = checkFile(f, 2);
+      if (!r.ok) missing.push(`${f} (${r.reason}) — archive asset snapshot, run npm run build:archive`);
+    }
+  } else {
+    totalChecked++;
+    const r = checkFile('404.html', 1024);
+    if (!r.ok) missing.push(`404.html (${r.reason}) — run node generate-404.js`);
+    for (const y of season.archives) {
+      totalChecked++;
+      if (!indexHtml.includes(`href="${y}/index.html"`)) tooSmall.push(`index.html — no "Past seasons" link to ${y}/index.html`);
+    }
+    // The hand-maintained root pages carry the same link in a marker block that
+    // scripts/rollover-season.js refreshes (lib/root-pages.js).
+    for (const f of ROOT_PAGES) {
+      totalChecked++;
+      if (!rootPageInSync(season.repoRoot, f, season.archives)) {
+        tooSmall.push(`${f} — "Past seasons" footer block is missing or out of date (archives: ${season.archives.join(', ') || 'none'})`);
+      }
+    }
+  }
+
+  // ── Empty-state safety: nothing may print a raw JS non-value ──────
+  for (const f of [...topPages, 'results/teams.html']) {
+    const html = read(f);
+    if (!html) continue;
+    totalChecked++;
+    const m = html.match(/>\s*(undefined|NaN|null)\s*<|\b(undefined|NaN) (races|riders|teams|stages)\b/);
+    if (m) tooSmall.push(`${f} — renders a raw "${m[1] || m[2]}"`);
+  }
+  // Race and stage pages: arithmetic on a curated string ("150km") used to print
+  // "NaN km" / "Total km NaN" and nothing noticed. One check for the whole directory.
+  const detailsDir = join(root, 'race-details');
+  if (existsSync(detailsDir)) {
+    totalChecked++;
+    const bad = [];
+    for (const f of readdirSync(detailsDir).filter(n => n.endsWith('.html')).sort()) {
+      const m = readFileSync(join(detailsDir, f), 'utf-8').match(/>\s*(undefined|NaN)\s*<|\b(undefined|NaN) ?(km|m|%|stages)\b/);
+      if (m) bad.push(`${f} ("${m[0].replace(/[<>]/g, '').trim()}")`);
+    }
+    if (bad.length) tooSmall.push(`race-details/ — ${bad.length} page(s) render a raw undefined/NaN: ${bad.slice(0, 6).join(', ')}${bad.length > 6 ? ', …' : ''}`);
   }
 
   // ── Report ────────────────────────────────────────────────────────
   const okCount = totalChecked - missing.length - tooSmall.length;
-  const headline = `${colors.bold}Build smoke check:${colors.reset} ${okCount}/${totalChecked} pages OK`;
+  const headline = `${colors.bold}Build smoke check (${season.year}${season.isArchive ? ' archive' : ''}):${colors.reset} ${okCount}/${totalChecked} checks OK`;
 
   if (missing.length === 0 && tooSmall.length === 0) {
     console.log(`${colors.green}${symbols.pass}${colors.reset} ${headline}`);

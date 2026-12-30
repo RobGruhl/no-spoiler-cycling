@@ -1,4 +1,9 @@
 import { scrapeRiderProgram, loadRiders, saveRiders, loadOutsiders, saveOutsiders, populateRaceRiders, loadRaceData, saveRaceData } from '../lib/rider-utils.js';
+import season from '../lib/season.js';
+
+// Refuse a frozen archive BEFORE the first scrape: the save helpers would refuse
+// too, but only after ~65 paid Firecrawl calls.
+season.assertWritable('scripts/update-rider-programs.js');
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 

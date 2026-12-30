@@ -27,12 +27,16 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { canonicalTeam, printRegistry } from '../lib/team-names.js';
+import season from '../lib/season.js';
 
+// All paths below are relative to the active season's data directory
+// (data/ for the live season) — see lib/season.js.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WRITE = process.argv.includes('--write');
 if (process.argv.includes('--list')) { printRegistry(); process.exit(0); }
+if (WRITE) season.assertWritable('scripts/normalize-team-names.js');
 
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
+const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
 const raceMeta = id => RACE_DATA.races.find(r => r.id === id) || null;
 
 const changes = []; // { file, from, to, n }
@@ -60,7 +64,7 @@ function rewriteTree(obj, ctx, file) {
 }
 
 function processJsonFile(rel, ctx) {
-  const abs = path.join(ROOT, rel);
+  const abs = season.dataPath(rel);
   const raw = fs.readFileSync(abs, 'utf8');
   const data = JSON.parse(raw);
   const before = changes.length;
@@ -83,10 +87,10 @@ function processJsonFile(rel, ctx) {
 
 // ---- results subsystem ----
 for (const dir of ['races', 'stages', 'riders']) {
-  const d = path.join(ROOT, 'data/results', dir);
+  const d = season.dataPath('results', dir);
   if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) {
-    const rel = `data/results/${dir}/${f}`;
+    const rel = `results/${dir}/${f}`;
     const data = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
     const raceId = data.raceId || f.replace(/(-stage-\d+)?\.json$/, '');
     const meta = raceMeta(raceId);
@@ -99,9 +103,9 @@ for (const dir of ['races', 'stages', 'riders']) {
 }
 
 // ---- tracked-rider rosters (current) ----
-processJsonFile('data/riders.json', { gender: 'men', current: true });
-processJsonFile('data/riders-women.json', { gender: 'women', current: true });
-processJsonFile('data/outsiders.json', { gender: 'men', current: true });
+processJsonFile('riders.json', { gender: 'men', current: true });
+processJsonFile('riders-women.json', { gender: 'women', current: true });
+processJsonFile('outsiders.json', { gender: 'men', current: true });
 
 // ---- calendar topRiders (current) — via update-race.js ----
 for (const race of RACE_DATA.races) {
@@ -110,11 +114,11 @@ for (const race of RACE_DATA.races) {
   for (const t of race.topRiders) {
     if (typeof t.team !== 'string' || !t.team.trim()) continue;
     const c = canonicalTeam(t.team, { gender: race.gender });
-    if (c.name !== t.team) { note('data/race-data.json', t.team, c.name); updates.push({ id: t.id, team: c.name }); }
+    if (c.name !== t.team) { note('race-data.json', t.team, c.name); updates.push({ id: t.id, team: c.name }); }
   }
   if (updates.length && WRITE) {
     execFileSync('node', [path.join(ROOT, 'scripts/update-race.js'), '--id', race.id, '--stdin'],
-      { input: JSON.stringify({ topRiders: updates }), stdio: ['pipe', 'ignore', 'inherit'] });
+      { input: JSON.stringify({ topRiders: updates }), stdio: ['pipe', 'ignore', 'inherit'], env: { ...process.env, NSC_SEASON: String(season.year) } });
   }
 }
 

@@ -23,10 +23,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { hasFootageUrl } from '../lib/footage-review.js';
+import season from '../lib/season.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA_PATH = path.join(ROOT, 'data/race-data.json');
+const DATA_PATH = season.dataPath('race-data.json');
 const DRY = process.argv.includes('--dry-run');
+if (!DRY) season.assertWritable('scripts/migrate-footage-review.js');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
@@ -60,7 +61,7 @@ if (DRY) {
   console.log('[dry-run] no file written');
 } else if (raceFilled + stageFilled > 0) {
   fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
-  console.log(`✓ written to data/race-data.json`);
+  console.log(`✓ written to ${season.rel(DATA_PATH)}`);
 } else {
   console.log('nothing to migrate — all footage already has a review record');
 }

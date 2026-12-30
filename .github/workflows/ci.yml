@@ -51,6 +51,17 @@ jobs:
         # Strict mode is run nightly via nightly-links.yml as a report.
         run: node scripts/test-results-completeness.js
 
+      - name: Site link check (live season + archives)
+        # Every internal href/src/data-href in the generated site must resolve,
+        # and archive trees may only link out to the root pages + live calendar.
+        run: npm run test:site-links
+
+      - name: Archived seasons (smoke + spoiler-gate keys + footage gate)
+        # The steps above test the live season. This runs the same per-season
+        # checks with NSC_SEASON=<year> for every archive under data/seasons/,
+        # reading committed files only (nothing is built).
+        run: npm run test:archives
+
       - name: Emit JSON summary to job summary
         if: always()
         run: |

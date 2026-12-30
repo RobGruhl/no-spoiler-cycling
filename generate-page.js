@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 
 // v2 design — UCI Roadbook calendar
-// Reads data/race-data.json, transforms to a compact row shape, embeds it in
-// index.html alongside the new-design markup and shared.css at the repo root.
+// Reads the season's race-data.json, transforms to a compact row shape, embeds
+// it in index.html alongside the new-design markup and shared.css at the season
+// root (repo root for the live season, <year>/ for an archive — lib/season.js).
 
 import fs from 'fs';
+import season from './lib/season.js';
 import { flamesForRace, flamesForTour } from './lib/watchability.js';
-import { siteLegalFooter } from './lib/site-chrome.js';
+import { archiveBanner, pastSeasonsLinks, pastSeasonsNav, siteLegalFooter } from './lib/site-chrome.js';
+
+const YEAR = season.year;
+const RESULTS_DIR = season.dataPath('results');
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -70,10 +75,10 @@ function transformRace(r) {
     stages: Array.isArray(r.stages) ? r.stages.length : 0,
     slug: r.id,
     ...(r.status === 'cancelled' ? { cxl: 1 } : {}),
-    hasResults: fs.existsSync(`./data/results/races/${r.id}.json`),
+    hasResults: fs.existsSync(season.dataPath('results', 'races', `${r.id}.json`)),
     // spoiler-safe "worth watching" flame count (1–5): one-day race score, or the
     // aggregate tour rating for a stage race; 0/absent otherwise
-    watch: (flamesForRace(r.id, { resultsDir: './data/results' }) ?? flamesForTour(r.id, { resultsDir: './data/results' })) || 0,
+    watch: (flamesForRace(r.id, { resultsDir: RESULTS_DIR }) ?? flamesForTour(r.id, { resultsDir: RESULTS_DIR })) || 0,
   };
 }
 
@@ -90,14 +95,24 @@ function computeStats(races) {
 
 function buildHtml(rows, stats, updatedLabel) {
   const racesJson = JSON.stringify(rows);
-  const stamp = new Date().toISOString().slice(0, 10);
+  const stamp = season.today();
+  const pastNav = pastSeasonsNav(0);
+  // Empty-season state (right after a rollover, before the first race is added):
+  // say so plainly instead of "No races match these filters".
+  const past = pastSeasonsLinks(0);
+  const emptyHtml = `<div class="cal-empty">The ${YEAR} calendar is being filled in.<br/>Races appear here as they are confirmed.${past ? `<br/>${past}` : ''}</div>`;
+  // Emitted only for a season with no races, so a populated season's page is
+  // byte-for-byte what it was before seasons existed.
+  const emptyBranch = rows.length ? '' : `if (!window.RACES.length){
+      html = ${JSON.stringify(emptyHtml)};
+    } else `;
 
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>No Spoiler Cycling — 2026 Calendar</title>
+<title>No Spoiler Cycling — ${YEAR} Calendar</title>
 <!-- Fonts: system stack (see shared.css); no external font requests. -->
 <link rel="stylesheet" href="shared.css"/>
 <style>
@@ -167,18 +182,18 @@ function buildHtml(rows, stats, updatedLabel) {
 </style>
 </head>
 <body>
-  <div class="rainbow thick"></div>
+${archiveBanner(0)}  <div class="rainbow thick"></div>
   <header class="masthead">
     <div class="frame">
       <div class="masthead-inner">
         <div>
           <div class="wordmark">No<span class="slash">/</span>Spoiler<br/>Cycling
-            <span class="sub">Unofficial spoiler-free cycling calendar · Season MMXXVI</span>
+            <span class="sub">Unofficial spoiler-free cycling calendar · Season ${season.roman}</span>
           </div>
         </div>
         <div class="mast-meta">
-          Édition <b>2026</b><br/>
-          Document <b>NSC/CAL/26</b><br/>
+          Édition <b>${YEAR}</b><br/>
+          Document <b>NSC/CAL/${season.yy}</b><br/>
           Updated <b>${updatedLabel}</b>
         </div>
       </div>
@@ -187,8 +202,9 @@ function buildHtml(rows, stats, updatedLabel) {
         <a href="riders.html">02 — Men's Riders</a>
         <a href="riders-women.html">03 — Women's Riders</a>
         <a href="results/teams.html">04 — Teams <sup style="color:var(--signal);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;font-weight:600">spoilers</sup></a>
-        <a href="about.html">05 — About</a>
-        <span class="spacer"></span>
+        <a href="${season.rootHref(0)}about.html">05 — About</a>
+        <span class="spacer"></span>${pastNav ? `
+        ${pastNav}` : ''}
         <span class="edition mono">EN</span>
       </nav>
     </div>
@@ -198,8 +214,8 @@ function buildHtml(rows, stats, updatedLabel) {
 
     <section class="hero">
       <div>
-        <div class="eyebrow">UCI Elite Road &amp; Cyclocross · 2026</div>
-        <h1>The 2026<br/>Season, <span class="rb">Unspoiled</span>.</h1>
+        <div class="eyebrow">UCI Elite Road &amp; Cyclocross · ${YEAR}</div>
+        <h1>The ${YEAR}<br/>Season, <span class="rb">Unspoiled</span>.</h1>
         <p class="lead">Every race worth watching. Rated, coded, and scheduled — without telling you who won.</p>
       </div>
       <aside>
@@ -291,11 +307,11 @@ function buildHtml(rows, stats, updatedLabel) {
 
     <footer class="foot">
       <div class="foot-row">
-        <span>No Spoiler Cycling · 2026 Roadbook</span>
+        <span>No Spoiler Cycling · ${YEAR} Roadbook</span>
         <span>§ 01 — Calendar</span>
         <span>Built ${stamp}</span>
       </div>
-      ${siteLegalFooter('')}
+      ${siteLegalFooter(0)}
     </footer>
   </main>
 
@@ -317,7 +333,7 @@ function buildHtml(rows, stats, updatedLabel) {
   <script>
   const DEFAULTS = {rating:0, disc:"all", gender:"all", format:"all", terrain:"all", prestige:"all"};
   const state = {...DEFAULTS};
-  let showOlder = false;
+  let showOlder = ${season.isArchive ? 'true' : 'false'};
   const MONTHS = window.MONTHS;
 
   const TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -444,13 +460,13 @@ function buildHtml(rows, stats, updatedLabel) {
         : \`\${races.length} of \${total} races\`;
       html += \`<header class="month-head">
         <div><div class="lbl">Month</div><div class="num mono">\${String(m).padStart(2,"0")}</div></div>
-        <div><div class="lbl">2026</div><div class="name">\${MONTHS[m-1]}</div></div>
+        <div><div class="lbl">${YEAR}</div><div class="name">\${MONTHS[m-1]}</div></div>
         <div class="count">\${countLabel}</div>
       </header>\`;
       races.forEach(r => { html += rowHtml(r); });
     });
 
-    if (!visibleArr.length && !olderArr.length){
+    ${emptyBranch}if (!visibleArr.length && !olderArr.length){
       html = \`<div style="padding:60px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase">No races match these filters.</div>\`;
     } else if (!visibleArr.length){
       html += \`<div style="padding:40px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase">No upcoming races match these filters.</div>\`;
@@ -516,18 +532,20 @@ function buildHtml(rows, stats, updatedLabel) {
 }
 
 function main() {
-  const data = JSON.parse(fs.readFileSync('./data/race-data.json', 'utf8'));
+  const data = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
   const rows = data.races
     .map(transformRace)
     .filter(r => r.start)
     .sort((a, b) => a.start.localeCompare(b.start));
   const stats = computeStats(rows);
-  const updated = parseUTC((data.lastUpdated || '').slice(0, 10)) || new Date();
+  const updated = parseUTC((data.lastUpdated || '').slice(0, 10)) || season.now();
   const updatedLabel = `${String(updated.getUTCDate()).padStart(2, '0')} ${MONTH_SHORT[updated.getUTCMonth()].toUpperCase()} ${updated.getUTCFullYear()}`;
 
   const html = buildHtml(rows, stats, updatedLabel);
-  fs.writeFileSync('./index.html', html);
-  console.log(`✓ wrote index.html — ${rows.length} races · ${stats.grandTours} GT · ${stats.monuments} MON · ${stats.worlds} WC`);
+  fs.mkdirSync(season.outDir, { recursive: true });
+  const out = season.outPath('index.html');
+  fs.writeFileSync(out, html);
+  console.log(`✓ wrote ${season.rel(out)} — ${rows.length} races · ${stats.grandTours} GT · ${stats.monuments} MON · ${stats.worlds} WC`);
 }
 
 main();

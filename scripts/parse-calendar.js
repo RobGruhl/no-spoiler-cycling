@@ -1,15 +1,33 @@
 #!/usr/bin/env node
 
 /**
- * Parse 2026-calendar.md and convert to race-data.json
+ * Parse <season year>-calendar.md (repo root) and convert to the active season's
+ * race-data.json — a from-scratch SEED that REPLACES the whole races array.
  * - Filters out women's races
  * - Assigns 1-5 star ratings
+ *
+ * Refuses to overwrite a season that already has races unless --force is given.
  */
 
 import fs from 'fs';
+import season from '../lib/season.js';
 
-const CALENDAR_PATH = './2026-calendar.md';
-const OUTPUT_PATH = './data/race-data.json';
+season.assertWritable('scripts/parse-calendar.js');
+const YEAR = season.year;
+const CALENDAR_PATH = `${season.repoRoot}/${YEAR}-calendar.md`;
+const OUTPUT_PATH = season.dataPath('race-data.json');
+
+if (!fs.existsSync(CALENDAR_PATH)) {
+  console.error(`✗ ${YEAR}-calendar.md not found at the repo root — nothing to parse.`);
+  process.exit(1);
+}
+{
+  const existing = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8')).races || [];
+  if (existing.length && !process.argv.includes('--force')) {
+    console.error(`✗ ${season.rel(OUTPUT_PATH)} already holds ${existing.length} races; this script would replace them all. Pass --force if that is really intended.`);
+    process.exit(1);
+  }
+}
 
 // Women's race detection patterns
 const WOMEN_PATTERNS = [
@@ -73,7 +91,7 @@ function slugify(name) {
     .replace(/[ç]/g, 'c')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-    + '-2026';
+    + `-${YEAR}`;
 }
 
 function getDayOfWeek(dateStr) {
@@ -176,9 +194,9 @@ races.sort((a, b) => a.raceDate.localeCompare(b.raceDate));
 const raceData = {
   lastUpdated: new Date().toISOString(),
   event: {
-    name: "UCI Men's Elite Cycling Calendar 2026",
+    name: `UCI Men's Elite Cycling Calendar ${YEAR}`,
     location: 'Worldwide',
-    year: 2026
+    year: YEAR
   },
   races: races
 };
@@ -196,4 +214,4 @@ console.log(`   ⭐⭐⭐⭐ (4): ${ratingCounts[4]} races`);
 console.log(`   ⭐⭐⭐ (3): ${ratingCounts[3]} races`);
 console.log(`   ⭐⭐ (2): ${ratingCounts[2]} races`);
 console.log(`   ⭐ (1): ${ratingCounts[1]} races`);
-console.log(`\n📁 Output: ${OUTPUT_PATH}`);
+console.log(`\n📁 Output: ${season.rel(OUTPUT_PATH)}`);

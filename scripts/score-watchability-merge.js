@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 // Merge the per-batch Opus watchability judgements (/tmp/watch/out-*.json) into
-// data/results/watchability.json — the precomputed scores the site build reads.
+// <season data>/results/watchability.json — the precomputed scores the site build
+// reads (data/results/ for the live season; lib/season.js for an archive).
 // Each out-file entry: { key: "race:<id>" | "stage:<id>-stage-N", flames: 0-5, why }.
 import fs from 'fs';
 import path from 'path';
+import season from '../lib/season.js';
 
+season.assertWritable('scripts/score-watchability-merge.js');
 const TMP = '/tmp/watch';
-const OUT = 'data/results/watchability.json';
+const OUT = season.dataPath('results', 'watchability.json');
+const NOTES_OUT = season.dataPath('results', 'watchability-notes.json');
 
 // Preserve any existing scores so the pipeline is idempotent across re-runs.
 let prev = { races: {}, stages: {}, tours: {} };
 try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
 const races = { ...(prev.races || {}) }, stages = { ...(prev.stages || {}) }, tours = { ...(prev.tours || {}) };
-let prevNotes = {}; try { prevNotes = JSON.parse(fs.readFileSync('data/results/watchability-notes.json', 'utf8')).notes || {}; } catch {}
+let prevNotes = {}; try { prevNotes = JSON.parse(fs.readFileSync(NOTES_OUT, 'utf8')).notes || {}; } catch {}
 const notes = { ...prevNotes };
 let merged = 0, missing = [];
 
@@ -57,11 +61,11 @@ const payload = {
 };
 fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
 // Separate audit file with the spoiler-y rationales — NOT read by any generator.
-fs.writeFileSync('data/results/watchability-notes.json', JSON.stringify({ generatedBy: 'opus-subagents', notes }, null, 2) + '\n');
+fs.writeFileSync(NOTES_OUT, JSON.stringify({ generatedBy: 'opus-subagents', notes }, null, 2) + '\n');
 
 const dist = {};
 [...Object.values(races), ...Object.values(stages)].forEach(v => dist[v] = (dist[v] || 0) + 1);
-console.log(`merged ${merged} units → ${OUT}`);
+console.log(`merged ${merged} units → ${season.rel(OUT)}`);
 console.log(`  one-day races: ${Object.keys(races).length} · stages: ${Object.keys(stages).length}`);
 console.log('  flame distribution:', JSON.stringify(dist));
 if (missing.length) process.exitCode = 1;

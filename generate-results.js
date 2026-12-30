@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 
-// Results subsystem generator — produces /results/race/<id>.html from
-// data/results/races/<id>.json plus race metadata from data/race-data.json.
+// Results subsystem generator — produces results/race/<id>.html from
+// results/races/<id>.json plus race metadata from race-data.json, for the
+// active season (lib/season.js: the live season by default, an archive with
+// --season YYYY / NSC_SEASON=YYYY).
 //
 // This subsystem is the inverse of the spoiler-free site. Every output page
 // is gated by a localStorage-backed interstitial; without consent, the page
-// renders only a warning. Consent is stored per-race (or globally as
-// "all-clear") in the browser. No spoiler content ever leaks into <title>
+// renders only a warning. Consent is stored per-race (or per SEASON as
+// "all-clear" — season.storageKey(), never shared between seasons) in the browser. No spoiler content ever leaks into <title>
 // or meta tags — those name the race generically.
 //
 // Usage:
@@ -15,13 +17,15 @@
 
 import fs from 'fs';
 import path from 'path';
-import { siteLegalFooter } from './lib/site-chrome.js';
+import season from './lib/season.js';
+import { hasRiderSeasonPage } from './lib/results-index.js';
+import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname));
-const RACE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/race-data.json'), 'utf8'));
-const RIDERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/riders.json'), 'utf8')).riders;
+const DEPTH = 2; // results/race/<id>.html sits two directories below the season root
+const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
+const RIDERS = JSON.parse(fs.readFileSync(season.dataPath('riders.json'), 'utf8')).riders;
 const OUTSIDERS = (() => {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/outsiders.json'), 'utf8')).riders; } catch { return []; }
+  try { return JSON.parse(fs.readFileSync(season.dataPath('outsiders.json'), 'utf8')).riders; } catch { return []; }
 })();
 
 const ALL_TRACKED = [...RIDERS, ...OUTSIDERS];
@@ -90,12 +94,13 @@ function statusBadge(perf) {
 function renderRacePage(raceId) {
   const race = RACE_DATA.races.find(r => r.id === raceId);
   if (!race) throw new Error(`Race not found: ${raceId}`);
-  const resultPath = path.join(ROOT, 'data/results/races', `${raceId}.json`);
+  season.assertOwnsId(raceId); // the per-race gate key relies on ids being unique across seasons
+  const resultPath = season.dataPath('results', 'races', `${raceId}.json`);
   if (!fs.existsSync(resultPath)) throw new Error(`Result data not found: ${resultPath}`);
   const result = JSON.parse(fs.readFileSync(resultPath, 'utf8'));
 
   // Identify which stage results pages we've published for this race
-  const stagesDir = path.join(ROOT, 'data/results/stages');
+  const stagesDir = season.dataPath('results', 'stages');
   const publishedStageNums = new Set();
   if (fs.existsSync(stagesDir)) {
     for (const f of fs.readdirSync(stagesDir)) {
@@ -127,7 +132,7 @@ function renderRacePage(raceId) {
     .map(id => findRider(id))
     .filter(Boolean)
     .filter((r, i, a) => a.findIndex(x => (x.slug || x.id) === (r.slug || r.id)) === i)
-    .filter(r => fs.existsSync(path.join(ROOT, 'results/rider', `${r.slug || r.id}.html`)))
+    .filter(r => hasRiderSeasonPage(r.slug || r.id))
     .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 
   const isMonument = (race.prestige || []).includes('monument');
@@ -150,7 +155,7 @@ function renderRacePage(raceId) {
 
 <!-- =========== SPOILER INTERSTITIAL =========== -->
 <div id="spoiler-gate" class="spoiler-gate">
-  <div class="spoiler-rainbow"><span></span><span></span><span></span><span></span><span></span></div>
+${archiveBanner(DEPTH)}  <div class="spoiler-rainbow"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="frame">
     <div class="gate-inner">
       <div class="gate-mark mono">NSC / RESULTS — SPOILERS BEYOND THIS PAGE</div>
@@ -171,7 +176,7 @@ function renderRacePage(raceId) {
       </div>
       <div class="gate-checks">
         <label><input type="checkbox" id="gate-allclear"/>
-          <span>Stop asking me for the rest of the 2026 season — I'm caught up.</span></label>
+          <span>Stop asking me for the rest of the ${season.year} season — I'm caught up.</span></label>
       </div>
     </div>
   </div>
@@ -179,19 +184,19 @@ function renderRacePage(raceId) {
 
 <!-- =========== CONTENT (revealed after consent) =========== -->
 <div id="content" hidden>
-  <div class="rainbow thick"></div>
+${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
   <header class="masthead results-masthead">
     <div class="frame">
       <div class="masthead-inner">
         <div>
           <div class="wordmark">No<span class="slash">/</span>Spoiler<br/>Cycling
-            <span class="sub">Results · Post-Race Analysis · Édition 2026</span>
+            <span class="sub">Results · Post-Race Analysis · Édition ${season.year}</span>
           </div>
         </div>
         <div class="mast-meta">
           <span class="results-badge mono">RESULTS</span><br/>
           Document <b>NSC/RES/${raceId.toUpperCase().slice(0, 14)}</b><br/>
-          Updated <b>${new Date(result.researchedAt || Date.now()).toUTCString().slice(5, 16).toUpperCase()}</b>
+          Updated <b>${new Date(result.researchedAt || season.now()).toUTCString().slice(5, 16).toUpperCase()}</b>
         </div>
       </div>
       <nav class="navstrip">
@@ -199,7 +204,7 @@ function renderRacePage(raceId) {
         <a href="../../riders.html">02 — Men's Riders</a>
         <a href="../../riders-women.html">03 — Women's Riders</a>
         <a href="../teams.html">04 — Teams <sup style="color:var(--signal);font-size:.58em;letter-spacing:.1em;text-transform:uppercase;font-weight:600">spoilers</sup></a>
-        <a href="../../about.html">05 — About</a>
+        <a href="${season.rootHref(DEPTH)}about.html">05 — About</a>
         <span class="spacer"></span>
         <a href="../../race-details/${raceId}.html" class="back-spoilerfree mono">← spoiler-free page</a>
       </nav>
@@ -322,7 +327,13 @@ function renderRacePage(raceId) {
           ${(t.riderIds && t.riderIds.length) ? `<div class="r-team-riders mono">
             <span class="lbl">Riders:</span> ${t.riderIds.map(id => {
               const r = findRider(id);
-              return r ? `<a href="../rider/${r.slug || r.id}.html" class="r-team-rider">${htmlEscape(r.name)}</a>` : htmlEscape(id);
+              if (!r) return htmlEscape(id);
+              // Link only riders who have a season page. A team story can name a
+              // tracked rider before any result gives them a riderPerformances
+              // entry (early season), and that link would be dead.
+              return hasRiderSeasonPage(r.slug || r.id)
+                ? `<a href="../rider/${r.slug || r.id}.html" class="r-team-rider">${htmlEscape(r.name)}</a>`
+                : `<span class="r-team-rider-plain">${htmlEscape(r.name)}</span>`;
             }).join(', ')}
           </div>` : ''}
         </article>`).join('')}
@@ -419,8 +430,8 @@ function renderRacePage(raceId) {
     </section>` : ''}
 
     <footer class="r-footer">
-      <p class="mono">Compiled ${new Date(result.researchedAt || Date.now()).toUTCString()}. Research via Perplexity (English + native-language press). Synthesis and prose by Claude in a sober, tactical house style — analysis over hype.</p>
-      ${siteLegalFooter('../../')}
+      <p class="mono">Compiled ${new Date(result.researchedAt || season.now()).toUTCString()}. Research via Perplexity (English + native-language press). Synthesis and prose by Claude in a sober, tactical house style — analysis over hype.</p>
+      ${siteLegalFooter(DEPTH)}
     </footer>
 
   </main>
@@ -430,8 +441,8 @@ function renderRacePage(raceId) {
 <script>
 (function() {
   const raceId = ${JSON.stringify(raceId)};
-  const SEEN = 'nsc:results:seen:' + raceId;
-  const ALLCLEAR = 'nsc:results:all-clear';
+  const SEEN = '${season.storageKey('seen')}:' + raceId;
+  const ALLCLEAR = '${season.storageKey('all-clear')}';
   const gate = document.getElementById('spoiler-gate');
   const content = document.getElementById('content');
   const body = document.body;
@@ -476,21 +487,27 @@ function main() {
   const all = args.includes('--all');
   const raceArg = args[args.indexOf('--race') + 1];
 
+  const racesDir = season.dataPath('results', 'races');
   const races = all
-    ? fs.readdirSync(path.join(ROOT, 'data/results/races')).filter(f => f.endsWith('.json')).map(f => f.replace('.json', ''))
-    : raceArg ? [raceArg] : [];
+    ? (fs.existsSync(racesDir) ? fs.readdirSync(racesDir).filter(f => f.endsWith('.json')).map(f => f.replace('.json', '')) : [])
+    : raceArg && args.includes('--race') ? [raceArg] : [];
 
+  if (all && !races.length) {
+    console.log(`✓ no race results published yet for ${season.year} — nothing to generate`);
+    return;
+  }
   if (!races.length) {
     console.error('Usage: node generate-results.js --race <race-id> | --all');
     process.exit(1);
   }
 
+  fs.mkdirSync(season.outPath('results', 'race'), { recursive: true });
   for (const id of races) {
     try {
       const html = renderRacePage(id);
-      const out = path.join(ROOT, 'results/race', `${id}.html`);
+      const out = season.outPath('results', 'race', `${id}.html`);
       fs.writeFileSync(out, html);
-      console.log(`✓ ${out}`);
+      console.log(`✓ ${season.rel(out)}`);
     } catch (e) {
       console.error(`✗ ${id}: ${e.message}`);
       process.exitCode = 1;

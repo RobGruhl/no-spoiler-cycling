@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-01-26T00:00:00.000Z",
+  "lastUpdated": "2026-12-30T06:15:08.177Z",
   "riders": [
     {
       "id": "lucinda-brand-cx",
@@ -12,45 +12,17 @@
       "nationalityCode": "NL",
       "dateOfBirth": "1989-07-02",
       "weight": 58,
-      "height": 1.70,
-      "specialties": ["cx-specialist", "experienced", "world-champion"],
+      "height": 1.7,
+      "specialties": [
+        "cx-specialist",
+        "experienced",
+        "world-champion"
+      ],
       "photoUrl": "riders/photos/lucinda-brand.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/lucinda-brand",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -65,44 +37,16 @@
       "dateOfBirth": "2002-05-08",
       "weight": 55,
       "height": 1.68,
-      "specialties": ["cx-specialist", "technical", "young-talent"],
+      "specialties": [
+        "cx-specialist",
+        "technical",
+        "young-talent"
+      ],
       "photoUrl": "riders/photos/puck-pieterse.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/puck-pieterse",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -117,44 +61,16 @@
       "dateOfBirth": "2002-11-12",
       "weight": 56,
       "height": 1.69,
-      "specialties": ["cx-specialist", "explosive", "young-talent"],
+      "specialties": [
+        "cx-specialist",
+        "explosive",
+        "young-talent"
+      ],
       "photoUrl": "riders/photos/fem-van-empel.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/fem-van-empel",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -168,45 +84,17 @@
       "nationalityCode": "NL",
       "dateOfBirth": "1998-01-15",
       "weight": 57,
-      "height": 1.70,
-      "specialties": ["cx-specialist", "explosive", "world-champion"],
+      "height": 1.7,
+      "specialties": [
+        "cx-specialist",
+        "explosive",
+        "world-champion"
+      ],
       "photoUrl": "riders/photos/ceylin-del-carmen-alvarado.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/ceylin-del-carmen-alvarado",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -221,44 +109,16 @@
       "dateOfBirth": "1999-09-17",
       "weight": 54,
       "height": 1.66,
-      "specialties": ["cx-specialist", "technical", "consistent"],
+      "specialties": [
+        "cx-specialist",
+        "technical",
+        "consistent"
+      ],
       "photoUrl": "riders/photos/inge-van-der-heijden.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/inge-van-der-heijden",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -273,44 +133,16 @@
       "dateOfBirth": "1999-01-11",
       "weight": 56,
       "height": 1.68,
-      "specialties": ["cx-specialist", "consistent", "powerful"],
+      "specialties": [
+        "cx-specialist",
+        "consistent",
+        "powerful"
+      ],
       "photoUrl": "riders/photos/aniek-van-alphen.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/aniek-van-alphen",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -325,44 +157,16 @@
       "dateOfBirth": "1994-08-06",
       "weight": 55,
       "height": 1.67,
-      "specialties": ["cx-specialist", "consistent", "experienced"],
+      "specialties": [
+        "cx-specialist",
+        "consistent",
+        "experienced"
+      ],
       "photoUrl": "riders/photos/amandine-fouquenet.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/amandine-fouquenet",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -377,44 +181,16 @@
       "dateOfBirth": "2004-07-01",
       "weight": 58,
       "height": 1.72,
-      "specialties": ["cx-specialist", "explosive", "young-talent"],
+      "specialties": [
+        "cx-specialist",
+        "explosive",
+        "young-talent"
+      ],
       "photoUrl": "riders/photos/zoe-backstedt.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/zoe-backstedt",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -429,44 +205,16 @@
       "dateOfBirth": "2000-02-21",
       "weight": 56,
       "height": 1.68,
-      "specialties": ["cx-specialist", "technical", "consistent"],
+      "specialties": [
+        "cx-specialist",
+        "technical",
+        "consistent"
+      ],
       "photoUrl": "riders/photos/marion-norbert-riberolle.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/marion-norbert-riberolle",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     },
     {
@@ -481,44 +229,16 @@
       "dateOfBirth": "2002-02-07",
       "weight": 55,
       "height": 1.67,
-      "specialties": ["cx-specialist", "technical", "young-talent"],
+      "specialties": [
+        "cx-specialist",
+        "technical",
+        "young-talent"
+      ],
       "photoUrl": "riders/photos/leonie-bentveld.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/leonie-bentveld",
       "raceProgram": {
-        "status": "announced",
-        "lastFetched": "2026-01-26T00:00:00.000Z",
-        "races": [
-          {
-            "raceName": "UCI Cyclocross World Cup Zonhoven",
-            "raceSlug": "cx-world-cup-zonhoven-2026-women",
-            "raceDate": "2026-01-04",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Benidorm",
-            "raceSlug": "cx-world-cup-benidorm-2026-women",
-            "raceDate": "2026-01-18",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Maasmechelen",
-            "raceSlug": "cx-world-cup-maasmechelen-2026-women",
-            "raceDate": "2026-01-24",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Cup Hoogerheide",
-            "raceSlug": "cx-world-cup-hoogerheide-2026-women",
-            "raceDate": "2026-01-25",
-            "raceClass": "CX.WC"
-          },
-          {
-            "raceName": "UCI Cyclocross World Championships - Women Elite",
-            "raceSlug": "cx-world-championships-2026-women",
-            "raceDate": "2026-01-31",
-            "raceClass": "CX.WCh"
-          }
-        ]
+        "status": "unannounced",
+        "races": []
       }
     }
   ]
