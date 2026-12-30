@@ -1,0 +1,125 @@
+{
+  "$comment": "Races known to exist this season but NOT on the calendar, because no date is published. Shared file (like broadcast-rights.json): every entry id carries its season year, and scripts/prerace-worklist.js surfaces only the live season's entries, on Mondays (UTC), as its 'undated' items. Nothing here is rendered on the site, but the repo is public, so the text follows the calendar's content rules all the same: no result of any race, nothing invented. Fields: id (the race id the calendar entry will get), name, gender / discipline / raceFormat / category / location / rating (carried into scripts/add-race.js once a date is published), known (what is confirmed), missing (what has to be published before the race can be added), caution (optional: a trap to avoid), expectedWindow (optional {from,to}: a published window that contains the race), sources [{publisher, url}], addedOn, lastChecked (YYYY-MM-DD, bumped on every check). When an entry gets a confirmed date: add the race with scripts/add-race.js and delete the entry. When the race is confirmed off for the season: delete the entry. Runbook: docs/daily-prerace-routine.md.",
+  "entries": [
+    {
+      "id": "us-road-nationals-men-2027",
+      "name": "Men's Elite Road Race | US Pro Road National Championships",
+      "gender": "men",
+      "discipline": "road",
+      "raceFormat": "one-day",
+      "category": "NC",
+      "location": "Charleston, West Virginia",
+      "rating": 3,
+      "known": "USA Cycling lists the 2027 Pro Road National Championships for 14-20 June 2027 in Charleston, West Virginia. The championships themselves are confirmed.",
+      "missing": "The day-by-day schedule. The day of the elite men's road race inside the championship week is not published, and neither is the course.",
+      "caution": "Do not infer the day from an earlier edition's schedule: the 2027 championship week is a day longer and its layout has not been announced.",
+      "expectedWindow": {
+        "from": "2027-06-14",
+        "to": "2027-06-20"
+      },
+      "sources": [
+        {
+          "publisher": "USA Cycling",
+          "url": "https://usacycling.org/national-championships"
+        },
+        {
+          "publisher": "USA Cycling (Pro Road Nationals)",
+          "url": "https://roadnats.usacycling.org/pro-road"
+        },
+        {
+          "publisher": "Cyclocross Magazine",
+          "url": "https://www.cxmagazine.com/usa-cycling-announces-2027-national-championship-schedule-cyclocross-nationals-southwick"
+        }
+      ],
+      "addedOn": "2026-12-30",
+      "lastChecked": "2026-12-29"
+    },
+    {
+      "id": "us-road-nationals-women-2027",
+      "name": "Women's Elite Road Race | US Pro Road National Championships",
+      "gender": "women",
+      "discipline": "road",
+      "raceFormat": "one-day",
+      "category": "NC",
+      "location": "Charleston, West Virginia",
+      "rating": 3,
+      "known": "USA Cycling lists the 2027 Pro Road National Championships for 14-20 June 2027 in Charleston, West Virginia. The championships themselves are confirmed.",
+      "missing": "The day-by-day schedule. The day of the elite women's road race inside the championship week is not published, and neither is the course.",
+      "caution": "Do not infer the day from an earlier edition's schedule: the 2027 championship week is a day longer and its layout has not been announced.",
+      "expectedWindow": {
+        "from": "2027-06-14",
+        "to": "2027-06-20"
+      },
+      "sources": [
+        {
+          "publisher": "USA Cycling",
+          "url": "https://usacycling.org/national-championships"
+        },
+        {
+          "publisher": "USA Cycling (Pro Road Nationals)",
+          "url": "https://roadnats.usacycling.org/pro-road"
+        },
+        {
+          "publisher": "Cyclocross Magazine",
+          "url": "https://www.cxmagazine.com/usa-cycling-announces-2027-national-championship-schedule-cyclocross-nationals-southwick"
+        }
+      ],
+      "addedOn": "2026-12-30",
+      "lastChecked": "2026-12-29"
+    },
+    {
+      "id": "mex-tour-2027",
+      "name": "MEX Tour",
+      "gender": "men",
+      "discipline": "road",
+      "raceFormat": "stage-race",
+      "category": "2.1",
+      "location": "Mexico",
+      "rating": 2,
+      "known": "A new five-stage 2.1 race in Mexico, announced for 19-23 January 2027. In late November 2026 the Mexican federation postponed it to the second half of 2027, at the request of sponsors and host governments, together with the Clásica de la República.",
+      "missing": "New dates. None had been proposed, and the race was not on the UCI calendar, when this entry was last checked.",
+      "caution": "Some race databases still show the January dates. They are stale: do not publish them. Add the race only when the organiser or federation AND the UCI calendar give the same new dates.",
+      "sources": [
+        {
+          "publisher": "Cyclingnews",
+          "url": "https://www.cyclingnews.com/pro-cycling/racing/two-mexican-races-postponed-adding-to-disrupted-start-of-2027-season/"
+        },
+        {
+          "publisher": "Escape Collective",
+          "url": "https://escapecollective.com/early-season-calendar-for-2027-takes-another-hit-as-mex-tour-postponed/"
+        },
+        {
+          "publisher": "Domestique",
+          "url": "https://domestiquecycling.com/en/news/mex-tour-postponed-as-2027-international-cycling-calendar-suffers-another-setback/"
+        }
+      ],
+      "addedOn": "2026-12-30",
+      "lastChecked": "2026-12-29"
+    },
+    {
+      "id": "clasica-de-la-republica-2027",
+      "name": "Clásica de la República",
+      "gender": "men",
+      "discipline": "road",
+      "raceFormat": "one-day",
+      "category": "1.1",
+      "location": "Mexico",
+      "rating": 1,
+      "known": "A new 1.1 one-day race in Mexico City, registered for Sunday 17 January 2027. In late November 2026 the Mexican federation postponed it to the second half of 2027, together with the MEX Tour.",
+      "missing": "A new date. None had been announced when this entry was last checked.",
+      "caution": "Some race databases still show 17 January. That date is stale: do not publish it. Add the race only when the organiser or federation AND the UCI calendar give the same new date.",
+      "sources": [
+        {
+          "publisher": "Cyclingnews",
+          "url": "https://www.cyclingnews.com/pro-cycling/racing/two-mexican-races-postponed-adding-to-disrupted-start-of-2027-season/"
+        },
+        {
+          "publisher": "CyclingUpToDate",
+          "url": "https://cyclinguptodate.com/cycling/the-2027-cycling-calendar-is-falling-apart-before-it-even-begins-the-races-that-have-been-canceled"
+        }
+      ],
+      "addedOn": "2026-12-30",
+      "lastChecked": "2026-12-29"
+    }
+  ]
+}

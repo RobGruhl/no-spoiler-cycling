@@ -37,7 +37,7 @@ docs, and git history cannot tell you.
 - Live season (`event.year` in `data/race-data.json`): data in `data/`, output at the root.
   Archived season Y: `data/seasons/Y/` → `Y/`, a complete snapshot. `lib/season.js` alone decides
   years, paths and the build clock; `NSC_SEASON=Y` selects an archive (`--season Y` only on
-  direct `node` calls). Research helpers in `lib/` still default `year` to 2026 — pass the year.
+  direct `node` calls). Research helpers in `lib/` default `year` to the live season.
 - Archives are FROZEN (clock pinned to Y-12-31): writers refuse them unless `NSC_ARCHIVE_WRITE=1`;
   rebuild with `NSC_SEASON=Y npm run build:archive`. New year: `scripts/rollover-season.js --to Y+1`.
 - Gate keys (spoiler-critical): 2026 keeps the legacy `nsc:results:*` localStorage names, later
@@ -45,16 +45,13 @@ docs, and git history cannot tell you.
 
 ## Cross-repo and environment facts (not discoverable from this repo)
 
-- Deep research in LOCAL sessions: the Perplexity client is the Toolbelt tool
-  `~/Toolbelt/tools/perplexity` (read its `CLAUDE.md` first; run
-  `node --env-file=.env ~/Toolbelt/tools/perplexity/pplx.mjs search "<query>"` from the repo root
-  so it picks up `PERPLEXITY_API_KEY` from this repo's `.env`). `~/Projects/hello-perplexity` no
-  longer exists (removed by 2026-09-04). The in-repo `lib/perplexity-utils.js` wraps only the
-  /search endpoint; `lib/firecrawl-utils.js` scrapes (both read `.env` via `node --env-file=.env`).
-  Cloud checkouts have no Toolbelt — there, use the in-repo wrappers only.
+- Deep research in LOCAL sessions: the Toolbelt Perplexity client (read its `CLAUDE.md`;
+  `node ~/Toolbelt/tools/perplexity/pplx.mjs search "<q>"`). In-repo `lib/perplexity-utils.js`
+  (search only; returns `{error}` instead of throwing — check it) and `lib/firecrawl-utils.js`
+  read `.env` via `node --env-file=.env`; cloud checkouts have only these in-repo wrappers.
 - `.github/scripts/check-paths.mjs` is a COPY; canon is
   `~/Projects/cycling-agent/scripts/check-paths.mjs` (tested there). Change canon first, then
-  re-copy. Synced 2026-08-16; no automated drift check exists, so re-sync by hand.
+  re-copy. Synced 2026-08-16 (predates `404.html`, `<year>/`, `data/seasons/`); re-sync by hand.
 - Two claude.ai cloud routines commit straight to main daily: results backfill (19:23 UTC, author
   "no-spoiler-cycling backfill") and calendar footage (08:23 UTC, author "no-spoiler-cycling
   footage"). Runbooks and versioned trigger prompts: `docs/daily-*-routine.md`,
@@ -80,21 +77,24 @@ docs, and git history cannot tell you.
   stage-level lists all climbs for that stage.
 - Future/undiscovered content: `platform: "TBD"`, `url: "TBD"`; always include `raceDate` +
   `raceDay`; no date text in descriptions. A race with `broadcast.geos` populated is not "TBD"
-  even without video URLs.
-- Broadcast links must be deep links; the acceptable login-gated root-URL exceptions are encoded
-  in `lib/url-validator.js`.
+  even without video URLs. Broadcast links must be deep links; the login-gated root-URL
+  exceptions are encoded in `lib/url-validator.js`.
 - A FloBikes event page is NOT evidence of US rights — FloSports publishes "Watch X on FloBikes"
   pages for races where it holds Canada-only rights, and how-to-watch articles syndicate the
   claim (Renewi Tour 2026 shipped wrong this way; many 2026 races moved US-side to HBO Max).
   Verify geo carriers against broadcaster-independent listings (coursedujour.com day pages) and
   record verified facts in `data/broadcast-rights.json` (enforced by `npm run test:rights`).
+- Content rules: `docs/race-content-rules.md`. Spoiler-free pages carry no result of the live OR
+  previous season (its archive is still being watched): no "defending champion"; riders named only
+  on an announced start. `statusDetail` (story behind a cancellation/unsettled date) and
+  `dateProvisional` (DATE TBC badge) are schema-checked.
+- Riders: road rank = ProCyclingStats ("PCS #"), cyclocross = UCI. Programme rule and refresh
+  guards: `lib/rider-utils.js` header; refresh only via `scripts/update-rider-programs.js`, link
+  start lists with `node populate-race-riders.js`. Photos stay removed (licensing): never re-fetch.
 
 ## Mid-migration state (2026-08-16 — delete these lines when resolved)
 
 - `.github/workflows/{path-guard,auto-merge}.yml` are committed but the GitHub-side setup (branch
-  protection requiring the checks, `AGENT_BOT_LOGIN` repo variable) is unverified from the repo;
-  the daily routines still push straight to main relying on their own inline guards.
-- Rider photos were removed 2026-07 pending licensing (`scripts/fetch-rider-photos.js` header).
-  Initials placeholders are intentional; do not re-fetch ProCyclingStats photos.
-- Race-level `url` on calendar races is written but currently rendered by no generator; the
-  approved-footage render path is per-stage. Don't assume setting it produces a visible link.
+  protection, `AGENT_BOT_LOGIN`) is unverified; the routines push straight to main on inline guards.
+- Race-level `url` on calendar races is written but rendered by no generator; the approved-footage
+  render path is per-stage. Don't assume setting it produces a visible link.
