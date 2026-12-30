@@ -110,6 +110,24 @@ If `counts.gaps === 0 && counts.refreshes === 0`: skip to **Phase 6** and post t
 Slack summary with 0 items (a clean no-op still reports — silence is a failure
 signal). Done.
 
+**Live key check — only when the work-list is non-empty.** A key can be *present*
+but revoked or rotated, and `perplexitySearch` does not throw on a rejected key: it
+logs the error and returns `{ results: [], error }`, which looks exactly like "not
+indexed yet" and would make every item skip, silently, every day. One cheap call
+(~$0.005) proves the key works before any real research:
+
+```bash
+NSC_COST_LEDGER=/tmp/nsc-cost.jsonl node -e "
+import('./lib/perplexity-utils.js').then(async m => {
+  const r = await m.perplexitySearch('professional cycling race results', { maxResults: 1 });
+  if (r.error || !(r.results || []).length) { console.log('PREFLIGHT_FAIL: Perplexity key rejected or no results — ' + String(r.error || 'empty').slice(0, 120)); process.exit(1); }
+  console.log('PERPLEXITY_KEY_OK');
+})" || exit 1   # → Phase 6: post "⚠️ daily results routine failed: Perplexity API key rejected — rotate it in the cloud environment" and STOP
+```
+
+On `PREFLIGHT_FAIL` write nothing, research nothing, and post that failure line.
+Never treat a research call that came back with an `error` field as "not indexed".
+
 ## Phase 1 — Pick the slice
 
 `MAX_PER_RUN = 6`. Process **gaps first** (publishing missing results matters more
