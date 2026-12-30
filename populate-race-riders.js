@@ -18,15 +18,53 @@ const __dirname = dirname(__filename);
  * Slug mapping for race names that differ between PCS and our race-data.json
  */
 const RACE_SLUG_MAPPING = {
-  'dauphine': 'tour-auvergne-rhone-alpes',
-  'e3-harelbeke': 'e3-saxo-classic',
-  'omloop-het-nieuwsblad': 'omloop-van-het-hageland',
-  'vuelta-a-la-comunidad-valenciana': 'volta-comunitat-valenciana',
-  'tour-cycliste-international-la-provence': 'tour-de-la-provence',
+  // PCS slug -> site slug (the race id minus its "-<year>" suffix). Men's races only:
+  // a men's programme must never resolve to a women's race. Audited against the
+  // 2027 calendar on 2026-12-30 — every pair below starts on the date PCS prints.
+  // Keep this table identical in populate-race-riders.js and lib/rider-utils.js.
+  //
+  // Explicit entries matter even where the substring fallback in findRaceId would
+  // find *a* race: 'great-ocean-road-race', 'tre-valli-varesine' and
+  // 'world-championship' all fall through to a WOMEN'S id without them.
+  'ruta-de-la-ceramica-gran-premio-castellon': 'gran-premio-castellon',
+  'gp-de-valence': 'clasica-comunitat-valenciana',
+  'colombia-21': 'tour-colombia',
   'trofeo-ses-salines-felanitx': 'trofeo-ses-salines',
-  // These races are NOT in race-data.json - can't link:
-  // - volta-a-catalunya (Volta Ciclista a Catalunya)
-  // - alula-tour (AlUla Tour)
+  'race-torquay': 'surf-coast-classic-men',
+  'deia-trophy': 'trofeo-serra-tramuntana',
+  'trofeo-pollenca-port-d-andratx': 'trofeo-pollenca-andratx',
+  'great-ocean-road-race': 'cadel-evans-great-ocean-road-race',
+  'mechelen2': 'muscat-classic', // PCS's slug for the Muscat Classic
+  'vuelta-a-la-comunidad-valenciana': 'volta-comunitat-valenciana',
+  'vuelta-ciclista-a-la-region-de-murcia': 'vuelta-a-murcia',
+  'tour-cycliste-international-la-provence': 'tour-de-la-provence',
+  'clasica-jaen-paraiso-interior': 'clasica-jaen',
+  'vuelta-ciclista-andalucia-ruta-del-sol': 'vuelta-a-andalucia-ruta-del-sol',
+  // Men's Omloop Nieuwsblad. (Was pointed at omloop-van-het-hageland as a 2026
+  // stand-in; that id is a WOMEN'S race.)
+  'omloop-het-nieuwsblad': 'omloop-nieuwsblad',
+  'la-drome-classic': 'faun-drome-classic',
+  'kuurne-brussel-kuurne': 'kuurne-brussels-kuurne',
+  'classic-brugge-de-panne': 'ronde-van-brugge',
+  'e3-harelbeke': 'e3-saxo-classic',
+  'gran-camino': 'o-gran-camino',
+  'gp-de-plumelec': 'gp-du-morbihan',
+  'dauphine': 'tour-auvergne-rhone-alpes',
+  'tour-of-belgium': 'baloise-belgium-tour',
+  'san-sebastian': 'donostia-san-sebastian-klasikoa',
+  'cyclassics-hamburg': 'adac-cyclassics',
+  'bretagne-classic': 'bretagne-classic-ouest-france',
+  'gp-quebec': 'gp-de-quebec',
+  'gp-montreal': 'gp-de-montreal',
+  'world-championship-itt': 'world-championships-men-s-tt',
+  'world-championship': 'world-championships-men-s-road-race',
+  'uec-road-european-championships-me': 'european-championships-men-s-road-race',
+  'tre-valli-varesine': 'tre-valle-varesine', // the men's id is spelled "valle"
+  // Not expressible here — the site id carries the year mid-id, and findRaceId
+  // appends "-<year>" to a mapped slug: PCS 'cyclocross-zonhoven-we',
+  // 'flandriencross-we', 'gp-adrie-van-der-poel', 'world-championship-cx'
+  // (cx-…-<year>-men) and 'uci-gravel-world-championships' (…-<year>-men).
+  // data/riders.json stores the full site id as raceSlug for those rows.
 };
 
 function loadRiders() {

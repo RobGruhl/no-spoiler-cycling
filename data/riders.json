@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T06:15:08.177Z",
+  "lastUpdated": "2026-12-30T07:28:49.550Z",
   "riders": [
     {
       "id": "tadej-pogacar",
@@ -7,7 +7,7 @@
       "name": "POGAČAR Tadej",
       "team": "UAE Team Emirates - XRG",
       "ranking": 1,
-      "points": 4921,
+      "points": 3715,
       "nationality": "Slovenia",
       "nationalityCode": "SL",
       "dateOfBirth": "1998-09-21",
@@ -20,100 +20,70 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/tadej-pogacar",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "isaac-del-toro",
-      "slug": "isaac-del-toro",
-      "name": "DEL TORO Isaac",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 2,
-      "points": 2755,
-      "nationality": "Mexico",
-      "nationalityCode": "ME",
-      "dateOfBirth": "2003-11-27",
-      "weight": 64,
-      "height": 1.8,
-      "specialties": [
-        "one-day",
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/isaac-del-toro",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "jonas-vingegaard",
-      "slug": "jonas-vingegaard",
-      "name": "VINGEGAARD Jonas",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 3,
-      "points": 2399,
-      "nationality": "Denmark",
-      "nationalityCode": "DE",
-      "dateOfBirth": "1996-12-10",
-      "weight": 58,
-      "height": 1.75,
-      "specialties": [
-        "gc-contender",
-        "climber",
-        "time-trialist"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/jonas-vingegaard",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "joao-almeida",
-      "slug": "joao-almeida",
-      "name": "ALMEIDA João",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 4,
-      "points": 2270,
-      "nationality": "Portugal",
-      "nationalityCode": "PO",
-      "dateOfBirth": "1998-08-05",
-      "weight": 63,
-      "height": 1.78,
-      "specialties": [
-        "gc-contender",
-        "climber",
-        "time-trialist"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/joao-almeida",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "mads-pedersen",
-      "slug": "mads-pedersen",
-      "name": "PEDERSEN Mads",
-      "team": "Lidl - Trek",
-      "ranking": 5,
-      "points": 2233,
-      "nationality": "Denmark",
-      "nationalityCode": "DE",
-      "dateOfBirth": "1995-12-18",
-      "weight": 76,
-      "height": 1.8,
-      "specialties": [
-        "one-day",
-        "puncheur",
-        "sprinter"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/mads-pedersen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:19:46.775Z",
+        "races": [
+          {
+            "raceName": "UAE Tour",
+            "raceSlug": "uae-tour",
+            "raceDate": "2027-02-15",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "World Championships: Men's Road Race",
+            "raceSlug": "world-championships-men-s-road-race",
+            "raceDate": "2027-08-29",
+            "raceClass": "WC"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
@@ -121,8 +91,8 @@
       "slug": "remco-evenepoel",
       "name": "EVENEPOEL Remco",
       "team": "Red Bull - BORA - hansgrohe",
-      "ranking": 6,
-      "points": 1924,
+      "ranking": 2,
+      "points": 3331,
       "nationality": "Belgium",
       "nationalityCode": "BE",
       "dateOfBirth": "2000-01-25",
@@ -135,17 +105,206 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/remco-evenepoel",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:19:50.102Z",
+        "races": [
+          {
+            "raceName": "Omloop Nieuwsblad ME",
+            "raceSlug": "omloop-nieuwsblad",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Il Lombardia",
+            "raceSlug": "il-lombardia",
+            "raceDate": "2027-10-09",
+            "raceClass": "1.UWT"
+          }
+        ]
       }
     },
     {
-      "id": "thomas-pidcock",
-      "slug": "thomas-pidcock",
-      "name": "PIDCOCK Thomas",
+      "id": "isaac-del-toro",
+      "slug": "isaac-del-toro",
+      "name": "DEL TORO Isaac",
+      "team": "UAE Team Emirates - XRG",
+      "ranking": 3,
+      "points": 2652,
+      "nationality": "Mexico",
+      "nationalityCode": "ME",
+      "dateOfBirth": "2003-11-27",
+      "weight": 64,
+      "height": 1.8,
+      "specialties": [
+        "one-day",
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/isaac-del-toro",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:19:53.737Z",
+        "races": [
+          {
+            "raceName": "UAE Tour",
+            "raceSlug": "uae-tour",
+            "raceDate": "2027-02-15",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de Suisse",
+            "raceSlug": "tour-de-suisse",
+            "raceDate": "2027-06-16",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Il Lombardia",
+            "raceSlug": "il-lombardia",
+            "raceDate": "2027-10-09",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paul-seixas",
+      "slug": "paul-seixas",
+      "name": "SEIXAS Paul",
+      "team": "Decathlon CMA CGM Team",
+      "ranking": 4,
+      "points": 2486,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "2006-09-24",
+      "weight": 64,
+      "height": 1.86,
+      "specialties": [
+        "climber",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/paul-seixas",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:19:57.337Z",
+        "races": [
+          {
+            "raceName": "Volta ao Algarve em Bicicleta",
+            "raceSlug": "volta-ao-algarve",
+            "raceDate": "2027-02-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de Suisse",
+            "raceSlug": "tour-de-suisse",
+            "raceDate": "2027-06-16",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tom-pidcock",
+      "slug": "tom-pidcock",
+      "name": "PIDCOCK Tom",
       "team": "Pinarello-Q36.5 Pro Cycling Team",
-      "ranking": 7,
-      "points": 1855,
+      "ranking": 5,
+      "points": 2119,
       "nationality": "Great Britain",
       "nationalityCode": "GR",
       "dateOfBirth": "1999-07-30",
@@ -156,282 +315,84 @@
         "climber",
         "puncheur"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/thomas-pidcock",
+      "pcsUrl": "https://www.procyclingstats.com/rider/tom-pidcock",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "mathieu-van-der-poel",
-      "slug": "mathieu-van-der-poel",
-      "name": "VAN DER POEL Mathieu",
-      "team": "Alpecin-Premier Tech",
-      "ranking": 8,
-      "points": 1621,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "dateOfBirth": "1995-01-19",
-      "weight": 75,
-      "height": 1.84,
-      "specialties": [
-        "one-day",
-        "puncheur",
-        "sprinter"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/mathieu-van-der-poel",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "oscar-onley",
-      "slug": "oscar-onley",
-      "name": "ONLEY Oscar",
-      "team": "Netcompany INEOS Cycling Team",
-      "ranking": 9,
-      "points": 1620,
-      "nationality": "Great Britain",
-      "nationalityCode": "GR",
-      "dateOfBirth": "2002-10-13",
-      "weight": 62,
-      "height": 1.73,
-      "specialties": [
-        "gc-contender",
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/oscar-onley",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "arnaud-de-lie",
-      "slug": "arnaud-de-lie",
-      "name": "DE LIE Arnaud",
-      "team": "Lotto Intermarché",
-      "ranking": 10,
-      "points": 1615,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "2002-03-16",
-      "weight": 78,
-      "height": 1.82,
-      "specialties": [
-        "one-day",
-        "sprinter",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/arnaud-de-lie",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "paul-magnier",
-      "slug": "paul-magnier",
-      "name": "MAGNIER Paul",
-      "team": "Soudal Quick-Step",
-      "ranking": 11,
-      "points": 1552,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "dateOfBirth": "2004-04-14",
-      "weight": 70,
-      "height": 1.87,
-      "specialties": [
-        "one-day",
-        "sprinter"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/paul-magnier",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "juan-ayuso-pesquera",
-      "slug": "juan-ayuso-pesquera",
-      "name": "AYUSO Juan",
-      "team": "Lidl - Trek",
-      "ranking": 12,
-      "points": 1414,
-      "nationality": "Spain",
-      "nationalityCode": "SP",
-      "dateOfBirth": "2002-09-16",
-      "weight": 65,
-      "height": 1.83,
-      "specialties": [
-        "climber",
-        "gc-contender",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/juan-ayuso-pesquera",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "giulio-ciccone",
-      "slug": "giulio-ciccone",
-      "name": "CICCONE Giulio",
-      "team": "Lidl - Trek",
-      "ranking": 13,
-      "points": 1405,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "dateOfBirth": "1994-12-20",
-      "weight": 58,
-      "height": 1.76,
-      "specialties": [
-        "climber",
-        "gc-contender",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/giulio-ciccone",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "christian-scaroni",
-      "slug": "christian-scaroni",
-      "name": "SCARONI Christian",
-      "team": "XDS Astana Team",
-      "ranking": 14,
-      "points": 1343,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "dateOfBirth": "1997-10-16",
-      "weight": 63,
-      "height": 1.75,
-      "specialties": [
-        "one-day",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/christian-scaroni",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "brandon-mcnulty",
-      "slug": "brandon-mcnulty",
-      "name": "MCNULTY Brandon",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 15,
-      "points": 1338,
-      "nationality": "United States",
-      "nationalityCode": "UN",
-      "dateOfBirth": "1998-04-02",
-      "weight": 69,
-      "height": 1.83,
-      "specialties": [
-        "gc-contender",
-        "time-trialist",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/brandon-mcnulty",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "kevin-vauquelin",
-      "slug": "kevin-vauquelin",
-      "name": "VAUQUELIN Kévin",
-      "team": "Netcompany INEOS Cycling Team",
-      "ranking": 16,
-      "points": 1331,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "dateOfBirth": "2001-04-26",
-      "weight": 69,
-      "height": 1.76,
-      "specialties": [
-        "gc-contender",
-        "time-trialist",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/kevin-vauquelin",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "tim-merlier",
-      "slug": "tim-merlier",
-      "name": "MERLIER Tim",
-      "team": "Soudal Quick-Step",
-      "ranking": 17,
-      "points": 1275,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "1992-10-30",
-      "weight": 76,
-      "height": 1.88,
-      "specialties": [
-        "sprinter",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/tim-merlier",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "wout-van-aert",
-      "slug": "wout-van-aert",
-      "name": "VAN AERT Wout",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 18,
-      "points": 1274,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "1994-09-15",
-      "weight": 78,
-      "height": 1.9,
-      "specialties": [
-        "one-day",
-        "puncheur",
-        "time-trialist"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/wout-van-aert",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "jonathan-milan",
-      "slug": "jonathan-milan",
-      "name": "MILAN Jonathan",
-      "team": "Lidl - Trek",
-      "ranking": 19,
-      "points": 1268,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "dateOfBirth": "2000-10-01",
-      "weight": 84,
-      "height": 1.94,
-      "specialties": [
-        "sprinter",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/jonathan-milan",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:00.995Z",
+        "races": [
+          {
+            "raceName": "Vuelta a la Región de Murcia “Costa Cálida”",
+            "raceSlug": "vuelta-a-murcia",
+            "raceDate": "2027-02-12",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Clásica Jaén",
+            "raceSlug": "clasica-jaen",
+            "raceDate": "2027-02-15",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Volta ao Algarve em Bicicleta",
+            "raceSlug": "volta-ao-algarve",
+            "raceDate": "2027-02-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Milano - Torino",
+            "raceSlug": "milano-torino",
+            "raceDate": "2027-03-17",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de Suisse",
+            "raceSlug": "tour-de-suisse",
+            "raceDate": "2027-06-16",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
@@ -439,8 +400,8 @@
       "slug": "jasper-philipsen",
       "name": "PHILIPSEN Jasper",
       "team": "Alpecin-Premier Tech",
-      "ranking": 20,
-      "points": 1248,
+      "ranking": 6,
+      "points": 1985,
       "nationality": "Belgium",
       "nationalityCode": "BE",
       "dateOfBirth": "1998-03-02",
@@ -453,658 +414,412 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/jasper-philipsen",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:20:04.868Z",
         "races": []
       }
     },
     {
-      "id": "jay-vine",
-      "slug": "jay-vine",
-      "name": "VINE Jay",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 21,
-      "points": 1218,
-      "nationality": "Australia",
-      "nationalityCode": "AU",
-      "dateOfBirth": "1995-11-16",
-      "weight": 69,
-      "height": 1.84,
+      "id": "jonas-vingegaard",
+      "slug": "jonas-vingegaard",
+      "name": "VINGEGAARD Jonas",
+      "team": "Lease a Bike Men's Pro Cycling Team",
+      "ranking": 7,
+      "points": 1871,
+      "nationality": "Denmark",
+      "nationalityCode": "DE",
+      "dateOfBirth": "1996-12-10",
+      "weight": 58,
+      "height": 1.75,
       "specialties": [
-        "time-trialist",
+        "gc-contender",
         "climber",
-        "gc-contender"
+        "time-trialist"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/jay-vine",
+      "pcsUrl": "https://www.procyclingstats.com/rider/jonas-vingegaard",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:08.321Z",
+        "races": [
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Itzulia Basque Country",
+            "raceSlug": "itzulia-basque-country",
+            "raceDate": "2027-04-05",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de Romandie",
+            "raceSlug": "tour-de-romandie",
+            "raceDate": "2027-04-27",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de Suisse",
+            "raceSlug": "tour-de-suisse",
+            "raceDate": "2027-06-16",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
-      "id": "ben-healy",
-      "slug": "ben-healy",
-      "name": "HEALY Ben",
-      "team": "EF Education - EasyPost",
-      "ranking": 22,
-      "points": 1207,
-      "nationality": "Ireland",
-      "nationalityCode": "IR",
-      "dateOfBirth": "2000-09-11",
-      "weight": 62,
+      "id": "christian-scaroni",
+      "slug": "christian-scaroni",
+      "name": "SCARONI Christian",
+      "team": "XDS Astana Team",
+      "ranking": 8,
+      "points": 1564,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "dateOfBirth": "1997-10-16",
+      "weight": 63,
       "height": 1.75,
       "specialties": [
         "one-day",
         "climber"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/ben-healy",
+      "pcsUrl": "https://www.procyclingstats.com/rider/christian-scaroni",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:13.157Z",
+        "races": [
+          {
+            "raceName": "Classica Camp de Morvedre",
+            "raceSlug": "classica-camp-de-morvedre",
+            "raceDate": "2027-01-22",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Gran Premio Castellón - Ruta de la Cerámica",
+            "raceSlug": "gran-premio-castellon",
+            "raceDate": "2027-01-23",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Clàssica Comunitat Valenciana - Gran Premi València",
+            "raceSlug": "clasica-comunitat-valenciana",
+            "raceDate": "2027-01-24",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "CIC Tour de la Provence",
+            "raceSlug": "tour-de-la-provence",
+            "raceDate": "2027-02-12",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Faun-Ardèche Classic",
+            "raceSlug": "faun-ardeche-classic",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Faun Drome Classic",
+            "raceSlug": "faun-drome-classic",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Trofeo Laigueglia",
+            "raceSlug": "trofeo-laigueglia",
+            "raceDate": "2027-03-03",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
-      "id": "florian-lipowitz",
-      "slug": "florian-lipowitz",
-      "name": "LIPOWITZ Florian",
-      "team": "Red Bull - BORA - hansgrohe",
-      "ranking": 23,
-      "points": 1173,
-      "nationality": "Germany",
-      "nationalityCode": "GE",
-      "dateOfBirth": "2000-09-21",
-      "weight": 68,
-      "height": 1.81,
-      "specialties": [
-        "gc-contender",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/florian-lipowitz",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "olav-kooij",
-      "slug": "olav-kooij",
-      "name": "KOOIJ Olav",
-      "team": "Decathlon CMA CGM Team",
-      "ranking": 24,
-      "points": 1161,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "dateOfBirth": "2001-10-17",
-      "weight": 72,
-      "height": 1.84,
-      "specialties": [
-        "sprinter",
-        "one-day",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/olav-kooij",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "michael-storer",
-      "slug": "michael-storer",
-      "name": "STORER Michael",
-      "team": "Tudor Pro Cycling Team",
-      "ranking": 25,
-      "points": 1142,
-      "nationality": "Australia",
-      "nationalityCode": "AU",
-      "dateOfBirth": "1997-02-28",
-      "weight": 63,
-      "height": 1.74,
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/michael-storer",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "matteo-jorgenson",
-      "slug": "matteo-jorgenson",
-      "name": "JORGENSON Matteo",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 26,
-      "points": 1127,
-      "nationality": "United States",
-      "nationalityCode": "UN",
-      "dateOfBirth": "1999-07-01",
-      "weight": 69,
-      "height": 1.9,
-      "specialties": [
-        "gc-contender",
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/matteo-jorgenson",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "felix-gall",
-      "slug": "felix-gall",
-      "name": "GALL Felix",
-      "team": "Decathlon CMA CGM Team",
-      "ranking": 27,
-      "points": 1122,
-      "nationality": "Austria",
-      "nationalityCode": "AU",
-      "dateOfBirth": "1998-02-27",
-      "weight": 66,
-      "height": 1.8,
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/felix-gall",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "romain-gregoire1",
-      "slug": "romain-gregoire1",
-      "name": "GRÉGOIRE Romain",
-      "team": "Groupama - FDJ United",
-      "ranking": 28,
-      "points": 1108,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "dateOfBirth": "2003-01-21",
-      "weight": 64,
-      "height": 1.76,
-      "specialties": [
-        "puncheur",
-        "one-day",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/romain-gregoire1",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "mattias-skjelmose-jensen",
-      "slug": "mattias-skjelmose-jensen",
-      "name": "SKJELMOSE Mattias",
-      "team": "Lidl - Trek",
-      "ranking": 29,
-      "points": 1105,
-      "nationality": "Denmark",
-      "nationalityCode": "DE",
-      "dateOfBirth": "2000-09-26",
-      "weight": 65,
-      "height": 1.8,
-      "specialties": [
-        "gc-contender",
-        "climber",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/mattias-skjelmose-jensen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "matthew-brennan",
-      "slug": "matthew-brennan",
-      "name": "BRENNAN Matthew",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 30,
-      "points": 1104,
-      "nationality": "Great Britain",
-      "nationalityCode": "GR",
-      "dateOfBirth": "2005-08-06",
-      "weight": 68,
-      "height": 1.77,
-      "specialties": [],
-      "pcsUrl": "https://www.procyclingstats.com/rider/matthew-brennan",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "lenny-martinez",
-      "slug": "lenny-martinez",
-      "name": "MARTINEZ Lenny",
-      "team": "Bahrain - Victorious",
-      "ranking": 31,
-      "points": 1057,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "dateOfBirth": "2003-07-11",
-      "weight": 52,
-      "height": 1.68,
-      "specialties": [
-        "climber",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/lenny-martinez",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "primoz-roglic",
-      "slug": "primoz-roglic",
-      "name": "ROGLIČ Primož",
-      "team": "Red Bull - BORA - hansgrohe",
-      "ranking": 32,
-      "points": 1034,
-      "nationality": "Slovenia",
-      "nationalityCode": "SL",
-      "dateOfBirth": "1989-10-29",
-      "weight": 65,
-      "height": 1.77,
-      "specialties": [
-        "climber",
-        "gc-contender",
-        "time-trialist"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/primoz-roglic",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "jhonatan-narvaez",
-      "slug": "jhonatan-narvaez",
-      "name": "NARVÁEZ Jhonatan",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 33,
-      "points": 1001,
-      "nationality": "Ecuador",
-      "nationalityCode": "EC",
-      "dateOfBirth": "1997-03-04",
-      "weight": 65,
-      "height": 1.74,
-      "specialties": [
-        "gc-contender",
-        "puncheur",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/jhonatan-narvaez",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "thymen-arensman",
-      "slug": "thymen-arensman",
-      "name": "ARENSMAN Thymen",
-      "team": "Netcompany INEOS Cycling Team",
-      "ranking": 34,
-      "points": 985,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "dateOfBirth": "1999-12-04",
-      "weight": 68,
-      "height": 1.9,
-      "specialties": [
-        "gc-contender",
-        "climber",
-        "time-trialist"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/thymen-arensman",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "filippo-ganna",
-      "slug": "filippo-ganna",
-      "name": "GANNA Filippo",
-      "team": "Netcompany INEOS Cycling Team",
-      "ranking": 35,
-      "points": 956,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "dateOfBirth": "1996-07-25",
-      "weight": 83,
-      "height": 1.93,
-      "specialties": [
-        "time-trialist",
-        "puncheur",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/filippo-ganna",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "corbin-strong",
-      "slug": "corbin-strong",
-      "name": "STRONG Corbin",
-      "team": "NSN Cycling Team",
-      "ranking": 36,
-      "points": 953,
-      "nationality": "New Zealand",
-      "nationalityCode": "NE",
-      "dateOfBirth": "2000-04-30",
-      "weight": 63,
-      "height": 1.73,
-      "specialties": [
-        "puncheur",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/corbin-strong",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "emilien-jeanniere",
-      "slug": "emilien-jeanniere",
-      "name": "JEANNIÈRE Emilien",
-      "team": "TotalEnergies",
-      "ranking": 37,
-      "points": 943,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "dateOfBirth": "1998-09-26",
-      "weight": null,
-      "height": 1.76,
-      "specialties": [
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/emilien-jeanniere",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "simon-yates",
-      "slug": "simon-yates",
-      "name": "YATES Simon",
-      "team": "Unknown",
-      "ranking": 38,
-      "points": 928,
-      "nationality": "Great Britain",
-      "nationalityCode": "GR",
-      "dateOfBirth": "1992-08-07",
-      "weight": 58,
-      "height": 1.72,
-      "specialties": [
-        "climber",
-        "gc-contender",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/simon-yates",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "neilson-powless",
-      "slug": "neilson-powless",
-      "name": "POWLESS Neilson",
-      "team": "EF Education - EasyPost",
-      "ranking": 39,
-      "points": 889,
-      "nationality": "United States",
-      "nationalityCode": "UN",
-      "dateOfBirth": "1996-09-03",
-      "weight": 67,
-      "height": 1.83,
-      "specialties": [
-        "one-day",
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/neilson-powless",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "tobias-lund-andresen",
-      "slug": "tobias-lund-andresen",
-      "name": "ANDRESEN Tobias Lund",
-      "team": "Decathlon CMA CGM Team",
-      "ranking": 40,
-      "points": 874,
-      "nationality": "Denmark",
-      "nationalityCode": "DE",
-      "dateOfBirth": "2002-08-20",
-      "weight": 69,
-      "height": 1.81,
-      "specialties": [],
-      "pcsUrl": "https://www.procyclingstats.com/rider/tobias-lund-andresen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "biniam-girmay",
-      "slug": "biniam-girmay",
-      "name": "GIRMAY Biniam",
-      "team": "NSN Cycling Team",
-      "ranking": 41,
-      "points": 867,
-      "nationality": "Eritrea",
-      "nationalityCode": "ER",
-      "dateOfBirth": "2000-04-02",
-      "weight": 70,
-      "height": 1.84,
-      "specialties": [
-        "one-day",
-        "puncheur",
-        "sprinter"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/biniam-girmay",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "jordi-meeus",
-      "slug": "jordi-meeus",
-      "name": "MEEUS Jordi",
-      "team": "Red Bull - BORA - hansgrohe",
-      "ranking": 42,
-      "points": 863,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "1998-07-01",
-      "weight": 80,
-      "height": 1.9,
-      "specialties": [
-        "one-day",
-        "sprinter"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/jordi-meeus",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "adam-yates",
-      "slug": "adam-yates",
-      "name": "YATES Adam",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 43,
-      "points": 846,
-      "nationality": "Great Britain",
-      "nationalityCode": "GR",
-      "dateOfBirth": "1992-08-07",
-      "weight": 58,
-      "height": 1.73,
-      "specialties": [
-        "climber",
-        "gc-contender",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/adam-yates",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "soren-waerenskjold",
-      "slug": "soren-waerenskjold",
-      "name": "WÆRENSKJOLD Søren",
+      "id": "tobias-halland-johannessen",
+      "slug": "tobias-halland-johannessen",
+      "name": "JOHANNESSEN Tobias Halland",
       "team": "Uno-X Mobility",
-      "ranking": 44,
-      "points": 844,
+      "ranking": 9,
+      "points": 1517,
       "nationality": "Norway",
       "nationalityCode": "NO",
-      "dateOfBirth": "2000-03-12",
-      "weight": 92,
-      "height": 1.95,
-      "specialties": [],
-      "pcsUrl": "https://www.procyclingstats.com/rider/soren-waerenskjold",
+      "dateOfBirth": "1999-08-23",
+      "weight": 62,
+      "height": 1.76,
+      "specialties": [
+        "climber",
+        "gc-contender",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/tobias-halland-johannessen",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:17.768Z",
+        "races": [
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
-      "id": "michael-matthews",
-      "slug": "michael-matthews",
-      "name": "MATTHEWS Michael",
-      "team": "Team Jayco AlUla",
-      "ranking": 45,
-      "points": 841,
-      "nationality": "Australia",
-      "nationalityCode": "AU",
-      "dateOfBirth": "1990-09-26",
-      "weight": 72,
-      "height": 1.78,
+      "id": "mathieu-van-der-poel",
+      "slug": "mathieu-van-der-poel",
+      "name": "VAN DER POEL Mathieu",
+      "team": "Alpecin-Premier Tech",
+      "ranking": 10,
+      "points": 1494,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "dateOfBirth": "1995-01-19",
+      "weight": 75,
+      "height": 1.84,
       "specialties": [
         "one-day",
         "puncheur",
         "sprinter"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/michael-matthews",
+      "pcsUrl": "https://www.procyclingstats.com/rider/mathieu-van-der-poel",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:21.359Z",
+        "races": [
+          {
+            "raceName": "UCI World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI World Cup Hamme",
+            "raceSlug": "cx-world-cup-hamme-2027-men",
+            "raceDate": "2027-01-23",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI World Cup Hoogerheide",
+            "raceSlug": "cx-world-cup-hoogerheide-2027-men",
+            "raceDate": "2027-01-24",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI World Championship",
+            "raceSlug": "cx-world-championships-2027-men",
+            "raceDate": "2027-01-31",
+            "raceClass": "CX.WCh"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          }
+        ]
       }
     },
     {
-      "id": "egan-bernal",
-      "slug": "egan-bernal",
-      "name": "BERNAL Egan",
-      "team": "Netcompany INEOS Cycling Team",
-      "ranking": 46,
-      "points": 841,
-      "nationality": "Colombia",
-      "nationalityCode": "CO",
-      "dateOfBirth": "1997-01-13",
-      "weight": 60,
-      "height": 1.75,
+      "id": "wout-van-aert",
+      "slug": "wout-van-aert",
+      "name": "VAN AERT Wout",
+      "team": "Lease a Bike Men's Pro Cycling Team",
+      "ranking": 11,
+      "points": 1493,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "1994-09-15",
+      "weight": 78,
+      "height": 1.9,
       "specialties": [
-        "gc-contender",
-        "climber",
-        "puncheur"
+        "one-day",
+        "puncheur",
+        "time-trialist"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/egan-bernal",
+      "pcsUrl": "https://www.procyclingstats.com/rider/wout-van-aert",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:24.657Z",
+        "races": [
+          {
+            "raceName": "X2O Badkamers Trofee - GP Sven Nys",
+            "raceSlug": "x2o-badkamers-trofee-gp-sven-nys",
+            "raceDate": "2027-01-01",
+            "raceClass": null
+          },
+          {
+            "raceName": "UCI World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "National Championships Belgium",
+            "raceSlug": "belgian-national-championships",
+            "raceDate": "2027-01-10",
+            "raceClass": null
+          },
+          {
+            "raceName": "UCI World Cup Hamme",
+            "raceSlug": "cx-world-cup-hamme-2027-men",
+            "raceDate": "2027-01-23",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI World Championship",
+            "raceSlug": "cx-world-championships-2027-men",
+            "raceDate": "2027-01-31",
+            "raceClass": "CX.WCh"
+          },
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "In Flanders Fields - From Middelkerke to Wevelgem",
+            "raceSlug": "gent-wevelgem",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen - A travers la Flandre ME",
+            "raceSlug": "dwars-door-vlaanderen",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "De Brabantse Pijl - La Flèche Brabançonne",
+            "raceSlug": "brabantse-pijl",
+            "raceDate": "2027-04-16",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tour de Suisse",
+            "raceSlug": "tour-de-suisse",
+            "raceDate": "2027-06-16",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "UCI Gravel World Championships",
+            "raceSlug": "uci-gravel-world-championships-2027-men",
+            "raceDate": "2027-08-26",
+            "raceClass": "WCh-G"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
-      "id": "pello-bilbao",
-      "slug": "pello-bilbao",
-      "name": "BILBAO Pello",
-      "team": "Bahrain - Victorious",
-      "ranking": 47,
-      "points": 818,
-      "nationality": "Spain",
-      "nationalityCode": "SP",
-      "dateOfBirth": "1990-02-25",
-      "weight": 60,
-      "height": 1.74,
+      "id": "paul-magnier",
+      "slug": "paul-magnier",
+      "name": "MAGNIER Paul",
+      "team": "Soudal Safety Jogger",
+      "ranking": 12,
+      "points": 1483,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "2004-04-14",
+      "weight": 77,
+      "height": 1.87,
       "specialties": [
-        "climber",
-        "gc-contender",
-        "puncheur"
+        "one-day",
+        "sprinter"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/pello-bilbao",
+      "pcsUrl": "https://www.procyclingstats.com/rider/paul-magnier",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "lorenzo-fortunato",
-      "slug": "lorenzo-fortunato",
-      "name": "FORTUNATO Lorenzo",
-      "team": "XDS Astana Team",
-      "ranking": 48,
-      "points": 811,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "dateOfBirth": "1996-05-09",
-      "weight": 57,
-      "height": 1.7,
-      "specialties": [
-        "gc-contender",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/lorenzo-fortunato",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "jan-christen",
-      "slug": "jan-christen",
-      "name": "CHRISTEN Jan",
-      "team": "UAE Team Emirates - XRG",
-      "ranking": 49,
-      "points": 790,
-      "nationality": "Switzerland",
-      "nationalityCode": "SW",
-      "dateOfBirth": "2004-06-26",
-      "weight": 60,
-      "height": 1.83,
-      "specialties": [],
-      "pcsUrl": "https://www.procyclingstats.com/rider/jan-christen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:28.261Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under ME",
+            "raceSlug": "tour-down-under",
+            "raceDate": "2027-01-19",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     },
     {
       "id": "richard-carapaz",
       "slug": "richard-carapaz",
       "name": "CARAPAZ Richard",
-      "team": "EF Education - EasyPost",
-      "ranking": 50,
-      "points": 785,
+      "team": "NSN Cycling Team",
+      "ranking": 13,
+      "points": 1452,
       "nationality": "Ecuador",
       "nationalityCode": "EC",
       "dateOfBirth": "1993-05-29",
@@ -1117,8 +832,1949 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/richard-carapaz",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:32.080Z",
+        "races": [
+          {
+            "raceName": "Tour Colombia",
+            "raceSlug": "tour-colombia",
+            "raceDate": "2027-01-26",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mauro-schmid",
+      "slug": "mauro-schmid",
+      "name": "SCHMID Mauro",
+      "team": "Pinarello-Q36.5 Pro Cycling Team",
+      "ranking": 14,
+      "points": 1445,
+      "nationality": "Switzerland",
+      "nationalityCode": "SW",
+      "dateOfBirth": "1999-12-04",
+      "weight": 70,
+      "height": 1.87,
+      "specialties": [
+        "puncheur",
+        "climber",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mauro-schmid",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:35.750Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under ME",
+            "raceSlug": "tour-down-under",
+            "raceDate": "2027-01-19",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "felix-gall",
+      "slug": "felix-gall",
+      "name": "GALL Felix",
+      "team": "Lidl - Trek",
+      "ranking": 15,
+      "points": 1404,
+      "nationality": "Austria",
+      "nationalityCode": "AU",
+      "dateOfBirth": "1998-02-27",
+      "weight": 66,
+      "height": 1.8,
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/felix-gall",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:39.397Z",
+        "races": [
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lenny-martinez",
+      "slug": "lenny-martinez",
+      "name": "MARTINEZ Lenny",
+      "team": "Bahrain - Victorious",
+      "ranking": 16,
+      "points": 1380,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "2003-07-11",
+      "weight": 52,
+      "height": 1.68,
+      "specialties": [
+        "climber",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/lenny-martinez",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:20:43.830Z",
         "races": []
+      }
+    },
+    {
+      "id": "mattias-skjelmose-jensen",
+      "slug": "mattias-skjelmose-jensen",
+      "name": "SKJELMOSE Mattias",
+      "team": "Lidl - Trek",
+      "ranking": 17,
+      "points": 1256,
+      "nationality": "Denmark",
+      "nationalityCode": "DE",
+      "dateOfBirth": "2000-09-26",
+      "weight": 65,
+      "height": 1.8,
+      "specialties": [
+        "gc-contender",
+        "climber",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mattias-skjelmose-jensen",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:48.021Z",
+        "races": [
+          {
+            "raceName": "Faun-Ardèche Classic",
+            "raceSlug": "faun-ardeche-classic",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Faun Drome Classic",
+            "raceSlug": "faun-drome-classic",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "O Gran Camiño - The Historical Route",
+            "raceSlug": "o-gran-camino",
+            "raceDate": "2027-04-14",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour of Denmark",
+            "raceSlug": "tour-of-denmark",
+            "raceDate": "2027-07-28",
+            "raceClass": "2.Pro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "giulio-ciccone",
+      "slug": "giulio-ciccone",
+      "name": "CICCONE Giulio",
+      "team": "Pinarello-Q36.5 Pro Cycling Team",
+      "ranking": 18,
+      "points": 1219,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "dateOfBirth": "1994-12-20",
+      "weight": 58,
+      "height": 1.76,
+      "specialties": [
+        "climber",
+        "gc-contender",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/giulio-ciccone",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:51.422Z",
+        "races": [
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "brandon-mcnulty",
+      "slug": "brandon-mcnulty",
+      "name": "MCNULTY Brandon",
+      "team": "UAE Team Emirates - XRG",
+      "ranking": 19,
+      "points": 1219,
+      "nationality": "United States",
+      "nationalityCode": "UN",
+      "dateOfBirth": "1998-04-02",
+      "weight": 69,
+      "height": 1.83,
+      "specialties": [
+        "gc-contender",
+        "time-trialist",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/brandon-mcnulty",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:55.767Z",
+        "races": [
+          {
+            "raceName": "Vuelta a Andalucia Ruta Ciclista Del Sol",
+            "raceSlug": "vuelta-a-andalucia-ruta-del-sol",
+            "raceDate": "2027-02-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Itzulia Basque Country",
+            "raceSlug": "itzulia-basque-country",
+            "raceDate": "2027-04-05",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Grand Prix Cycliste de Québec",
+            "raceSlug": "gp-de-quebec",
+            "raceDate": "2027-09-10",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Grand Prix Cycliste de Montréal",
+            "raceSlug": "gp-de-montreal",
+            "raceDate": "2027-09-12",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "giulio-pellizzari",
+      "slug": "giulio-pellizzari",
+      "name": "PELLIZZARI Giulio",
+      "team": "Red Bull - BORA - hansgrohe",
+      "ranking": 20,
+      "points": 1215,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "dateOfBirth": "2003-11-21",
+      "weight": 66,
+      "height": 1.83,
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/giulio-pellizzari",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:20:59.310Z",
+        "races": [
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "benoit-cosnefroy",
+      "slug": "benoit-cosnefroy",
+      "name": "COSNEFROY Benoît",
+      "team": "UAE Team Emirates - XRG",
+      "ranking": 21,
+      "points": 1185,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "1995-10-17",
+      "weight": 65,
+      "height": 1.79,
+      "specialties": [
+        "one-day",
+        "puncheur",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/benoit-cosnefroy",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:02.994Z",
+        "races": [
+          {
+            "raceName": "Gran Premio Castellón - Ruta de la Cerámica",
+            "raceSlug": "gran-premio-castellon",
+            "raceDate": "2027-01-23",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Clàssica Comunitat Valenciana - Gran Premi València",
+            "raceSlug": "clasica-comunitat-valenciana",
+            "raceDate": "2027-01-24",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Trofeo Ses Salines",
+            "raceSlug": "trofeo-ses-salines",
+            "raceDate": "2027-01-28",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Trofeo Serra Tramuntana",
+            "raceSlug": "trofeo-serra-tramuntana",
+            "raceDate": "2027-01-29",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Trofeo Pollença - Andratx",
+            "raceSlug": "trofeo-pollenca-andratx",
+            "raceDate": "2027-01-30",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Trofeo Mallorca Fashion Outet-Passeig Marítim de Palma",
+            "raceSlug": "trofeo-palma",
+            "raceDate": "2027-01-31",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Vuelta a la Región de Murcia “Costa Cálida”",
+            "raceSlug": "vuelta-a-murcia",
+            "raceDate": "2027-02-12",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Clásica Jaén",
+            "raceSlug": "clasica-jaen",
+            "raceDate": "2027-02-15",
+            "raceClass": "1.1"
+          },
+          {
+            "raceName": "Vuelta a Andalucia Ruta Ciclista Del Sol",
+            "raceSlug": "vuelta-a-andalucia-ruta-del-sol",
+            "raceDate": "2027-02-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Faun-Ardèche Classic",
+            "raceSlug": "faun-ardeche-classic",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Faun Drome Classic",
+            "raceSlug": "faun-drome-classic",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Trofeo Laigueglia",
+            "raceSlug": "trofeo-laigueglia",
+            "raceDate": "2027-03-03",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Grand Prix du Morbihan",
+            "raceSlug": "gp-du-morbihan",
+            "raceDate": "2027-05-08",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tro-Bro Léon",
+            "raceSlug": "tro-bro-leon",
+            "raceDate": "2027-05-09",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Classique Dunkerque Hauts de France",
+            "raceSlug": "classique-dunkerque",
+            "raceDate": "2027-05-18",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "4 Jours de Dunkerque des Hauts de France",
+            "raceSlug": "4-jours-de-dunkerque",
+            "raceDate": "2027-05-19",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Grand Prix Cycliste de Québec",
+            "raceSlug": "gp-de-quebec",
+            "raceDate": "2027-09-10",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Grand Prix Cycliste de Montréal",
+            "raceSlug": "gp-de-montreal",
+            "raceDate": "2027-09-12",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "GP Industria & Artigianato",
+            "raceSlug": "gp-industria-artigianato",
+            "raceDate": "2027-09-26",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Giro dell'Emilia",
+            "raceSlug": "giro-dell-emilia",
+            "raceDate": "2027-10-02",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Coppa Bernocchi - GP Banco BPM",
+            "raceSlug": "coppa-bernocchi",
+            "raceDate": "2027-10-04",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tre Valli Varesine",
+            "raceSlug": "tre-valle-varesine",
+            "raceDate": "2027-10-05",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Gran Piemonte",
+            "raceSlug": "gran-piemonte",
+            "raceDate": "2027-10-07",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Il Lombardia",
+            "raceSlug": "il-lombardia",
+            "raceDate": "2027-10-09",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "florian-lipowitz",
+      "slug": "florian-lipowitz",
+      "name": "LIPOWITZ Florian",
+      "team": "Red Bull - BORA - hansgrohe",
+      "ranking": 22,
+      "points": 1169,
+      "nationality": "Germany",
+      "nationalityCode": "GE",
+      "dateOfBirth": "2000-09-21",
+      "weight": 68,
+      "height": 1.81,
+      "specialties": [
+        "gc-contender",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/florian-lipowitz",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:06.618Z",
+        "races": [
+          {
+            "raceName": "Volta Comunitat Valenciana",
+            "raceSlug": "volta-comunitat-valenciana",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Vuelta a Andalucia Ruta Ciclista Del Sol",
+            "raceSlug": "vuelta-a-andalucia-ruta-del-sol",
+            "raceDate": "2027-02-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "laurence-pithie",
+      "slug": "laurence-pithie",
+      "name": "PITHIE Laurence",
+      "team": "Red Bull - BORA - hansgrohe",
+      "ranking": 23,
+      "points": 1111,
+      "nationality": "New Zealand",
+      "nationalityCode": "NE",
+      "dateOfBirth": "2002-07-17",
+      "weight": 74,
+      "height": 1.85,
+      "specialties": [
+        "one-day",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/laurence-pithie",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:10.040Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under ME",
+            "raceSlug": "tour-down-under",
+            "raceDate": "2027-01-19",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "romain-gregoire",
+      "slug": "romain-gregoire",
+      "name": "GRÉGOIRE Romain",
+      "team": "Groupama - FDJ United",
+      "ranking": 24,
+      "points": 1107,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "2003-01-21",
+      "weight": 64,
+      "height": 1.76,
+      "specialties": [
+        "puncheur",
+        "one-day",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/romain-gregoire",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:14.235Z",
+        "races": [
+          {
+            "raceName": "Strade Bianche",
+            "raceSlug": "strade-bianche",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Amstel Gold Race",
+            "raceSlug": "amstel-gold-race",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mads-pedersen",
+      "slug": "mads-pedersen",
+      "name": "PEDERSEN Mads",
+      "team": "Lidl - Trek",
+      "ranking": 25,
+      "points": 1079,
+      "nationality": "Denmark",
+      "nationalityCode": "DE",
+      "dateOfBirth": "1995-12-18",
+      "weight": 76,
+      "height": 1.8,
+      "specialties": [
+        "one-day",
+        "puncheur",
+        "sprinter"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mads-pedersen",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:17.737Z",
+        "races": [
+          {
+            "raceName": "Etoile de Bessèges - Tour du Gard",
+            "raceSlug": "etoile-de-besseges",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "E3 Saxo Classic ME",
+            "raceSlug": "e3-saxo-classic",
+            "raceDate": "2027-03-26",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "In Flanders Fields - From Middelkerke to Wevelgem",
+            "raceSlug": "gent-wevelgem",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen - A travers la Flandre ME",
+            "raceSlug": "dwars-door-vlaanderen",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour of Denmark",
+            "raceSlug": "tour-of-denmark",
+            "raceDate": "2027-07-28",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "ADAC Cyclassics",
+            "raceSlug": "adac-cyclassics",
+            "raceDate": "2027-08-15",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Lidl Deutschland Tour",
+            "raceSlug": "deutschland-tour",
+            "raceDate": "2027-08-18",
+            "raceClass": "2.Pro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "davide-piganzoli",
+      "slug": "davide-piganzoli",
+      "name": "PIGANZOLI Davide",
+      "team": "Lease a Bike Men's Pro Cycling Team",
+      "ranking": 26,
+      "points": 1072,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "dateOfBirth": "2002-07-08",
+      "weight": 61,
+      "height": 1.74,
+      "specialties": [
+        "gc-contender",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/davide-piganzoli",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:21.273Z",
+        "races": [
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Itzulia Basque Country",
+            "raceSlug": "itzulia-basque-country",
+            "raceDate": "2027-04-05",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour Auvergne - Rhône-Alpes",
+            "raceSlug": "tour-auvergne-rhone-alpes",
+            "raceDate": "2027-06-06",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tobias-lund-andresen",
+      "slug": "tobias-lund-andresen",
+      "name": "ANDRESEN Tobias Lund",
+      "team": "Decathlon CMA CGM Team",
+      "ranking": 27,
+      "points": 1069,
+      "nationality": "Denmark",
+      "nationalityCode": "DE",
+      "dateOfBirth": "2002-08-20",
+      "weight": 69,
+      "height": 1.81,
+      "specialties": [
+        "one-day",
+        "puncheur",
+        "sprinter"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/tobias-lund-andresen",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:26.646Z",
+        "races": [
+          {
+            "raceName": "Clasica de Almeria",
+            "raceSlug": "clasica-de-almeria",
+            "raceDate": "2027-02-14",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Volta ao Algarve em Bicicleta",
+            "raceSlug": "volta-ao-algarve",
+            "raceDate": "2027-02-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Omloop Nieuwsblad ME",
+            "raceSlug": "omloop-nieuwsblad",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Kuurne - Brussel - Kuurne",
+            "raceSlug": "kuurne-brussels-kuurne",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Paris-Nice",
+            "raceSlug": "paris-nice",
+            "raceDate": "2027-03-07",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "E3 Saxo Classic ME",
+            "raceSlug": "e3-saxo-classic",
+            "raceDate": "2027-03-26",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "In Flanders Fields - From Middelkerke to Wevelgem",
+            "raceSlug": "gent-wevelgem",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen - A travers la Flandre ME",
+            "raceSlug": "dwars-door-vlaanderen",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matteo-jorgenson",
+      "slug": "matteo-jorgenson",
+      "name": "JORGENSON Matteo",
+      "team": "Lease a Bike Men's Pro Cycling Team",
+      "ranking": 28,
+      "points": 1054,
+      "nationality": "United States",
+      "nationalityCode": "UN",
+      "dateOfBirth": "1999-07-01",
+      "weight": 69,
+      "height": 1.9,
+      "specialties": [
+        "gc-contender",
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/matteo-jorgenson",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:30.113Z",
+        "races": [
+          {
+            "raceName": "Faun-Ardèche Classic",
+            "raceSlug": "faun-ardeche-classic",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Faun Drome Classic",
+            "raceSlug": "faun-drome-classic",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Paris-Nice",
+            "raceSlug": "paris-nice",
+            "raceDate": "2027-03-07",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Lidl Deutschland Tour",
+            "raceSlug": "deutschland-tour",
+            "raceDate": "2027-08-18",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "enric-mas",
+      "slug": "enric-mas",
+      "name": "MAS Enric",
+      "team": "Movistar Team",
+      "ranking": 29,
+      "points": 1050,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
+      "dateOfBirth": "1995-01-07",
+      "weight": 61,
+      "height": 1.77,
+      "specialties": [
+        "climber",
+        "gc-contender",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/enric-mas",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:33.734Z",
+        "races": [
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Il Lombardia",
+            "raceSlug": "il-lombardia",
+            "raceDate": "2027-10-09",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "juan-ayuso-pesquera",
+      "slug": "juan-ayuso-pesquera",
+      "name": "AYUSO Juan",
+      "team": "Lidl - Trek",
+      "ranking": 30,
+      "points": 1039,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
+      "dateOfBirth": "2002-09-16",
+      "weight": 65,
+      "height": 1.83,
+      "specialties": [
+        "climber",
+        "gc-contender",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/juan-ayuso-pesquera",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:37.306Z",
+        "races": [
+          {
+            "raceName": "Volta Comunitat Valenciana",
+            "raceSlug": "volta-comunitat-valenciana",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne",
+            "raceSlug": "la-fleche-wallonne",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Liège - Bastogne - Liège",
+            "raceSlug": "liege-bastogne-liege",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de Romandie",
+            "raceSlug": "tour-de-romandie",
+            "raceDate": "2027-04-27",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "La Vuelta Ciclista a España",
+            "raceSlug": "vuelta-a-espana",
+            "raceDate": "2027-09-04",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Il Lombardia",
+            "raceSlug": "il-lombardia",
+            "raceDate": "2027-10-09",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tim-merlier",
+      "slug": "tim-merlier",
+      "name": "MERLIER Tim",
+      "team": "Soudal Safety Jogger",
+      "ranking": 31,
+      "points": 1034,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "1992-10-30",
+      "weight": 76,
+      "height": 1.88,
+      "specialties": [
+        "sprinter",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/tim-merlier",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:40.803Z",
+        "races": [
+          {
+            "raceName": "Telenet Superprestige - Cyclocross Gullegem",
+            "raceSlug": "telenet-superprestige-cyclocross-gullegem",
+            "raceDate": "2027-01-02",
+            "raceClass": null
+          },
+          {
+            "raceName": "National Championships Belgium",
+            "raceSlug": "belgian-national-championships",
+            "raceDate": "2027-01-10",
+            "raceClass": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "jordi-meeus",
+      "slug": "jordi-meeus",
+      "name": "MEEUS Jordi",
+      "team": "Lidl - Trek",
+      "ranking": 32,
+      "points": 1028,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "1998-07-01",
+      "weight": 80,
+      "height": 1.9,
+      "specialties": [
+        "one-day",
+        "sprinter"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/jordi-meeus",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:44.122Z",
+        "races": [
+          {
+            "raceName": "UAE Tour",
+            "raceSlug": "uae-tour",
+            "raceDate": "2027-02-15",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Omloop Nieuwsblad ME",
+            "raceSlug": "omloop-nieuwsblad",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Kuurne - Brussel - Kuurne",
+            "raceSlug": "kuurne-brussels-kuurne",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Paris-Nice",
+            "raceSlug": "paris-nice",
+            "raceDate": "2027-03-07",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Ronde van Brugge - Tour of Bruges ME",
+            "raceSlug": "ronde-van-brugge",
+            "raceDate": "2027-03-24",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "In Flanders Fields - From Middelkerke to Wevelgem",
+            "raceSlug": "gent-wevelgem",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen ME",
+            "raceSlug": "ronde-van-vlaanderen",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Brussels Cycling Classic",
+            "raceSlug": "brussels-cycling-classic",
+            "raceDate": "2027-06-06",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olav-kooij",
+      "slug": "olav-kooij",
+      "name": "KOOIJ Olav",
+      "team": "Decathlon CMA CGM Team",
+      "ranking": 33,
+      "points": 1018,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "dateOfBirth": "2001-10-17",
+      "weight": 72,
+      "height": 1.84,
+      "specialties": [
+        "sprinter",
+        "one-day",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/olav-kooij",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:47.451Z",
+        "races": [
+          {
+            "raceName": "UAE Tour",
+            "raceSlug": "uae-tour",
+            "raceDate": "2027-02-15",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "In Flanders Fields - From Middelkerke to Wevelgem",
+            "raceSlug": "gent-wevelgem",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Baloise Belgium Tour",
+            "raceSlug": "baloise-belgium-tour",
+            "raceDate": "2027-06-16",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "matthew-brennan",
+      "slug": "matthew-brennan",
+      "name": "BRENNAN Matthew",
+      "team": "Lease a Bike Men's Pro Cycling Team",
+      "ranking": 34,
+      "points": 1017,
+      "nationality": "Great Britain",
+      "nationalityCode": "GR",
+      "dateOfBirth": "2005-08-06",
+      "weight": 68,
+      "height": 1.77,
+      "specialties": [
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/matthew-brennan",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:21:51.758Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under ME",
+            "raceSlug": "tour-down-under",
+            "raceDate": "2027-01-19",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Surf Coast Classic - Men",
+            "raceSlug": "surf-coast-classic-men",
+            "raceDate": "2027-01-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Mapei Cadel Evans Great Ocean Road Race - Men",
+            "raceSlug": "cadel-evans-great-ocean-road-race",
+            "raceDate": "2027-01-31",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Omloop Nieuwsblad ME",
+            "raceSlug": "omloop-nieuwsblad",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Kuurne - Brussel - Kuurne",
+            "raceSlug": "kuurne-brussels-kuurne",
+            "raceDate": "2027-02-28",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tirreno-Adriatico",
+            "raceSlug": "tirreno-adriatico",
+            "raceDate": "2027-03-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "E3 Saxo Classic ME",
+            "raceSlug": "e3-saxo-classic",
+            "raceDate": "2027-03-26",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "In Flanders Fields - From Middelkerke to Wevelgem",
+            "raceSlug": "gent-wevelgem",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen - A travers la Flandre ME",
+            "raceSlug": "dwars-door-vlaanderen",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour Auvergne - Rhône-Alpes",
+            "raceSlug": "tour-auvergne-rhone-alpes",
+            "raceDate": "2027-06-06",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alex-aranburu",
+      "slug": "alex-aranburu",
+      "name": "ARANBURU Alex",
+      "team": "Cofidis",
+      "ranking": 35,
+      "points": 1012,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
+      "dateOfBirth": "1995-09-19",
+      "weight": 63,
+      "height": 1.78,
+      "specialties": [
+        "one-day",
+        "puncheur",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/alex-aranburu",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:21:55.211Z",
+        "races": []
+      }
+    },
+    {
+      "id": "jenno-berckmoes",
+      "slug": "jenno-berckmoes",
+      "name": "BERCKMOES Jenno",
+      "team": "Lotto Intermarché",
+      "ranking": 36,
+      "points": 963,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "2001-02-04",
+      "weight": 61,
+      "height": 1.77,
+      "specialties": [
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/jenno-berckmoes",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:21:58.579Z",
+        "races": []
+      }
+    },
+    {
+      "id": "dorian-godon",
+      "slug": "dorian-godon",
+      "name": "GODON Dorian",
+      "team": "Netcompany INEOS Cycling Team",
+      "ranking": 37,
+      "points": 932,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "1996-05-25",
+      "weight": 74,
+      "height": 1.89,
+      "specialties": [
+        "puncheur",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/dorian-godon",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:22:02.051Z",
+        "races": []
+      }
+    },
+    {
+      "id": "primoz-roglic",
+      "slug": "primoz-roglic",
+      "name": "ROGLIČ Primož",
+      "team": "NSN Cycling Team",
+      "ranking": 38,
+      "points": 928,
+      "nationality": "Slovenia",
+      "nationalityCode": "SL",
+      "dateOfBirth": "1989-10-29",
+      "weight": 65,
+      "height": 1.77,
+      "specialties": [
+        "climber",
+        "gc-contender",
+        "time-trialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/primoz-roglic",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:22:08.617Z",
+        "races": []
+      }
+    },
+    {
+      "id": "guillermo-thomas-silva-coussan",
+      "slug": "guillermo-thomas-silva-coussan",
+      "name": "SILVA Guillermo Thomas",
+      "team": "XDS Astana Team",
+      "ranking": 39,
+      "points": 916,
+      "nationality": "Uruguay",
+      "nationalityCode": "UR",
+      "dateOfBirth": "2001-12-30",
+      "weight": 64,
+      "height": 1.75,
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/guillermo-thomas-silva-coussan",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:22:12.146Z",
+        "races": [
+          {
+            "raceName": "National Championships Uruguay ME - ITT",
+            "raceSlug": "nc-uruguay-itt",
+            "raceDate": "2027-01-15",
+            "raceClass": null
+          },
+          {
+            "raceName": "National Championships Uruguay ME - Road Race",
+            "raceSlug": "nc-uruguay",
+            "raceDate": "2027-01-17",
+            "raceClass": null
+          },
+          {
+            "raceName": "Muscat Classic",
+            "raceSlug": "muscat-classic",
+            "raceDate": "2027-01-31",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tour of Oman",
+            "raceSlug": "tour-of-oman",
+            "raceDate": "2027-02-01",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Giro di Sardegna",
+            "raceSlug": "giro-di-sardegna",
+            "raceDate": "2027-02-24",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quinn-simmons",
+      "slug": "quinn-simmons",
+      "name": "SIMMONS Quinn",
+      "team": "Lidl - Trek",
+      "ranking": 40,
+      "points": 911,
+      "nationality": "United States",
+      "nationalityCode": "UN",
+      "dateOfBirth": "2001-05-08",
+      "weight": 73,
+      "height": 1.85,
+      "specialties": [
+        "one-day",
+        "puncheur",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/quinn-simmons",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:22:18.979Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under ME",
+            "raceSlug": "tour-down-under",
+            "raceDate": "2027-01-19",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "filippo-ganna",
+      "slug": "filippo-ganna",
+      "name": "GANNA Filippo",
+      "team": "Lidl - Trek",
+      "ranking": 41,
+      "points": 883,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "dateOfBirth": "1996-07-25",
+      "weight": 86,
+      "height": 1.93,
+      "specialties": [
+        "time-trialist",
+        "puncheur",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/filippo-ganna",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:22:22.549Z",
+        "races": [
+          {
+            "raceName": "Milano-Sanremo",
+            "raceSlug": "milano-sanremo",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "E3 Saxo Classic ME",
+            "raceSlug": "e3-saxo-classic",
+            "raceDate": "2027-03-26",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen - A travers la Flandre ME",
+            "raceSlug": "dwars-door-vlaanderen",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Hauts-de-France",
+            "raceSlug": "paris-roubaix",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dylan-groenewegen",
+      "slug": "dylan-groenewegen",
+      "name": "GROENEWEGEN Dylan",
+      "team": "Unibet Rose Rockets",
+      "ranking": 42,
+      "points": 867,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "dateOfBirth": "1993-06-21",
+      "weight": 70,
+      "height": 1.77,
+      "specialties": [
+        "sprinter",
+        "one-day",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/dylan-groenewegen",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:22:29.954Z",
+        "races": []
+      }
+    },
+    {
+      "id": "marco-brenner",
+      "slug": "marco-brenner",
+      "name": "BRENNER Marco",
+      "team": "Tudor Pro Cycling Team",
+      "ranking": 43,
+      "points": 828,
+      "nationality": "Germany",
+      "nationalityCode": "GE",
+      "dateOfBirth": "2002-08-27",
+      "weight": 59,
+      "height": 1.81,
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/marco-brenner",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:22:37.166Z",
+        "races": [
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sepp-kuss",
+      "slug": "sepp-kuss",
+      "name": "KUSS Sepp",
+      "team": "Lease a Bike Men's Pro Cycling Team",
+      "ranking": 44,
+      "points": 826,
+      "nationality": "United States",
+      "nationalityCode": "UN",
+      "dateOfBirth": "1994-09-13",
+      "weight": 61,
+      "height": 1.82,
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/sepp-kuss",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:22:43.612Z",
+        "races": [
+          {
+            "raceName": "CIC Tour de la Provence",
+            "raceSlug": "tour-de-la-provence",
+            "raceDate": "2027-02-12",
+            "raceClass": "2.1"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mathys-rondel",
+      "slug": "mathys-rondel",
+      "name": "RONDEL Mathys",
+      "team": "Tudor Pro Cycling Team",
+      "ranking": 45,
+      "points": 824,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "2003-09-23",
+      "weight": null,
+      "height": 1.8,
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mathys-rondel",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:22:50.265Z",
+        "races": [
+          {
+            "raceName": "UAE Tour",
+            "raceSlug": "uae-tour",
+            "raceDate": "2027-02-15",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Volta Ciclista a Catalunya",
+            "raceSlug": "volta-a-catalunya",
+            "raceDate": "2027-03-22",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Giro d'Italia",
+            "raceSlug": "giro-d-italia",
+            "raceDate": "2027-05-08",
+            "raceClass": "2.UWT"
+          },
+          {
+            "raceName": "Tour of Slovenia",
+            "raceSlug": "tour-of-slovenia",
+            "raceDate": "2027-06-17",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Il Lombardia",
+            "raceSlug": "il-lombardia",
+            "raceDate": "2027-10-09",
+            "raceClass": "1.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jasper-stuyven",
+      "slug": "jasper-stuyven",
+      "name": "STUYVEN Jasper",
+      "team": "Soudal Safety Jogger",
+      "ranking": 46,
+      "points": 801,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "1992-04-17",
+      "weight": 80,
+      "height": 1.87,
+      "specialties": [
+        "one-day",
+        "puncheur",
+        "sprinter"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/jasper-stuyven",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:22:56.996Z",
+        "races": []
+      }
+    },
+    {
+      "id": "thymen-arensman",
+      "slug": "thymen-arensman",
+      "name": "ARENSMAN Thymen",
+      "team": "Netcompany INEOS Cycling Team",
+      "ranking": 47,
+      "points": 793,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "dateOfBirth": "1999-12-04",
+      "weight": 68,
+      "height": 1.9,
+      "specialties": [
+        "gc-contender",
+        "climber",
+        "time-trialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/thymen-arensman",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:04.418Z",
+        "races": []
+      }
+    },
+    {
+      "id": "milan-fretin",
+      "slug": "milan-fretin",
+      "name": "FRETIN Milan",
+      "team": "Cofidis",
+      "ranking": 48,
+      "points": 789,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "2001-03-19",
+      "weight": 70,
+      "height": 1.82,
+      "specialties": [
+        "one-day",
+        "sprinter"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/milan-fretin",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:23:11.793Z",
+        "races": [
+          {
+            "raceName": "Clasica de Almeria",
+            "raceSlug": "clasica-de-almeria",
+            "raceDate": "2027-02-14",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Tour de France",
+            "raceSlug": "tour-de-france",
+            "raceDate": "2027-07-02",
+            "raceClass": "2.UWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kevin-vauquelin",
+      "slug": "kevin-vauquelin",
+      "name": "VAUQUELIN Kévin",
+      "team": "Netcompany INEOS Cycling Team",
+      "ranking": 49,
+      "points": 781,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "dateOfBirth": "2001-04-26",
+      "weight": 69,
+      "height": 1.76,
+      "specialties": [
+        "gc-contender",
+        "time-trialist",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/kevin-vauquelin",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:15.174Z",
+        "races": []
+      }
+    },
+    {
+      "id": "oscar-onley",
+      "slug": "oscar-onley",
+      "name": "ONLEY Oscar",
+      "team": "Netcompany INEOS Cycling Team",
+      "ranking": 50,
+      "points": 778,
+      "nationality": "Great Britain",
+      "nationalityCode": "GR",
+      "dateOfBirth": "2002-10-13",
+      "weight": 62,
+      "height": 1.73,
+      "specialties": [
+        "gc-contender",
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/oscar-onley",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T07:23:18.370Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under ME",
+            "raceSlug": "tour-down-under",
+            "raceDate": "2027-01-19",
+            "raceClass": "2.UWT"
+          }
+        ]
       }
     }
   ]

@@ -1,13 +1,142 @@
 {
-  "lastUpdated": "2026-12-30T06:15:08.177Z",
+  "lastUpdated": "2026-12-30T07:18:22.162Z",
   "riders": [
+    {
+      "id": "michael-vanthourenhout-cx",
+      "slug": "michael-vanthourenhout",
+      "name": "VANTHOURENHOUT Michael",
+      "team": "Skylux - Altez Industriebouw",
+      "ranking": 1,
+      "points": 2041,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "1993-12-10",
+      "weight": 62,
+      "height": 1.82,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/michael-vanthourenhout",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tibor-del-grosso-cx",
+      "slug": "tibor-del-grosso",
+      "name": "DEL GROSSO Tibor",
+      "team": "Alpecin - Premier Tech",
+      "ranking": 2,
+      "points": 1988,
+      "nationality": "Netherlands",
+      "nationalityCode": "NL",
+      "dateOfBirth": "2003-07-27",
+      "weight": 70,
+      "height": 1.9,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/tibor-del-grosso",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Benidorm",
+            "raceSlug": "cx-world-cup-benidorm-2027-men",
+            "raceDate": "2027-01-17",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Hamme",
+            "raceSlug": "cx-world-cup-hamme-2027-men",
+            "raceDate": "2027-01-23",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Hoogerheide",
+            "raceSlug": "cx-world-cup-hoogerheide-2027-men",
+            "raceDate": "2027-01-24",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Championships - Men Elite",
+            "raceSlug": "cx-world-championships-2027-men",
+            "raceDate": "2027-01-31",
+            "raceClass": "CX.WCh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thibau-nys-cx",
+      "slug": "thibau-nys",
+      "name": "NYS Thibau",
+      "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
+      "ranking": 3,
+      "points": 1977,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "2002-11-12",
+      "weight": 64,
+      "height": 1.76,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/thibau-nys",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Benidorm",
+            "raceSlug": "cx-world-cup-benidorm-2027-men",
+            "raceDate": "2027-01-17",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Hoogerheide",
+            "raceSlug": "cx-world-cup-hoogerheide-2027-men",
+            "raceDate": "2027-01-24",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Championships - Men Elite",
+            "raceSlug": "cx-world-championships-2027-men",
+            "raceDate": "2027-01-31",
+            "raceClass": "CX.WCh"
+          }
+        ]
+      }
+    },
     {
       "id": "mathieu-van-der-poel-cx",
       "slug": "mathieu-van-der-poel",
       "name": "VAN DER POEL Mathieu",
-      "team": "Alpecin-Deceuninck",
-      "ranking": 1,
-      "points": 950,
+      "team": "Alpecin - Premier Tech",
+      "ranking": 4,
+      "points": 1920,
       "nationality": "Netherlands",
       "nationalityCode": "NL",
       "dateOfBirth": "1995-01-19",
@@ -15,230 +144,198 @@
       "height": 1.84,
       "specialties": [
         "cx-specialist",
-        "technical",
-        "explosive"
+        "one-day",
+        "puncheur"
       ],
-      "photoUrl": "riders/photos/mathieu-van-der-poel.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/mathieu-van-der-poel",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "michael-vanthourenhout-cx",
-      "slug": "michael-vanthourenhout",
-      "name": "VANTHOURENHOUT Michael",
-      "team": "Pauwels Sauzen-Bingoal",
-      "ranking": 2,
-      "points": 820,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "1993-11-01",
-      "weight": 70,
-      "height": 1.81,
-      "specialties": [
-        "cx-specialist",
-        "consistent",
-        "all-rounder"
-      ],
-      "photoUrl": "riders/photos/michael-vanthourenhout.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/michael-vanthourenhout",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "thibau-nys-cx",
-      "slug": "thibau-nys",
-      "name": "NYS Thibau",
-      "team": "Baloise Lions",
-      "ranking": 3,
-      "points": 750,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "2002-11-26",
-      "weight": 67,
-      "height": 1.79,
-      "specialties": [
-        "cx-specialist",
-        "explosive",
-        "technical"
-      ],
-      "photoUrl": "riders/photos/thibau-nys.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/thibau-nys",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "toon-aerts-cx",
-      "slug": "toon-aerts",
-      "name": "AERTS Toon",
-      "team": "Baloise Trek Lions",
-      "ranking": 4,
-      "points": 680,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "1993-03-17",
-      "weight": 73,
-      "height": 1.84,
-      "specialties": [
-        "cx-specialist",
-        "powerful",
-        "consistent"
-      ],
-      "photoUrl": "riders/photos/toon-aerts.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/toon-aerts",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "niels-vandeputte-cx",
-      "slug": "niels-vandeputte",
-      "name": "VANDEPUTTE Niels",
-      "team": "Alpecin-Deceuninck",
-      "ranking": 5,
-      "points": 620,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "2000-10-14",
-      "weight": 68,
-      "height": 1.78,
-      "specialties": [
-        "cx-specialist",
-        "technical",
-        "consistent"
-      ],
-      "photoUrl": "riders/photos/niels-vandeputte.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/niels-vandeputte",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "emiel-verstrynge-cx",
-      "slug": "emiel-verstrynge",
-      "name": "VERSTRYNGE Emiel",
-      "team": "Crelan-Corendon",
-      "ranking": 6,
-      "points": 580,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "2002-04-22",
-      "weight": 66,
-      "height": 1.76,
-      "specialties": [
-        "cx-specialist",
-        "technical",
-        "young-talent"
-      ],
-      "photoUrl": "riders/photos/emiel-verstrynge.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/emiel-verstrynge",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "laurens-sweeck-cx",
-      "slug": "laurens-sweeck",
-      "name": "SWEECK Laurens",
-      "team": "Crelan-Corendon",
-      "ranking": 7,
-      "points": 540,
-      "nationality": "Belgium",
-      "nationalityCode": "BE",
-      "dateOfBirth": "1993-03-11",
-      "weight": 71,
-      "height": 1.8,
-      "specialties": [
-        "cx-specialist",
-        "consistent",
-        "experienced"
-      ],
-      "photoUrl": "riders/photos/laurens-sweeck.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/laurens-sweeck",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "lars-van-der-haar-cx",
-      "slug": "lars-van-der-haar",
-      "name": "VAN DER HAAR Lars",
-      "team": "Baloise Trek Lions",
-      "ranking": 8,
-      "points": 510,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "1991-02-06",
-      "weight": 69,
-      "height": 1.79,
-      "specialties": [
-        "cx-specialist",
-        "experienced",
-        "world-champion"
-      ],
-      "photoUrl": "riders/photos/lars-van-der-haar.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/lars-van-der-haar",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "tibor-del-grosso-cx",
-      "slug": "tibor-del-grosso",
-      "name": "DEL GROSSO Tibor",
-      "team": "Alpecin-Deceuninck",
-      "ranking": 9,
-      "points": 480,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "2003-03-18",
-      "weight": 65,
-      "height": 1.77,
-      "specialties": [
-        "cx-specialist",
-        "technical",
-        "young-talent"
-      ],
-      "photoUrl": "riders/photos/tibor-del-grosso.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/tibor-del-grosso",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Hoogerheide",
+            "raceSlug": "cx-world-cup-hoogerheide-2027-men",
+            "raceDate": "2027-01-24",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Championships - Men Elite",
+            "raceSlug": "cx-world-championships-2027-men",
+            "raceDate": "2027-01-31",
+            "raceClass": "CX.WCh"
+          }
+        ]
       }
     },
     {
       "id": "joran-wyseure-cx",
       "slug": "joran-wyseure",
       "name": "WYSEURE Joran",
-      "team": "Crelan-Corendon",
-      "ranking": 10,
-      "points": 450,
+      "team": "Crelan - Corendon",
+      "ranking": 5,
+      "points": 1740,
       "nationality": "Belgium",
       "nationalityCode": "BE",
-      "dateOfBirth": "1999-11-14",
+      "dateOfBirth": "2001-01-09",
       "weight": 70,
       "height": 1.82,
       "specialties": [
-        "cx-specialist",
-        "powerful",
-        "consistent"
+        "cx-specialist"
       ],
-      "photoUrl": "riders/photos/joran-wyseure.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/joran-wyseure",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gerben-kuypers-cx",
+      "slug": "gerben-kuypers",
+      "name": "KUYPERS Gerben",
+      "team": "Skylux - Altez Industriebouw",
+      "ranking": 6,
+      "points": 1640,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "2000-02-01",
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/gerben-kuypers",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "felipe-orts-cx",
+      "slug": "felipe-orts",
+      "name": "ORTS Felipe",
+      "team": "Euskaltel - Euskadi",
+      "ranking": 7,
+      "points": 1576,
+      "nationality": "Spain",
+      "nationalityCode": "ES",
+      "dateOfBirth": "1995-04-01",
+      "weight": 70,
+      "height": 1.79,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/felipe-orts",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "joris-nieuwenhuis-cx",
+      "slug": "joris-nieuwenhuis",
+      "name": "NIEUWENHUIS Joris",
+      "team": "Heizomat - Cube",
+      "ranking": 8,
+      "points": 1465,
+      "nationality": "Netherlands",
+      "nationalityCode": "NL",
+      "dateOfBirth": "1996-02-11",
+      "weight": 71,
+      "height": 1.85,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/joris-nieuwenhuis",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "niels-vandeputte-cx",
+      "slug": "niels-vandeputte",
+      "name": "VANDEPUTTE Niels",
+      "team": "Alpecin-Premier Tech Development Team",
+      "ranking": 9,
+      "points": 1403,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "2000-09-19",
+      "weight": 73,
+      "height": 1.84,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/niels-vandeputte",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
         "races": []
+      }
+    },
+    {
+      "id": "jente-michels-cx",
+      "slug": "jente-michels",
+      "name": "MICHELS Jente",
+      "team": "Alpecin-Premier Tech Development Team",
+      "ranking": 10,
+      "points": 1399,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "dateOfBirth": "2003-02-17",
+      "weight": 59,
+      "height": 1.79,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/jente-michels",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-men",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
       }
     }
   ]

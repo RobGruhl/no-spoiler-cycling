@@ -18,15 +18,31 @@ const __dirname = dirname(__filename);
  * Slug mapping for women's race names that differ between PCS and our race-data.json
  */
 const RACE_SLUG_MAPPING = {
-  'giro-d-italia-women': 'giro-ditalia-women',
-  'paris-roubaix-we': 'paris-roubaix-women',
-  'ronde-van-vlaanderen-we': 'ronde-van-vlaanderen-women',
-  'liege-bastogne-liege-femmes': 'liege-bastogne-liege-women',
+  // PCS slug -> site slug (the race id minus its "-<year>" suffix). Audited against
+  // the 2027 calendar on 2026-12-30 — every pair below starts on the date PCS prints.
   'santos-women-s-tour': 'women-tour-down-under',
-  'strade-bianche-donne': 'strade-bianche-women',
+  'trofeo-felanitx-femina': 'trofeo-marratxi-felanitx',
   'trofeo-palma-femina': 'trofeo-palma-feminina',
+  'surf-coast-classic-we': 'surf-coast-classic-women',
+  'cadel-evans-great-ocean-we': 'cadel-evans-great-ocean-road-race-women',
+  'setmana-ciclista-valenciana': 'setmana-volta-femenina-comunitat-valenciana',
+  'omloop-het-nieuwsblad-we': 'omloop-nieuwsblad-women',
+  'strade-bianche-donne': 'strade-bianche-women',
+  'nokere-koerse-we': 'nokere-koerse-women',
+  'classic-brugge-de-panne-we': 'ronde-van-brugge-women',
+  'gent-wevelgem-women-elite': 'gent-wevelgem-women', // PCS prints "In Flanders Fields - In Wevelgem"
+  'dwars-door-vlaanderen-we': 'dwars-door-vlaanderen-women',
+  'ronde-van-vlaanderen-we': 'ronde-van-vlaanderen-women',
+  'paris-roubaix-we': 'paris-roubaix-women',
+  'brabantse-pijl-we': 'brabantse-pijl-women',
   'amstel-gold-race-we': 'amstel-gold-race-women',
   'la-fleche-wallonne-feminine': 'la-fleche-wallonne-women',
+  'liege-bastogne-liege-femmes': 'liege-bastogne-liege-women',
+  'giro-d-italia-women': 'giro-ditalia-women',
+  // Not expressible here — the site id carries the year mid-id
+  // (cx-world-cup-…-<year>-women) and findRaceId appends "-<year>" to a mapped
+  // slug: PCS 'cyclocross-zonhoven-we', 'cyclocross-benidorm-we',
+  // 'flandriencross-we', 'gp-adrie-van-der-poel-we'.
 };
 
 function loadRidersWomen() {

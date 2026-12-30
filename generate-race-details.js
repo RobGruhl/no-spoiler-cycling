@@ -157,6 +157,38 @@ function renderEditorialNotes(race) {
   </section>`;
 }
 
+// Status detail: the story behind a cancellation, a postponement or an unsettled
+// date — what happened, why, who said what, and what happens next. Scheduling news
+// only: it must never carry a race result. Rendered on the race page, directly
+// under the cancelled banner when there is one.
+// Schema: race.statusDetail = { headline?, whatHappened, why?, reaction?: [{ who, text }],
+//   whatNext?, sources?: [{ publisher, title?, url, date? }], lastChecked? }
+function renderStatusDetail(race) {
+  const d = race.statusDetail;
+  if (!d || typeof d !== 'object' || !d.whatHappened) return '';
+  const para = t => (t ? `<p class="prose">${htmlEscape(t)}</p>` : '');
+  const block = (label, t) => (t ? `<h3 class="sd-h">${label}</h3>${para(t)}` : '');
+  const reaction = Array.isArray(d.reaction) ? d.reaction.filter(r => r && r.text) : [];
+  const reactionHtml = reaction.length ? `<h3 class="sd-h">Reaction</h3>
+    <ul class="ed-notes">${reaction.map(r => `<li>
+      <span class="en-kind mono">${htmlEscape(r.who || 'Reaction')}</span>
+      <span class="en-text">${htmlEscape(r.text)}</span>
+    </li>`).join('')}</ul>` : '';
+  const sources = Array.isArray(d.sources) ? d.sources.filter(x => x && /^https?:\/\//.test(x.url || '')) : [];
+  const sourcesHtml = sources.length ? `<p class="sd-sources mono">Sources: ${sources.map(x =>
+    `<a href="${htmlEscape(x.url)}" rel="noopener nofollow">${htmlEscape(x.publisher || x.title || 'source')}</a>${x.date ? ` (${htmlEscape(x.date)})` : ''}`).join(' · ')}${d.lastChecked ? ` · last checked ${htmlEscape(d.lastChecked)}` : ''}</p>` : '';
+  const heading = d.headline || (isCancelled(race) ? 'Why this race is off' : 'Schedule watch');
+  return `<section class="section status-detail">
+    <div class="eyebrow">§ Status</div>
+    <h2>${htmlEscape(heading)}</h2>
+    ${para(d.whatHappened)}
+    ${block('Why', d.why)}
+    ${reactionHtml}
+    ${block('What happens next', d.whatNext)}
+    ${sourcesHtml}
+  </section>`;
+}
+
 function isCancelled(race) {
   return race.status === 'cancelled';
 }
@@ -566,6 +598,10 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
 .ed-notes .en-kind{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .ed-notes .en-text{font-family:var(--font-sans);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
 .prose{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink-2);margin:10px 0;max-width:72ch}
+.status-detail .sd-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:20px 0 4px}
+.status-detail .prose{max-width:74ch}
+.status-detail .sd-sources{font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-top:18px;line-height:1.7}
+.status-detail .sd-sources a{color:var(--ink-2);border-bottom:1px solid var(--rule-soft)}
 .cxl-banner{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding:16px 18px;border:2px solid var(--uci-red);background:rgba(200,16,46,.06)}
 .cxl-banner .cxl-mark{font-family:var(--font-mono);font-weight:700;font-size:22px;color:var(--uci-red);line-height:1}
 .cxl-banner .cxl-text{font-family:var(--font-sans);font-size:14.5px;line-height:1.5;color:var(--ink)}
@@ -809,6 +845,7 @@ function renderOneDay(race) {
     </section>
 
     ${cancelledBanner(race)}
+    ${renderStatusDetail(race)}
 
     ${watchLinksSection}
 
@@ -961,6 +998,7 @@ function renderStageRace(race) {
     </section>
 
     ${cancelledBanner(race)}
+    ${renderStatusDetail(race)}
 
     ${renderWatchSection(race)}
 

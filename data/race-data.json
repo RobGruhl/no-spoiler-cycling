@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T07:02:29.769Z",
+  "lastUpdated": "2026-12-30T07:35:51.321Z",
   "event": {
     "name": "UCI Elite Cycling Calendar 2027",
     "location": "Worldwide",
@@ -24,7 +24,35 @@
         "cyclocross"
       ],
       "gender": "men",
-      "discipline": "cyclocross"
+      "discipline": "cyclocross",
+      "topRiders": [
+        {
+          "id": "mathieu-van-der-poel",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 10,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -177,7 +205,83 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "paul-magnier",
+          "name": "MAGNIER Paul",
+          "team": "Soudal Safety Jogger",
+          "ranking": 12,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "mauro-schmid",
+          "name": "SCHMID Mauro",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 14,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "puncheur",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "laurence-pithie",
+          "name": "PITHIE Laurence",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 23,
+          "nationality": "New Zealand",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        },
+        {
+          "id": "quinn-simmons",
+          "name": "SIMMONS Quinn",
+          "team": "Lidl - Trek",
+          "ranking": 40,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "oscar-onley",
+          "name": "ONLEY Oscar",
+          "team": "Netcompany INEOS Cycling Team",
+          "ranking": 50,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -197,7 +301,21 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -250,7 +368,46 @@
         }
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        },
+        {
+          "id": "niamh-fisher-black",
+          "name": "FISHER-BLACK Niamh",
+          "team": "Lidl - Trek",
+          "ranking": 36,
+          "nationality": "New Zealand",
+          "nationalityCode": "NZ",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mavi-garcia",
+          "name": "GARCÍA Mavi",
+          "team": "UAE Team L'IMAD",
+          "ranking": 46,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -270,7 +427,35 @@
         "cyclocross"
       ],
       "gender": "men",
-      "discipline": "cyclocross"
+      "discipline": "cyclocross",
+      "topRiders": [
+        {
+          "id": "mathieu-van-der-poel",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 10,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -308,7 +493,34 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -401,7 +613,34 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -421,7 +660,22 @@
         "cyclocross"
       ],
       "gender": "men",
-      "discipline": "cyclocross"
+      "discipline": "cyclocross",
+      "topRiders": [
+        {
+          "id": "mathieu-van-der-poel",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 10,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -575,7 +829,22 @@
       "raceFormat": "stage-race",
       "terrain": [],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "richard-carapaz",
+          "name": "CARAPAZ Richard",
+          "team": "NSN Cycling Team",
+          "ranking": 13,
+          "nationality": "Ecuador",
+          "nationalityCode": "EC",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -595,7 +864,21 @@
         "flat"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mavi-garcia",
+          "name": "GARCÍA Mavi",
+          "team": "UAE Team L'IMAD",
+          "ranking": 46,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -653,7 +936,20 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -673,7 +969,22 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -711,7 +1022,22 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -731,7 +1057,21 @@
         "flat"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mavi-garcia",
+          "name": "GARCÍA Mavi",
+          "team": "UAE Team L'IMAD",
+          "ranking": 46,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -774,7 +1114,22 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -794,7 +1149,20 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -817,7 +1185,35 @@
         "world-championship"
       ],
       "gender": "men",
-      "discipline": "cyclocross"
+      "discipline": "cyclocross",
+      "topRiders": [
+        {
+          "id": "mathieu-van-der-poel",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 10,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -877,7 +1273,18 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "guillermo-thomas-silva-coussan",
+          "name": "SILVA Guillermo Thomas",
+          "team": "XDS Astana Team",
+          "ranking": 39,
+          "nationality": "Uruguay",
+          "nationalityCode": "UR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -917,7 +1324,22 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -988,7 +1410,18 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "guillermo-thomas-silva-coussan",
+          "name": "SILVA Guillermo Thomas",
+          "team": "XDS Astana Team",
+          "ranking": 39,
+          "nationality": "Uruguay",
+          "nationalityCode": "UR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1041,7 +1474,22 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1095,7 +1543,57 @@
         }
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "niamh-fisher-black",
+          "name": "FISHER-BLACK Niamh",
+          "team": "Lidl - Trek",
+          "ranking": 36,
+          "nationality": "New Zealand",
+          "nationalityCode": "NZ",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mavi-garcia",
+          "name": "GARCÍA Mavi",
+          "team": "UAE Team L'IMAD",
+          "ranking": 46,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1148,7 +1646,34 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "florian-lipowitz",
+          "name": "LIPOWITZ Florian",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 22,
+          "nationality": "Germany",
+          "nationalityCode": "GE",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1221,7 +1746,21 @@
         }
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1274,7 +1813,33 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "sepp-kuss",
+          "name": "KUSS Sepp",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 44,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1327,7 +1892,35 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1367,7 +1960,34 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "milan-fretin",
+          "name": "FRETIN Milan",
+          "team": "Cofidis",
+          "ranking": 48,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1387,7 +2007,35 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1441,7 +2089,69 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "mathys-rondel",
+          "name": "RONDEL Mathys",
+          "team": "Tudor Pro Cycling Team",
+          "ranking": 45,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1495,7 +2205,47 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1548,7 +2298,47 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "florian-lipowitz",
+          "name": "LIPOWITZ Florian",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 22,
+          "nationality": "Germany",
+          "nationalityCode": "GE",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1748,7 +2538,18 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "guillermo-thomas-silva-coussan",
+          "name": "SILVA Guillermo Thomas",
+          "team": "XDS Astana Team",
+          "ranking": 39,
+          "nationality": "Uruguay",
+          "nationalityCode": "UR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1766,7 +2567,60 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "mattias-skjelmose-jensen",
+          "name": "SKJELMOSE Mattias",
+          "team": "Lidl - Trek",
+          "ranking": 17,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1784,7 +2638,58 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1804,7 +2709,59 @@
         "cobbles"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1824,7 +2781,60 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "mattias-skjelmose-jensen",
+          "name": "SKJELMOSE Mattias",
+          "team": "Lidl - Trek",
+          "ranking": 17,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1862,7 +2872,45 @@
         "cobbles"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -1942,7 +2990,34 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2035,7 +3110,111 @@
         "gravel"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "giulio-pellizzari",
+          "name": "PELLIZZARI Giulio",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 20,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "romain-gregoire",
+          "name": "GRÉGOIRE Romain",
+          "team": "Groupama - FDJ United",
+          "ranking": 24,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "puncheur",
+            "one-day",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2058,7 +3237,58 @@
         "monument"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2173,7 +3403,47 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2267,7 +3537,161 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "jonas-vingegaard",
+          "name": "VINGEGAARD Jonas",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 7,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "tobias-halland-johannessen",
+          "name": "JOHANNESSEN Tobias Halland",
+          "team": "Uno-X Mobility",
+          "ranking": 9,
+          "nationality": "Norway",
+          "nationalityCode": "NO",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "mattias-skjelmose-jensen",
+          "name": "SKJELMOSE Mattias",
+          "team": "Lidl - Trek",
+          "ranking": 17,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "giulio-pellizzari",
+          "name": "PELLIZZARI Giulio",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 20,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "romain-gregoire",
+          "name": "GRÉGOIRE Romain",
+          "team": "Groupama - FDJ United",
+          "ranking": 24,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "puncheur",
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2358,7 +3782,59 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2378,7 +3854,22 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2416,7 +3907,22 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2498,7 +4004,133 @@
         "monument"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        },
+        {
+          "id": "guillermo-thomas-silva-coussan",
+          "name": "SILVA Guillermo Thomas",
+          "team": "XDS Astana Team",
+          "ranking": 39,
+          "nationality": "Uruguay",
+          "nationalityCode": "UR",
+          "specialties": []
+        },
+        {
+          "id": "filippo-ganna",
+          "name": "GANNA Filippo",
+          "team": "Lidl - Trek",
+          "ranking": 41,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "time-trialist",
+            "puncheur",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2522,7 +4154,59 @@
         "monument"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2659,7 +4343,130 @@
       "raceFormat": "stage-race",
       "terrain": [],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "felix-gall",
+          "name": "GALL Felix",
+          "team": "Lidl - Trek",
+          "ranking": 15,
+          "nationality": "Austria",
+          "nationalityCode": "AU",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "giulio-pellizzari",
+          "name": "PELLIZZARI Giulio",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 20,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "florian-lipowitz",
+          "name": "LIPOWITZ Florian",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 22,
+          "nationality": "Germany",
+          "nationalityCode": "GE",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "davide-piganzoli",
+          "name": "PIGANZOLI Davide",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 26,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "enric-mas",
+          "name": "MAS Enric",
+          "team": "Movistar Team",
+          "ranking": 29,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        },
+        {
+          "id": "sepp-kuss",
+          "name": "KUSS Sepp",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 44,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mathys-rondel",
+          "name": "RONDEL Mathys",
+          "team": "Tudor Pro Cycling Team",
+          "ranking": 45,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2679,7 +4486,21 @@
         "cobbles"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2751,7 +4572,21 @@
         "cobbles"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2771,7 +4606,59 @@
         "cobbles"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        },
+        {
+          "id": "filippo-ganna",
+          "name": "GANNA Filippo",
+          "team": "Lidl - Trek",
+          "ranking": 41,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "time-trialist",
+            "puncheur",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2791,7 +4678,84 @@
         "cobbles"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -2811,7 +4775,21 @@
         "cobbles"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3000,7 +4978,72 @@
         "cobbles"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        },
+        {
+          "id": "filippo-ganna",
+          "name": "GANNA Filippo",
+          "team": "Lidl - Trek",
+          "ranking": 41,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "time-trialist",
+            "puncheur",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3020,7 +5063,47 @@
         "cobbles"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3081,7 +5164,99 @@
         "monument"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mathieu-van-der-poel",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 10,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3105,7 +5280,71 @@
         "monument"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3158,7 +5397,47 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "jonas-vingegaard",
+          "name": "VINGEGAARD Jonas",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 7,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "davide-piganzoli",
+          "name": "PIGANZOLI Davide",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 26,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3340,6 +5619,109 @@
           "kind": "general",
           "text": "Date provisional. 11 April is the date on the UCI calendar, but the first round of the French presidential election was moved onto the same Sunday and the organiser has said the race will move. No new date had been announced when this page was last checked."
         }
+      ],
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mathieu-van-der-poel",
+          "name": "VAN DER POEL Mathieu",
+          "team": "Alpecin-Premier Tech",
+          "ranking": 10,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        },
+        {
+          "id": "filippo-ganna",
+          "name": "GANNA Filippo",
+          "team": "Lidl - Trek",
+          "ranking": 41,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "time-trialist",
+            "puncheur",
+            "gc-contender"
+          ]
+        }
       ]
     },
     {
@@ -3369,6 +5751,33 @@
         {
           "kind": "general",
           "text": "Date provisional. 11 April is the date on the UCI calendar, but the first round of the French presidential election was moved onto the same Sunday and the organiser has said the race will move. No new date had been announced when this page was last checked."
+        }
+      ],
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
         }
       ]
     },
@@ -3423,7 +5832,22 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mattias-skjelmose-jensen",
+          "name": "SKJELMOSE Mattias",
+          "team": "Lidl - Trek",
+          "ranking": 17,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3463,7 +5887,22 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3481,7 +5920,34 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3561,7 +6027,124 @@
         "mountain"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "mauro-schmid",
+          "name": "SCHMID Mauro",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 14,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "puncheur",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "romain-gregoire",
+          "name": "GRÉGOIRE Romain",
+          "team": "Groupama - FDJ United",
+          "ranking": 24,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "puncheur",
+            "one-day",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3581,7 +6164,83 @@
         "mountain"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "anna-van-der-breggen",
+          "name": "VAN DER BREGGEN Anna",
+          "team": "Team SD Worx - Protime",
+          "ranking": 19,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "classics"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3673,7 +6332,124 @@
         "mountain"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "mauro-schmid",
+          "name": "SCHMID Mauro",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 14,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "puncheur",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "romain-gregoire",
+          "name": "GRÉGOIRE Romain",
+          "team": "Groupama - FDJ United",
+          "ranking": 24,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "puncheur",
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3696,7 +6472,71 @@
         "monument"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "anna-van-der-breggen",
+          "name": "VAN DER BREGGEN Anna",
+          "team": "Team SD Worx - Protime",
+          "ranking": 19,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "classics"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3839,7 +6679,136 @@
         "monument"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "giulio-pellizzari",
+          "name": "PELLIZZARI Giulio",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 20,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "romain-gregoire",
+          "name": "GRÉGOIRE Romain",
+          "team": "Groupama - FDJ United",
+          "ranking": 24,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "puncheur",
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -3863,7 +6832,71 @@
         "monument"
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "anna-van-der-breggen",
+          "name": "VAN DER BREGGEN Anna",
+          "team": "Team SD Worx - Protime",
+          "ranking": 19,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "classics"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -4017,7 +7050,35 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "jonas-vingegaard",
+          "name": "VINGEGAARD Jonas",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 7,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -4425,7 +7486,204 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "christian-scaroni",
+          "name": "SCARONI Christian",
+          "team": "XDS Astana Team",
+          "ranking": 8,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "richard-carapaz",
+          "name": "CARAPAZ Richard",
+          "team": "NSN Cycling Team",
+          "ranking": 13,
+          "nationality": "Ecuador",
+          "nationalityCode": "EC",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "felix-gall",
+          "name": "GALL Felix",
+          "team": "Lidl - Trek",
+          "ranking": 15,
+          "nationality": "Austria",
+          "nationalityCode": "AU",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mattias-skjelmose-jensen",
+          "name": "SKJELMOSE Mattias",
+          "team": "Lidl - Trek",
+          "ranking": 17,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "giulio-ciccone",
+          "name": "CICCONE Giulio",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 18,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        },
+        {
+          "id": "giulio-pellizzari",
+          "name": "PELLIZZARI Giulio",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 20,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "florian-lipowitz",
+          "name": "LIPOWITZ Florian",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 22,
+          "nationality": "Germany",
+          "nationalityCode": "GE",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "romain-gregoire",
+          "name": "GRÉGOIRE Romain",
+          "team": "Groupama - FDJ United",
+          "ranking": 24,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "puncheur",
+            "one-day",
+            "climber"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "tobias-lund-andresen",
+          "name": "ANDRESEN Tobias Lund",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 27,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "enric-mas",
+          "name": "MAS Enric",
+          "team": "Movistar Team",
+          "ranking": 29,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "guillermo-thomas-silva-coussan",
+          "name": "SILVA Guillermo Thomas",
+          "team": "XDS Astana Team",
+          "ranking": 39,
+          "nationality": "Uruguay",
+          "nationalityCode": "UR",
+          "specialties": []
+        },
+        {
+          "id": "sepp-kuss",
+          "name": "KUSS Sepp",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 44,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mathys-rondel",
+          "name": "RONDEL Mathys",
+          "team": "Tudor Pro Cycling Team",
+          "ranking": 45,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -4445,7 +7703,22 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -4558,7 +7831,22 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -4944,7 +8232,22 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -4997,7 +8300,22 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -5258,7 +8576,84 @@
         }
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        },
+        {
+          "id": "anna-van-der-breggen",
+          "name": "VAN DER BREGGEN Anna",
+          "team": "Team SD Worx - Protime",
+          "ranking": 19,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "classics"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -5523,7 +8918,21 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -5596,7 +9005,32 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "davide-piganzoli",
+          "name": "PIGANZOLI Davide",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 26,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -5904,7 +9338,22 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -5975,7 +9424,73 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "jonas-vingegaard",
+          "name": "VINGEGAARD Jonas",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 7,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -6134,7 +9649,18 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mathys-rondel",
+          "name": "RONDEL Mathys",
+          "team": "Tudor Pro Cycling Team",
+          "ranking": 45,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -6470,7 +9996,244 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "paul-seixas",
+          "name": "SEIXAS Paul",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 4,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "tom-pidcock",
+          "name": "PIDCOCK Tom",
+          "team": "Pinarello-Q36.5 Pro Cycling Team",
+          "ranking": 5,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "one-day",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "jonas-vingegaard",
+          "name": "VINGEGAARD Jonas",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 7,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "giulio-pellizzari",
+          "name": "PELLIZZARI Giulio",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 20,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "davide-piganzoli",
+          "name": "PIGANZOLI Davide",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 26,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        },
+        {
+          "id": "jordi-meeus",
+          "name": "MEEUS Jordi",
+          "team": "Lidl - Trek",
+          "ranking": 32,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "olav-kooij",
+          "name": "KOOIJ Olav",
+          "team": "Decathlon CMA CGM Team",
+          "ranking": 33,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "matthew-brennan",
+          "name": "BRENNAN Matthew",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 34,
+          "nationality": "Great Britain",
+          "nationalityCode": "GR",
+          "specialties": [
+            "puncheur"
+          ]
+        },
+        {
+          "id": "quinn-simmons",
+          "name": "SIMMONS Quinn",
+          "team": "Lidl - Trek",
+          "ranking": 40,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "filippo-ganna",
+          "name": "GANNA Filippo",
+          "team": "Lidl - Trek",
+          "ranking": 41,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "time-trialist",
+            "puncheur",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "marco-brenner",
+          "name": "BRENNER Marco",
+          "team": "Tudor Pro Cycling Team",
+          "ranking": 43,
+          "nationality": "Germany",
+          "nationalityCode": "GE",
+          "specialties": []
+        },
+        {
+          "id": "sepp-kuss",
+          "name": "KUSS Sepp",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 44,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "milan-fretin",
+          "name": "FRETIN Milan",
+          "team": "Cofidis",
+          "ranking": 48,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -7105,7 +10868,35 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mattias-skjelmose-jensen",
+          "name": "SKJELMOSE Mattias",
+          "team": "Lidl - Trek",
+          "ranking": 17,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "one-day"
+          ]
+        },
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -7164,7 +10955,109 @@
         }
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "lorena-wiebes",
+          "name": "WIEBES Lorena",
+          "team": "Team SD Worx - Protime",
+          "ranking": 2,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "sprinter",
+            "one-day"
+          ]
+        },
+        {
+          "id": "katarzyna-niewiadoma-phinney",
+          "name": "NIEWIADOMA-PHINNEY Kasia",
+          "team": "Lidl - Trek",
+          "ranking": 3,
+          "nationality": "Poland",
+          "nationalityCode": "PO",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "noemi-ruegg",
+          "name": "RÜEGG Noemi",
+          "team": "EF Education-Oatly",
+          "ranking": 9,
+          "nationality": "Switzerland",
+          "nationalityCode": "SW",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "lotte-kopecky",
+          "name": "KOPECKY Lotte",
+          "team": "Team SD Worx - Protime",
+          "ranking": 14,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "classics",
+            "sprinter",
+            "all-rounder"
+          ]
+        },
+        {
+          "id": "puck-pieterse",
+          "name": "PIETERSE Puck",
+          "team": "Fenix-Premier Tech",
+          "ranking": 17,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "cyclocross",
+            "all-rounder",
+            "classics"
+          ]
+        },
+        {
+          "id": "anna-van-der-breggen",
+          "name": "VAN DER BREGGEN Anna",
+          "team": "Team SD Worx - Protime",
+          "ranking": 19,
+          "nationality": "Netherlands",
+          "nationalityCode": "NE",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "classics"
+          ]
+        },
+        {
+          "id": "cedrine-kerbaol",
+          "name": "KERBAOL Cédrine",
+          "team": "Team SD Worx - Protime",
+          "ranking": 20,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -7708,7 +11601,22 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -7855,7 +11763,35 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "mads-pedersen",
+          "name": "PEDERSEN Mads",
+          "team": "Lidl - Trek",
+          "ranking": 25,
+          "nationality": "Denmark",
+          "nationalityCode": "DE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "sprinter"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -8156,7 +12092,22 @@
         "world-championship"
       ],
       "gender": "men",
-      "discipline": "gravel"
+      "discipline": "gravel",
+      "topRiders": [
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -8202,7 +12153,22 @@
         "world-championship"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -8419,7 +12385,98 @@
         }
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "tadej-pogacar",
+          "name": "POGAČAR Tadej",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 1,
+          "nationality": "Slovenia",
+          "nationalityCode": "SL",
+          "specialties": [
+            "climber",
+            "one-day",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "wout-van-aert",
+          "name": "VAN AERT Wout",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 11,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "time-trialist"
+          ]
+        },
+        {
+          "id": "felix-gall",
+          "name": "GALL Felix",
+          "team": "Lidl - Trek",
+          "ranking": 15,
+          "nationality": "Austria",
+          "nationalityCode": "AU",
+          "specialties": [
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "davide-piganzoli",
+          "name": "PIGANZOLI Davide",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 26,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "gc-contender",
+            "climber"
+          ]
+        },
+        {
+          "id": "matteo-jorgenson",
+          "name": "JORGENSON Matteo",
+          "team": "Lease a Bike Men's Pro Cycling Team",
+          "ranking": 28,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "climber",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "enric-mas",
+          "name": "MAS Enric",
+          "team": "Movistar Team",
+          "ranking": 29,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -8553,7 +12610,35 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -8753,7 +12838,35 @@
         "flat"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "brandon-mcnulty",
+          "name": "MCNULTY Brandon",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 19,
+          "nationality": "United States",
+          "nationalityCode": "UN",
+          "specialties": [
+            "gc-contender",
+            "time-trialist",
+            "climber"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9383,7 +13496,22 @@
       "raceFormat": "one-day",
       "terrain": [],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9584,7 +13712,22 @@
         "mountain"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9831,7 +13974,22 @@
         }
       ],
       "gender": "women",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "elisa-longo-borghini",
+          "name": "LONGO BORGHINI Elisa",
+          "team": "UAE Team L'IMAD",
+          "ranking": 5,
+          "nationality": "Italy",
+          "nationalityCode": "IT",
+          "specialties": [
+            "classics",
+            "climber",
+            "time-trialist"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9851,7 +14009,22 @@
         "hilly"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9909,7 +14082,22 @@
         "mountain"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9947,7 +14135,22 @@
         "mountain"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        }
+      ]
     },
     {
       "platform": "TBD",
@@ -9970,7 +14173,83 @@
         "monument"
       ],
       "gender": "men",
-      "discipline": "road"
+      "discipline": "road",
+      "topRiders": [
+        {
+          "id": "remco-evenepoel",
+          "name": "EVENEPOEL Remco",
+          "team": "Red Bull - BORA - hansgrohe",
+          "ranking": 2,
+          "nationality": "Belgium",
+          "nationalityCode": "BE",
+          "specialties": [
+            "time-trialist",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "isaac-del-toro",
+          "name": "DEL TORO Isaac",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 3,
+          "nationality": "Mexico",
+          "nationalityCode": "ME",
+          "specialties": [
+            "one-day",
+            "climber",
+            "gc-contender"
+          ]
+        },
+        {
+          "id": "benoit-cosnefroy",
+          "name": "COSNEFROY Benoît",
+          "team": "UAE Team Emirates - XRG",
+          "ranking": 21,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": [
+            "one-day",
+            "puncheur",
+            "climber"
+          ]
+        },
+        {
+          "id": "enric-mas",
+          "name": "MAS Enric",
+          "team": "Movistar Team",
+          "ranking": 29,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "puncheur"
+          ]
+        },
+        {
+          "id": "juan-ayuso-pesquera",
+          "name": "AYUSO Juan",
+          "team": "Lidl - Trek",
+          "ranking": 30,
+          "nationality": "Spain",
+          "nationalityCode": "SP",
+          "specialties": [
+            "climber",
+            "gc-contender",
+            "one-day"
+          ]
+        },
+        {
+          "id": "mathys-rondel",
+          "name": "RONDEL Mathys",
+          "team": "Tudor Pro Cycling Team",
+          "ranking": 45,
+          "nationality": "France",
+          "nationalityCode": "FR",
+          "specialties": []
+        }
+      ]
     },
     {
       "platform": "TBD",

@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-30T06:15:08.177Z",
+  "lastUpdated": "2026-12-30T07:26:22.180Z",
   "riders": [
     {
       "id": "demi-vollering",
       "slug": "demi-vollering",
       "name": "VOLLERING Demi",
-      "team": "FDJ United - SUEZ",
+      "team": "TotalEnergies - FDJ United",
       "ranking": 1,
-      "points": 2747,
+      "points": 2947,
       "nationality": "Netherlands",
       "nationalityCode": "NE",
       "specialties": [
@@ -17,7 +17,8 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/demi-vollering",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:28.858Z",
         "races": []
       },
       "dateOfBirth": "1996-11-15",
@@ -30,7 +31,7 @@
       "name": "WIEBES Lorena",
       "team": "Team SD Worx - Protime",
       "ranking": 2,
-      "points": 2714,
+      "points": 2526,
       "nationality": "Netherlands",
       "nationalityCode": "NE",
       "specialties": [
@@ -39,42 +40,189 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/lorena-wiebes",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:11.738Z",
+        "races": [
+          {
+            "raceName": "UAE Tour Women",
+            "raceSlug": "uae-tour-women",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Omloop Nieuwsblad",
+            "raceSlug": "omloop-het-nieuwsblad-we",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Trofeo Alfredo Binda - Comune di Cittiglio",
+            "raceSlug": "trofeo-alfredo-binda",
+            "raceDate": "2027-03-14",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Milano Sanremo Women",
+            "raceSlug": "milano-sanremo-donne",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Ronde van Brugge - Tour of Bruges",
+            "raceSlug": "classic-brugge-de-panne-we",
+            "raceDate": "2027-03-25",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "In Flanders Fields - In Wevelgem",
+            "raceSlug": "gent-wevelgem-women-elite",
+            "raceDate": "2027-03-28",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen",
+            "raceSlug": "ronde-van-vlaanderen-we",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Femmes Hauts-de-France",
+            "raceSlug": "paris-roubaix-we",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Amstel Gold Race Ladies Edition",
+            "raceSlug": "amstel-gold-race-we",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Giro d'Italia Women",
+            "raceSlug": "giro-d-italia-women",
+            "raceDate": "2027-05-29",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
       },
       "dateOfBirth": "1999-03-17",
       "weight": 60,
       "height": 1.71
     },
     {
-      "id": "marlen-reusser",
-      "slug": "marlen-reusser",
-      "name": "REUSSER Marlen",
-      "team": "Movistar Team",
+      "id": "katarzyna-niewiadoma-phinney",
+      "slug": "katarzyna-niewiadoma-phinney",
+      "name": "NIEWIADOMA-PHINNEY Kasia",
+      "team": "Lidl - Trek",
       "ranking": 3,
-      "points": 2171,
-      "nationality": "Switzerland",
-      "nationalityCode": "SW",
+      "points": 1758,
+      "nationality": "Poland",
+      "nationalityCode": "PO",
       "specialties": [
-        "time-trialist",
-        "climber"
+        "climber",
+        "gc-contender"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/marlen-reusser",
+      "pcsUrl": "https://www.procyclingstats.com/rider/katarzyna-niewiadoma-phinney",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:26.973Z",
+        "races": [
+          {
+            "raceName": "Omloop Nieuwsblad",
+            "raceSlug": "omloop-het-nieuwsblad-we",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Strade Bianche Donne",
+            "raceSlug": "strade-bianche-donne",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen / A travers la Flandre",
+            "raceSlug": "dwars-door-vlaanderen-we",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen",
+            "raceSlug": "ronde-van-vlaanderen-we",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Amstel Gold Race Ladies Edition",
+            "raceSlug": "amstel-gold-race-we",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne Femmes",
+            "raceSlug": "la-fleche-wallonne-feminine",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Liège-Bastogne-Liège Femmes",
+            "raceSlug": "liege-bastogne-liege-femmes",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Giro d'Italia Women",
+            "raceSlug": "giro-d-italia-women",
+            "raceDate": "2027-05-29",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
+      },
+      "dateOfBirth": "1994-09-29",
+      "weight": 49,
+      "height": 1.65
+    },
+    {
+      "id": "paula-blasi",
+      "slug": "paula-blasi",
+      "name": "BLASI Paula",
+      "team": "Movistar Team",
+      "ranking": 4,
+      "points": 1723,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
+      "specialties": [
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/paula-blasi",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:30.729Z",
         "races": []
       },
-      "dateOfBirth": "1991-09-20",
-      "weight": 70,
-      "height": 1.8
+      "dateOfBirth": "2003-02-19",
+      "weight": 57,
+      "height": 1.71
     },
     {
       "id": "elisa-longo-borghini",
       "slug": "elisa-longo-borghini",
       "name": "LONGO BORGHINI Elisa",
-      "team": "UAE Team ADQ",
-      "ranking": 4,
-      "points": 1811,
+      "team": "UAE Team L'IMAD",
+      "ranking": 5,
+      "points": 1710,
       "nationality": "Italy",
       "nationalityCode": "IT",
       "specialties": [
@@ -84,20 +232,138 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/elisa-longo-borghini",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:06.409Z",
+        "races": [
+          {
+            "raceName": "Omloop Nieuwsblad",
+            "raceSlug": "omloop-het-nieuwsblad-we",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Strade Bianche Donne",
+            "raceSlug": "strade-bianche-donne",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Trofeo Alfredo Binda - Comune di Cittiglio",
+            "raceSlug": "trofeo-alfredo-binda",
+            "raceDate": "2027-03-14",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Milano Sanremo Women",
+            "raceSlug": "milano-sanremo-donne",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen / A travers la Flandre",
+            "raceSlug": "dwars-door-vlaanderen-we",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen",
+            "raceSlug": "ronde-van-vlaanderen-we",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Amstel Gold Race Ladies Edition",
+            "raceSlug": "amstel-gold-race-we",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne Femmes",
+            "raceSlug": "la-fleche-wallonne-feminine",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Liège-Bastogne-Liège Femmes",
+            "raceSlug": "liege-bastogne-liege-femmes",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Giro d'Italia Women",
+            "raceSlug": "giro-d-italia-women",
+            "raceDate": "2027-05-29",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Vuelta España Femenina by Carrefour.es",
+            "raceSlug": "vuelta-espana-femenina",
+            "raceDate": "2027-10-03",
+            "raceClass": "2.WWT"
+          }
+        ]
       },
       "dateOfBirth": "1991-12-10",
       "weight": 59,
       "height": 1.7
     },
     {
+      "id": "marlen-reusser",
+      "slug": "marlen-reusser",
+      "name": "REUSSER Marlen",
+      "team": "Movistar Team",
+      "ranking": 6,
+      "points": 1530,
+      "nationality": "Switzerland",
+      "nationalityCode": "SW",
+      "specialties": [
+        "time-trialist",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/marlen-reusser",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:31.759Z",
+        "races": []
+      },
+      "dateOfBirth": "1991-09-20",
+      "weight": 70,
+      "height": 1.8
+    },
+    {
+      "id": "charlotte-kool",
+      "slug": "charlotte-kool",
+      "name": "KOOL Charlotte",
+      "team": "Fenix-Premier Tech",
+      "ranking": 7,
+      "points": 1360,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "specialties": [
+        "sprinter",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/charlotte-kool",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:38.171Z",
+        "races": []
+      },
+      "dateOfBirth": "1999-05-06"
+    },
+    {
       "id": "elisa-balsamo",
       "slug": "elisa-balsamo",
       "name": "BALSAMO Elisa",
       "team": "Lidl - Trek",
-      "ranking": 5,
-      "points": 1575,
+      "ranking": 8,
+      "points": 1318,
       "nationality": "Italy",
       "nationalityCode": "IT",
       "specialties": [
@@ -106,7 +372,8 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/elisa-balsamo",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:33.052Z",
         "races": []
       },
       "dateOfBirth": "1998-02-27",
@@ -114,312 +381,12 @@
       "height": 1.71
     },
     {
-      "id": "elise-chabbey",
-      "slug": "elise-chabbey",
-      "name": "CHABBEY Elise",
-      "team": "FDJ United - SUEZ",
-      "ranking": 6,
-      "points": 1315,
-      "nationality": "Switzerland",
-      "nationalityCode": "SW",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/elise-chabbey",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1993-04-24",
-      "weight": 52,
-      "height": 1.65
-    },
-    {
-      "id": "juliette-berthet",
-      "slug": "juliette-berthet",
-      "name": "BERTHET Juliette",
-      "team": "FDJ United - SUEZ",
-      "ranking": 7,
-      "points": 1266,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/juliette-labous",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1998-11-04",
-      "weight": 54,
-      "height": 1.65
-    },
-    {
-      "id": "kimberley-le-court-pienaar",
-      "slug": "kimberley-le-court-pienaar",
-      "name": "LE COURT PIENAAR Kimberley",
-      "team": "AG Insurance - Soudal Team",
-      "ranking": 8,
-      "points": 1170,
-      "nationality": "Mauritius",
-      "nationalityCode": "MU",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/kimberley-le-court",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "mischa-bredewold",
-      "slug": "mischa-bredewold",
-      "name": "BREDEWOLD Mischa",
-      "team": "Team SD Worx - Protime",
-      "ranking": 9,
-      "points": 1148,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "sprinter",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/mischa-bredewold",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2000-06-20",
-      "height": 1.81
-    },
-    {
-      "id": "anna-van-der-breggen",
-      "slug": "anna-van-der-breggen",
-      "name": "VAN DER BREGGEN Anna",
-      "team": "Team SD Worx - Protime",
-      "ranking": 10,
-      "points": 1140,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "climber",
-        "gc-contender",
-        "classics"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/anna-van-der-breggen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1990-04-18",
-      "weight": 56,
-      "height": 1.68
-    },
-    {
-      "id": "niamh-fisher-black",
-      "slug": "niamh-fisher-black",
-      "name": "FISHER-BLACK Niamh",
-      "team": "Lidl - Trek",
-      "ranking": 11,
-      "points": 1121,
-      "nationality": "New Zealand",
-      "nationalityCode": "NZ",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/niamh-fisher-black",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2000-08-12",
-      "height": 1.6
-    },
-    {
-      "id": "karlijn-swinkels",
-      "slug": "karlijn-swinkels",
-      "name": "SWINKELS Karlijn",
-      "team": "UAE Team ADQ",
-      "ranking": 12,
-      "points": 1087,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/karlijn-swinkels",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1998-10-28",
-      "height": 1.73
-    },
-    {
-      "id": "pauline-ferrand-prevot",
-      "slug": "pauline-ferrand-prevot",
-      "name": "FERRAND-PRÉVOT Pauline",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 13,
-      "points": 1050,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "specialties": [
-        "all-rounder",
-        "cyclocross",
-        "mtb"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/pauline-ferrand-prevot",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1992-02-10",
-      "weight": 53,
-      "height": 1.65
-    },
-    {
-      "id": "kasia-niewiadoma",
-      "slug": "kasia-niewiadoma",
-      "name": "NIEWIADOMA Kasia",
-      "team": "CANYON//SRAM zondacrypto",
-      "ranking": 14,
-      "points": 1044,
-      "nationality": "Poland",
-      "nationalityCode": "PO",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/katarzyna-niewiadoma",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "yara-kastelijn",
-      "slug": "yara-kastelijn",
-      "name": "KASTELIJN Yara",
-      "team": "Fenix-Premier Tech",
-      "ranking": 15,
-      "points": 1036,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "cyclocross",
-        "classics"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/yara-kastelijn",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1997-08-09",
-      "weight": 52,
-      "height": 1.64
-    },
-    {
-      "id": "ally-wollaston",
-      "slug": "ally-wollaston",
-      "name": "WOLLASTON Ally",
-      "team": "FDJ United - SUEZ",
-      "ranking": 16,
-      "points": 963,
-      "nationality": "New Zealand",
-      "nationalityCode": "NZ",
-      "specialties": [
-        "all-rounder",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/ally-wollaston",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2001-01-04"
-    },
-    {
-      "id": "puck-pieterse",
-      "slug": "puck-pieterse",
-      "name": "PIETERSE Puck",
-      "team": "Fenix-Premier Tech",
-      "ranking": 17,
-      "points": 942,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "cyclocross",
-        "all-rounder",
-        "classics"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/puck-pieterse",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2002-05-13",
-      "height": 1.69
-    },
-    {
-      "id": "marianne-vos",
-      "slug": "marianne-vos",
-      "name": "VOS Marianne",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 18,
-      "points": 908,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "all-rounder",
-        "sprinter",
-        "classics"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/marianne-vos",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1987-05-13",
-      "weight": 58,
-      "height": 1.68
-    },
-    {
-      "id": "cat-ferguson",
-      "slug": "cat-ferguson",
-      "name": "FERGUSON Cat",
-      "team": "Movistar Team",
-      "ranking": 19,
-      "points": 870,
-      "nationality": "Great Britain",
-      "nationalityCode": "GR",
-      "specialties": [
-        "climber",
-        "time-trialist"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/cat-ferguson",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2006-04-27",
-      "weight": 55,
-      "height": 1.66
-    },
-    {
       "id": "noemi-ruegg",
       "slug": "noemi-ruegg",
       "name": "RÜEGG Noemi",
       "team": "EF Education-Oatly",
-      "ranking": 20,
-      "points": 859,
+      "ranking": 9,
+      "points": 1288,
       "nationality": "Switzerland",
       "nationalityCode": "SW",
       "specialties": [
@@ -428,209 +395,159 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/noemi-ruegg",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:02.597Z",
+        "races": [
+          {
+            "raceName": "UAE Tour Women",
+            "raceSlug": "uae-tour-women",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Strade Bianche Donne",
+            "raceSlug": "strade-bianche-donne",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Trofeo Alfredo Binda - Comune di Cittiglio",
+            "raceSlug": "trofeo-alfredo-binda",
+            "raceDate": "2027-03-14",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Milano Sanremo Women",
+            "raceSlug": "milano-sanremo-donne",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Amstel Gold Race Ladies Edition",
+            "raceSlug": "amstel-gold-race-we",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne Femmes",
+            "raceSlug": "la-fleche-wallonne-feminine",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Liège-Bastogne-Liège Femmes",
+            "raceSlug": "liege-bastogne-liege-femmes",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Giro d'Italia Women",
+            "raceSlug": "giro-d-italia-women",
+            "raceDate": "2027-05-29",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
       },
       "dateOfBirth": "2001-04-19"
     },
     {
-      "id": "cedrine-kerbaol",
-      "slug": "cedrine-kerbaol",
-      "name": "KERBAOL Cédrine",
-      "team": "EF Education-Oatly",
-      "ranking": 21,
-      "points": 855,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/cedrine-kerbaol",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2001-05-15",
-      "weight": 57,
-      "height": 1.66
-    },
-    {
-      "id": "chiara-consonni",
-      "slug": "chiara-consonni",
-      "name": "CONSONNI Chiara",
-      "team": "CANYON//SRAM zondacrypto",
-      "ranking": 22,
-      "points": 827,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "specialties": [
-        "sprinter",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/chiara-consonni",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1999-06-24",
-      "weight": 59,
-      "height": 1.65
-    },
-    {
-      "id": "mavi-garcia",
-      "slug": "mavi-garcia",
-      "name": "GARCÍA Mavi",
-      "team": "UAE Team ADQ",
-      "ranking": 23,
-      "points": 801,
-      "nationality": "Spain",
-      "nationalityCode": "SP",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/mavi-garcia",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1984-01-02",
-      "weight": 56,
-      "height": 1.73
-    },
-    {
-      "id": "monica-trinca-colonel",
-      "slug": "monica-trinca-colonel",
-      "name": "TRINCA COLONEL Monica",
-      "team": "Liv AlUla Jayco",
-      "ranking": 24,
-      "points": 793,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/monica-trinca-colonel",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1999-05-21"
-    },
-    {
-      "id": "katrine-aalerud",
-      "slug": "katrine-aalerud",
-      "name": "AALERUD Katrine",
-      "team": "Uno-X Mobility",
-      "ranking": 25,
-      "points": 769,
-      "nationality": "Norway",
-      "nationalityCode": "NO",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/katrine-aalerud",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1994-12-04",
-      "weight": 54,
-      "height": 1.68
-    },
-    {
-      "id": "linda-zanetti",
-      "slug": "linda-zanetti",
-      "name": "ZANETTI Linda",
-      "team": "Uno-X Mobility",
-      "ranking": 26,
-      "points": 766,
-      "nationality": "Switzerland",
-      "nationalityCode": "SW",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/linda-zanetti",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2002-03-10",
-      "height": 1.6
-    },
-    {
-      "id": "mie-bjorndal-ottestad",
-      "slug": "mie-bjorndal-ottestad",
-      "name": "OTTESTAD Mie Bjørndal",
-      "team": "Uno-X Mobility",
-      "ranking": 27,
-      "points": 751,
-      "nationality": "Norway",
-      "nationalityCode": "NO",
-      "specialties": [
-        "sprinter",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/mie-bjorndal-ottestad",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1997-07-17"
-    },
-    {
-      "id": "usoa-ostolaza",
-      "slug": "usoa-ostolaza",
-      "name": "OSTOLAZA Usoa",
-      "team": "Laboral Kutxa - Fundación Euskadi",
-      "ranking": 28,
-      "points": 720,
-      "nationality": "Spain",
-      "nationalityCode": "SP",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/usoa-ostolaza",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1998-02-25"
-    },
-    {
-      "id": "riejanne-markus",
-      "slug": "riejanne-markus",
-      "name": "MARKUS Riejanne",
-      "team": "Lidl - Trek",
-      "ranking": 29,
-      "points": 704,
+      "id": "karlijn-swinkels",
+      "slug": "karlijn-swinkels",
+      "name": "SWINKELS Karlijn",
+      "team": "UAE Team L'IMAD",
+      "ranking": 10,
+      "points": 1247,
       "nationality": "Netherlands",
       "nationalityCode": "NE",
       "specialties": [
-        "time-trialist",
-        "climber"
+        "climber",
+        "puncheur"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/riejanne-markus",
+      "pcsUrl": "https://www.procyclingstats.com/rider/karlijn-swinkels",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:33.795Z",
         "races": []
       },
-      "dateOfBirth": "1994-09-01",
-      "weight": 61,
-      "height": 1.81
+      "dateOfBirth": "1998-10-28",
+      "height": 1.73
+    },
+    {
+      "id": "dominika-wlodarczyk",
+      "slug": "dominika-wlodarczyk",
+      "name": "WŁODARCZYK Dominika",
+      "team": "UAE Team L'IMAD",
+      "ranking": 11,
+      "points": 1206,
+      "nationality": "Poland",
+      "nationalityCode": "PO",
+      "specialties": [
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/dominika-wlodarczyk",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:38.754Z",
+        "races": []
+      },
+      "dateOfBirth": "2001-01-27",
+      "height": 1.72
+    },
+    {
+      "id": "franziska-koch",
+      "slug": "franziska-koch",
+      "name": "KOCH Franziska",
+      "team": "TotalEnergies - FDJ United",
+      "ranking": 12,
+      "points": 1160,
+      "nationality": "Germany",
+      "nationalityCode": "GE",
+      "specialties": [
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/franziska-koch",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:35.797Z",
+        "races": []
+      },
+      "dateOfBirth": "2000-07-13"
+    },
+    {
+      "id": "lara-gillespie",
+      "slug": "lara-gillespie",
+      "name": "GILLESPIE Lara",
+      "team": "UAE Team L'IMAD",
+      "ranking": 13,
+      "points": 1155,
+      "nationality": "Ireland",
+      "nationalityCode": "IR",
+      "specialties": [
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/lara-gillespie",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:42.299Z",
+        "races": []
+      },
+      "dateOfBirth": "2001-04-21"
     },
     {
       "id": "lotte-kopecky",
       "slug": "lotte-kopecky",
       "name": "KOPECKY Lotte",
       "team": "Team SD Worx - Protime",
-      "ranking": 30,
-      "points": 703,
+      "ranking": 14,
+      "points": 1146,
       "nationality": "Belgium",
       "nationalityCode": "BE",
       "specialties": [
@@ -640,127 +557,163 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/lotte-kopecky",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:11.738Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under",
+            "raceSlug": "santos-women-s-tour",
+            "raceDate": "2027-01-22",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Omloop Nieuwsblad",
+            "raceSlug": "omloop-het-nieuwsblad-we",
+            "raceDate": "2027-02-27",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Trofeo Alfredo Binda - Comune di Cittiglio",
+            "raceSlug": "trofeo-alfredo-binda",
+            "raceDate": "2027-03-14",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Danilith Nokere Koerse",
+            "raceSlug": "nokere-koerse-we",
+            "raceDate": "2027-03-17",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Milano Sanremo Women",
+            "raceSlug": "milano-sanremo-donne",
+            "raceDate": "2027-03-20",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Dwars door Vlaanderen / A travers la Flandre",
+            "raceSlug": "dwars-door-vlaanderen-we",
+            "raceDate": "2027-03-31",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen",
+            "raceSlug": "ronde-van-vlaanderen-we",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Paris-Roubaix Femmes Hauts-de-France",
+            "raceSlug": "paris-roubaix-we",
+            "raceDate": "2027-04-11",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "De Brabantse Pijl - La Flèche Brabançonne",
+            "raceSlug": "brabantse-pijl-we",
+            "raceDate": "2027-04-16",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Giro d'Italia Women",
+            "raceSlug": "giro-d-italia-women",
+            "raceDate": "2027-05-29",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
       },
       "dateOfBirth": "1995-11-10",
       "weight": 66,
       "height": 1.7
     },
     {
-      "id": "lara-gillespie",
-      "slug": "lara-gillespie",
-      "name": "GILLESPIE Lara",
-      "team": "UAE Team ADQ",
-      "ranking": 31,
-      "points": 703,
-      "nationality": "Ireland",
-      "nationalityCode": "IR",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/lara-gillespie",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2001-04-21"
-    },
-    {
-      "id": "liane-lippert",
-      "slug": "liane-lippert",
-      "name": "LIPPERT Liane",
-      "team": "Movistar Team",
-      "ranking": 32,
-      "points": 685,
-      "nationality": "Germany",
-      "nationalityCode": "GE",
-      "specialties": [
-        "classics",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/liane-lippert",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1998-01-13",
-      "weight": 56,
-      "height": 1.68
-    },
-    {
-      "id": "dominika-wlodarczyk",
-      "slug": "dominika-wlodarczyk",
-      "name": "WŁODARCZYK Dominika",
-      "team": "UAE Team ADQ",
-      "ranking": 33,
-      "points": 678,
-      "nationality": "Poland",
-      "nationalityCode": "PO",
-      "specialties": [
-        "climber",
-        "puncheur"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/dominika-wlodarczyk",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2001-01-27",
-      "height": 1.72
-    },
-    {
-      "id": "anna-henderson",
-      "slug": "anna-henderson",
-      "name": "HENDERSON Anna",
-      "team": "Lidl - Trek",
-      "ranking": 34,
-      "points": 673,
-      "nationality": "Great Britain",
-      "nationalityCode": "GR",
-      "specialties": [
-        "time-trialist",
-        "climber"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/anna-henderson",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1998-11-14",
-      "weight": 58,
-      "height": 1.62
-    },
-    {
-      "id": "urska-zigart",
-      "slug": "urska-zigart",
-      "name": "ŽIGART Urška",
-      "team": "AG Insurance - Soudal Team",
-      "ranking": 35,
-      "points": 667,
-      "nationality": "Slovenia",
-      "nationalityCode": "SL",
+      "id": "juliette-labous",
+      "slug": "juliette-labous",
+      "name": "BERTHET Juliette",
+      "team": "TotalEnergies - FDJ United",
+      "ranking": 15,
+      "points": 1140,
+      "nationality": "France",
+      "nationalityCode": "FR",
       "specialties": [
         "climber",
         "gc-contender"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/urska-zigart",
+      "pcsUrl": "https://www.procyclingstats.com/rider/juliette-labous",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:40.197Z",
         "races": []
       },
-      "dateOfBirth": "1996-12-04",
-      "weight": 50,
-      "height": 1.64
+      "dateOfBirth": "1998-11-04",
+      "weight": 54,
+      "height": 1.65
+    },
+    {
+      "id": "mischa-bredewold",
+      "slug": "mischa-bredewold",
+      "name": "BREDEWOLD Mischa",
+      "team": "Team SD Worx - Protime",
+      "ranking": 16,
+      "points": 1071,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "specialties": [
+        "sprinter",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mischa-bredewold",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:40.680Z",
+        "races": []
+      },
+      "dateOfBirth": "2000-06-20",
+      "height": 1.81
+    },
+    {
+      "id": "puck-pieterse",
+      "slug": "puck-pieterse",
+      "name": "PIETERSE Puck",
+      "team": "Fenix-Premier Tech",
+      "ranking": 17,
+      "points": 1067,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "specialties": [
+        "cyclocross",
+        "all-rounder",
+        "classics"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/puck-pieterse",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:09.858Z",
+        "races": [
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
+      },
+      "dateOfBirth": "2002-05-13",
+      "height": 1.69
     },
     {
       "id": "sarah-van-dam",
       "slug": "sarah-van-dam",
       "name": "VAN DAM Sarah",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 36,
-      "points": 665,
+      "team": "Rabobank | Lease a Bike Women's Pro Cycling Team",
+      "ranking": 18,
+      "points": 1017,
       "nationality": "Netherlands",
       "nationalityCode": "NE",
       "specialties": [
@@ -769,7 +722,8 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/sarah-van-dam",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:41.744Z",
         "races": []
       },
       "dateOfBirth": "2001-12-04",
@@ -777,56 +731,183 @@
       "height": 1.62
     },
     {
-      "id": "antonia-niedermaier",
-      "slug": "antonia-niedermaier",
-      "name": "NIEDERMAIER Antonia",
-      "team": "CANYON//SRAM zondacrypto",
-      "ranking": 37,
-      "points": 662,
-      "nationality": "Germany",
-      "nationalityCode": "GE",
+      "id": "anna-van-der-breggen",
+      "slug": "anna-van-der-breggen",
+      "name": "VAN DER BREGGEN Anna",
+      "team": "Team SD Worx - Protime",
+      "ranking": 19,
+      "points": 978,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
       "specialties": [
         "climber",
-        "gc-contender"
+        "gc-contender",
+        "classics"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/antonia-niedermaier",
+      "pcsUrl": "https://www.procyclingstats.com/rider/anna-van-der-breggen",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:11.738Z",
+        "races": [
+          {
+            "raceName": "Amstel Gold Race Ladies Edition",
+            "raceSlug": "amstel-gold-race-we",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne Femmes",
+            "raceSlug": "la-fleche-wallonne-feminine",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Liège-Bastogne-Liège Femmes",
+            "raceSlug": "liege-bastogne-liege-femmes",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Giro d'Italia Women",
+            "raceSlug": "giro-d-italia-women",
+            "raceDate": "2027-05-29",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
       },
-      "dateOfBirth": "2003-02-20",
-      "weight": 52,
-      "height": 1.63
+      "dateOfBirth": "1990-04-18",
+      "weight": 56,
+      "height": 1.68
     },
     {
-      "id": "paula-blasi",
-      "slug": "paula-blasi",
-      "name": "BLASI Paula",
-      "team": "UAE Team ADQ",
-      "ranking": 38,
-      "points": 646,
-      "nationality": "Spain",
-      "nationalityCode": "SP",
+      "id": "cedrine-kerbaol",
+      "slug": "cedrine-kerbaol",
+      "name": "KERBAOL Cédrine",
+      "team": "Team SD Worx - Protime",
+      "ranking": 20,
+      "points": 956,
+      "nationality": "France",
+      "nationalityCode": "FR",
       "specialties": [
         "climber",
         "puncheur"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/paula-blasi",
+      "pcsUrl": "https://www.procyclingstats.com/rider/cedrine-kerbaol",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:11.738Z",
+        "races": [
+          {
+            "raceName": "Setmana Ciclista Volta Femenina de la Comunitat Valenciana",
+            "raceSlug": "setmana-ciclista-valenciana",
+            "raceDate": "2027-02-11",
+            "raceClass": "2.Pro"
+          },
+          {
+            "raceName": "Strade Bianche Donne",
+            "raceSlug": "strade-bianche-donne",
+            "raceDate": "2027-03-06",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Ronde van Vlaanderen",
+            "raceSlug": "ronde-van-vlaanderen-we",
+            "raceDate": "2027-04-04",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "De Brabantse Pijl - La Flèche Brabançonne",
+            "raceSlug": "brabantse-pijl-we",
+            "raceDate": "2027-04-16",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Amstel Gold Race Ladies Edition",
+            "raceSlug": "amstel-gold-race-we",
+            "raceDate": "2027-04-18",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "La Flèche Wallonne Femmes",
+            "raceSlug": "la-fleche-wallonne-feminine",
+            "raceDate": "2027-04-21",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Liège-Bastogne-Liège Femmes",
+            "raceSlug": "liege-bastogne-liege-femmes",
+            "raceDate": "2027-04-25",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "Tour de France Femmes",
+            "raceSlug": "tour-de-france-femmes",
+            "raceDate": "2027-07-30",
+            "raceClass": "2.WWT"
+          }
+        ]
+      },
+      "dateOfBirth": "2001-05-15",
+      "weight": 57,
+      "height": 1.66
+    },
+    {
+      "id": "kim-le-court-pienaar",
+      "slug": "kim-le-court-pienaar",
+      "name": "LE COURT-PIENAAR Kim",
+      "team": "AG Insurance - Soudal Team",
+      "ranking": 21,
+      "points": 932,
+      "nationality": "Mauritius",
+      "nationalityCode": "MU",
+      "specialties": [
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/kim-le-court-pienaar",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:42.377Z",
         "races": []
       },
-      "dateOfBirth": "2003-02-19",
-      "weight": 57,
-      "height": 1.71
+      "dateOfBirth": "1996-03-23"
+    },
+    {
+      "id": "liane-lippert",
+      "slug": "liane-lippert",
+      "name": "LIPPERT Liane",
+      "team": "Movistar Team",
+      "ranking": 22,
+      "points": 905,
+      "nationality": "Germany",
+      "nationalityCode": "GE",
+      "specialties": [
+        "classics",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/liane-lippert",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:43.755Z",
+        "races": []
+      },
+      "dateOfBirth": "1998-01-13",
+      "weight": 56,
+      "height": 1.68
     },
     {
       "id": "eleonora-camilla-gasparrini",
       "slug": "eleonora-camilla-gasparrini",
       "name": "GASPARRINI Eleonora Camilla",
-      "team": "UAE Team ADQ",
-      "ranking": 39,
-      "points": 642,
+      "team": "UAE Team L'IMAD",
+      "ranking": 23,
+      "points": 858,
       "nationality": "Italy",
       "nationalityCode": "IT",
       "specialties": [
@@ -835,168 +916,146 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/eleonora-camilla-gasparrini",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:47.102Z",
         "races": []
       },
       "dateOfBirth": "2002-03-25",
       "height": 1.66
     },
     {
-      "id": "barbara-malcotti",
-      "slug": "barbara-malcotti",
-      "name": "MALCOTTI Barbara",
-      "team": "Human Powered Health",
-      "ranking": 40,
-      "points": 619,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
+      "id": "femke-de-vries",
+      "slug": "femke-de-vries",
+      "name": "DE VRIES Femke",
+      "team": "Rabobank | Lease a Bike Women's Pro Cycling Team",
+      "ranking": 24,
+      "points": 853,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/femke-de-vries",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:47.714Z",
+        "races": []
+      },
+      "dateOfBirth": "1994-04-16"
+    },
+    {
+      "id": "zoe-backstedt",
+      "slug": "zoe-backstedt",
+      "name": "BÄCKSTEDT Zoe",
+      "team": "CANYON//SRAM Scalable Capital",
+      "ranking": 25,
+      "points": 849,
+      "nationality": "Great Britain",
+      "nationalityCode": "GR",
+      "specialties": [
+        "time-trialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/zoe-backstedt",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:02.906Z",
+        "races": [
+          {
+            "raceName": "UCI World Cup Zonhoven",
+            "raceSlug": "cyclocross-zonhoven-we",
+            "raceDate": "2027-01-03",
+            "raceClass": "CDM"
+          },
+          {
+            "raceName": "UCI World Cup Benidorm",
+            "raceSlug": "cyclocross-benidorm-we",
+            "raceDate": "2027-01-17",
+            "raceClass": "CDM"
+          },
+          {
+            "raceName": "UCI World Cup Hamme",
+            "raceSlug": "flandriencross-we",
+            "raceDate": "2027-01-23",
+            "raceClass": "CDM"
+          },
+          {
+            "raceName": "UCI World Cup Hoogerheide",
+            "raceSlug": "gp-adrie-van-der-poel-we",
+            "raceDate": "2027-01-24",
+            "raceClass": "CDM"
+          }
+        ]
+      },
+      "dateOfBirth": "2004-09-24",
+      "height": 1.73
+    },
+    {
+      "id": "antonia-niedermaier-bunte",
+      "slug": "antonia-niedermaier-bunte",
+      "name": "NIEDERMAIER-BUNTE Antonia",
+      "team": "CANYON//SRAM Scalable Capital",
+      "ranking": 26,
+      "points": 836,
+      "nationality": "Germany",
+      "nationalityCode": "GE",
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/antonia-niedermaier-bunte",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:45.847Z",
+        "races": []
+      },
+      "dateOfBirth": "2003-02-20",
+      "weight": 52,
+      "height": 1.63
+    },
+    {
+      "id": "celia-gery",
+      "slug": "celia-gery",
+      "name": "GERY Célia",
+      "team": "TotalEnergies - FDJ United",
+      "ranking": 27,
+      "points": 812,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/celia-gery",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:47.853Z",
+        "races": []
+      },
+      "dateOfBirth": "2006-01-04"
+    },
+    {
+      "id": "usoa-ostolaza",
+      "slug": "usoa-ostolaza",
+      "name": "OSTOLAZA Usoa",
+      "team": "Uno-X Mobility",
+      "ranking": 28,
+      "points": 796,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
       "specialties": [
         "climber",
         "puncheur"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/barbara-malcotti",
+      "pcsUrl": "https://www.procyclingstats.com/rider/usoa-ostolaza",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:49.147Z",
         "races": []
       },
-      "dateOfBirth": "2000-02-19",
-      "weight": 52
-    },
-    {
-      "id": "caroline-andersson",
-      "slug": "caroline-andersson",
-      "name": "ANDERSSON Caroline",
-      "team": "Liv AlUla Jayco",
-      "ranking": 41,
-      "points": 614,
-      "nationality": "Sweden",
-      "nationalityCode": "SE",
-      "specialties": [
-        "sprinter",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/caroline-andersson",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2001-07-29"
-    },
-    {
-      "id": "amanda-spratt",
-      "slug": "amanda-spratt",
-      "name": "SPRATT Amanda",
-      "team": "Lidl - Trek",
-      "ranking": 42,
-      "points": 603,
-      "nationality": "Australia",
-      "nationalityCode": "AU",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/amanda-spratt",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1987-09-17",
-      "weight": 55,
-      "height": 1.61
-    },
-    {
-      "id": "silvia-persico",
-      "slug": "silvia-persico",
-      "name": "PERSICO Silvia",
-      "team": "UAE Team ADQ",
-      "ranking": 43,
-      "points": 603,
-      "nationality": "Italy",
-      "nationalityCode": "IT",
-      "specialties": [
-        "all-rounder",
-        "cyclocross"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/silvia-persico",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1997-07-25",
-      "weight": 53,
-      "height": 1.64
-    },
-    {
-      "id": "susanne-andersen",
-      "slug": "susanne-andersen",
-      "name": "ANDERSEN Susanne",
-      "team": "Uno-X Mobility",
-      "ranking": 44,
-      "points": 587,
-      "nationality": "Norway",
-      "nationalityCode": "NO",
-      "specialties": [
-        "sprinter",
-        "one-day"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/susanne-andersen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1998-07-23",
-      "weight": 55,
-      "height": 1.64
-    },
-    {
-      "id": "ellen-van-dijk",
-      "slug": "ellen-van-dijk",
-      "name": "VAN DIJK Ellen",
-      "team": "Retired",
-      "ranking": 45,
-      "points": 582,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
-      "specialties": [
-        "time-trialist",
-        "classics"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/ellen-van-dijk",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "1987-02-11",
-      "weight": 71,
-      "height": 1.82
-    },
-    {
-      "id": "magdeleine-vallieres",
-      "slug": "magdeleine-vallieres",
-      "name": "VALLIERES Magdeleine",
-      "team": "EF Education-Oatly",
-      "ranking": 46,
-      "points": 572,
-      "nationality": "Canada",
-      "nationalityCode": "CA",
-      "specialties": [
-        "climber",
-        "gc-contender"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/magdeleine-vallieres",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      },
-      "dateOfBirth": "2001-08-10"
+      "dateOfBirth": "1998-02-25"
     },
     {
       "id": "nienke-veenhoven",
       "slug": "nienke-veenhoven",
       "name": "VEENHOVEN Nienke",
-      "team": "Team Visma | Lease a Bike",
-      "ranking": 47,
-      "points": 572,
+      "team": "Rabobank | Lease a Bike Women's Pro Cycling Team",
+      "ranking": 29,
+      "points": 792,
       "nationality": "Netherlands",
       "nationalityCode": "NE",
       "specialties": [
@@ -1005,40 +1064,180 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/nienke-veenhoven",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:49.533Z",
         "races": []
       },
       "dateOfBirth": "2004-03-20"
     },
     {
-      "id": "chloe-dygert",
-      "slug": "chloe-dygert",
-      "name": "DYGERT Chloé",
-      "team": "CANYON//SRAM zondacrypto",
-      "ranking": 48,
-      "points": 563,
-      "nationality": "United States",
-      "nationalityCode": "US",
-      "specialties": [
-        "time-trialist",
-        "track"
-      ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/chloe-dygert",
+      "id": "lauren-dickson",
+      "slug": "lauren-dickson",
+      "name": "DICKSON Lauren",
+      "team": "TotalEnergies - FDJ United",
+      "ranking": 30,
+      "points": 780,
+      "nationality": "Great Britain",
+      "nationalityCode": "GR",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/lauren-dickson",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:52.843Z",
         "races": []
       },
-      "dateOfBirth": "1997-01-01",
-      "weight": 66,
-      "height": 1.76
+      "dateOfBirth": "2000-04-26"
+    },
+    {
+      "id": "chiara-consonni",
+      "slug": "chiara-consonni",
+      "name": "CONSONNI Chiara",
+      "team": "CANYON//SRAM Scalable Capital",
+      "ranking": 31,
+      "points": 749,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "specialties": [
+        "sprinter",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/chiara-consonni",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:50.719Z",
+        "races": []
+      },
+      "dateOfBirth": "1999-06-24",
+      "weight": 59,
+      "height": 1.65
+    },
+    {
+      "id": "yara-kastelijn",
+      "slug": "yara-kastelijn",
+      "name": "KASTELIJN Yara",
+      "team": "Human Powered Health",
+      "ranking": 32,
+      "points": 695,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "specialties": [
+        "cyclocross",
+        "classics"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/yara-kastelijn",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:51.613Z",
+        "races": []
+      },
+      "dateOfBirth": "1997-08-09",
+      "weight": 52,
+      "height": 1.64
+    },
+    {
+      "id": "shari-bossuyt",
+      "slug": "shari-bossuyt",
+      "name": "BOSSUYT Shari",
+      "team": "AG Insurance - Soudal Team",
+      "ranking": 33,
+      "points": 681,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "specialties": [
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/shari-bossuyt",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:56.952Z",
+        "races": []
+      },
+      "dateOfBirth": "2000-09-05"
+    },
+    {
+      "id": "maeva-squiban",
+      "slug": "maeva-squiban",
+      "name": "SQUIBAN Maeva",
+      "team": "UAE Team L'IMAD",
+      "ranking": 34,
+      "points": 666,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "specialties": [
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/maeva-squiban",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:53.515Z",
+        "races": []
+      },
+      "dateOfBirth": "2002-03-19",
+      "height": 1.66
+    },
+    {
+      "id": "monica-trinca-colonel",
+      "slug": "monica-trinca-colonel",
+      "name": "TRINCA COLONEL Monica",
+      "team": "Team Jayco GreenEDGE",
+      "ranking": 35,
+      "points": 648,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "specialties": [
+        "climber",
+        "puncheur"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/monica-trinca-colonel",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:57.601Z",
+        "races": []
+      },
+      "dateOfBirth": "1999-05-21"
+    },
+    {
+      "id": "niamh-fisher-black",
+      "slug": "niamh-fisher-black",
+      "name": "FISHER-BLACK Niamh",
+      "team": "Lidl - Trek",
+      "ranking": 36,
+      "points": 648,
+      "nationality": "New Zealand",
+      "nationalityCode": "NZ",
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/niamh-fisher-black",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:26.973Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under",
+            "raceSlug": "santos-women-s-tour",
+            "raceDate": "2027-01-22",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "UAE Tour Women",
+            "raceSlug": "uae-tour-women",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.WWT"
+          }
+        ]
+      },
+      "dateOfBirth": "2000-08-12",
+      "height": 1.6
     },
     {
       "id": "evita-muzic",
       "slug": "evita-muzic",
       "name": "MUZIC Évita",
-      "team": "FDJ United - SUEZ",
-      "ranking": 49,
-      "points": 563,
+      "team": "TotalEnergies - FDJ United",
+      "ranking": 37,
+      "points": 632,
       "nationality": "France",
       "nationalityCode": "FR",
       "specialties": [
@@ -1047,31 +1246,330 @@
       ],
       "pcsUrl": "https://www.procyclingstats.com/rider/evita-muzic",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:55.297Z",
         "races": []
       },
       "dateOfBirth": "1999-05-26",
       "height": 1.7
     },
     {
-      "id": "eline-jansen",
-      "slug": "eline-jansen",
-      "name": "JANSEN Eline",
-      "team": "VolkerWessels Cycling Team",
-      "ranking": 50,
-      "points": 563,
-      "nationality": "Netherlands",
-      "nationalityCode": "NE",
+      "id": "fleur-moors",
+      "slug": "fleur-moors",
+      "name": "MOORS Fleur",
+      "team": "Lidl - Trek",
+      "ranking": 38,
+      "points": 625,
+      "nationality": "Belgium",
+      "nationalityCode": "BE",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/fleur-moors",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:58.198Z",
+        "races": []
+      },
+      "dateOfBirth": "2005-10-11"
+    },
+    {
+      "id": "maggie-coleslyster",
+      "slug": "maggie-coleslyster",
+      "name": "COLES-LYSTER Maggie",
+      "team": "Human Powered Health",
+      "ranking": 39,
+      "points": 595,
+      "nationality": "Canada",
+      "nationalityCode": "CA",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/maggie-coleslyster",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:58.943Z",
+        "races": []
+      },
+      "dateOfBirth": "1999-02-12",
+      "weight": 61,
+      "height": 1.65
+    },
+    {
+      "id": "cat-ferguson",
+      "slug": "cat-ferguson",
+      "name": "FERGUSON Cat",
+      "team": "Movistar Team",
+      "ranking": 40,
+      "points": 560,
+      "nationality": "Great Britain",
+      "nationalityCode": "GR",
+      "specialties": [
+        "climber",
+        "time-trialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/cat-ferguson",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:23:59.699Z",
+        "races": []
+      },
+      "dateOfBirth": "2006-04-27",
+      "weight": 55,
+      "height": 1.66
+    },
+    {
+      "id": "magdeleine-vallieres",
+      "slug": "magdeleine-vallieres",
+      "name": "VALLIERES Magdeleine",
+      "team": "EF Education-Oatly",
+      "ranking": 41,
+      "points": 554,
+      "nationality": "Canada",
+      "nationalityCode": "CA",
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/magdeleine-vallieres",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:03.749Z",
+        "races": []
+      },
+      "dateOfBirth": "2001-08-10"
+    },
+    {
+      "id": "letizia-borghesi",
+      "slug": "letizia-borghesi",
+      "name": "BORGHESI Letizia",
+      "team": "AG Insurance - Soudal Team",
+      "ranking": 42,
+      "points": 554,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "specialties": [
+        "puncheur",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/letizia-borghesi",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:04.959Z",
+        "races": [
+          {
+            "raceName": "X2O Badkamers Trofee - GP Sven Nys",
+            "raceSlug": "x2o-badkamers-trofee-gp-sven-nys",
+            "raceDate": "2027-01-01",
+            "raceClass": "C1"
+          },
+          {
+            "raceName": "Telenet Superprestige - Cyclocross Gullegem",
+            "raceSlug": "telenet-superprestige-cyclocross-gullegem",
+            "raceDate": "2027-01-02",
+            "raceClass": "C1"
+          },
+          {
+            "raceName": "National Championships Italy",
+            "raceSlug": "italian-national-championships",
+            "raceDate": "2027-01-10",
+            "raceClass": "NC"
+          }
+        ]
+      },
+      "dateOfBirth": "1998-10-16"
+    },
+    {
+      "id": "elise-chabbey",
+      "slug": "elise-chabbey",
+      "name": "CHABBEY Elise",
+      "team": "TotalEnergies - FDJ United",
+      "ranking": 43,
+      "points": 536,
+      "nationality": "Switzerland",
+      "nationalityCode": "SW",
       "specialties": [
         "climber",
         "puncheur"
       ],
-      "pcsUrl": "https://www.procyclingstats.com/rider/eline-jansen",
+      "pcsUrl": "https://www.procyclingstats.com/rider/elise-chabbey",
       "raceProgram": {
-        "status": "unannounced",
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:04.187Z",
         "races": []
       },
-      "dateOfBirth": "2002-03-08"
+      "dateOfBirth": "1993-04-24",
+      "weight": 52,
+      "height": 1.65
+    },
+    {
+      "id": "mireia-benito",
+      "slug": "mireia-benito",
+      "name": "BENITO Mireia",
+      "team": "Movistar Team",
+      "ranking": 44,
+      "points": 530,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mireia-benito",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:01.571Z",
+        "races": []
+      },
+      "dateOfBirth": "1996-12-30"
+    },
+    {
+      "id": "ally-wollaston",
+      "slug": "ally-wollaston",
+      "name": "WOLLASTON Ally",
+      "team": "Lidl - Trek",
+      "ranking": 45,
+      "points": 524,
+      "nationality": "New Zealand",
+      "nationalityCode": "NZ",
+      "specialties": [
+        "all-rounder",
+        "climber"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/ally-wollaston",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:03.668Z",
+        "races": []
+      },
+      "dateOfBirth": "2001-01-04"
+    },
+    {
+      "id": "mavi-garcia",
+      "slug": "mavi-garcia",
+      "name": "GARCÍA Mavi",
+      "team": "UAE Team L'IMAD",
+      "ranking": 46,
+      "points": 518,
+      "nationality": "Spain",
+      "nationalityCode": "SP",
+      "specialties": [
+        "climber",
+        "gc-contender"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/mavi-garcia",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:01:06.409Z",
+        "races": [
+          {
+            "raceName": "Santos Tour Down Under",
+            "raceSlug": "santos-women-s-tour",
+            "raceDate": "2027-01-22",
+            "raceClass": "2.WWT"
+          },
+          {
+            "raceName": "Surf Coast Classic - Women",
+            "raceSlug": "surf-coast-classic-we",
+            "raceDate": "2027-01-27",
+            "raceClass": "1.Pro"
+          },
+          {
+            "raceName": "Mapei Cadel Evans Great Ocean Road Race - Women",
+            "raceSlug": "cadel-evans-great-ocean-we",
+            "raceDate": "2027-01-30",
+            "raceClass": "1.WWT"
+          },
+          {
+            "raceName": "UAE Tour Women",
+            "raceSlug": "uae-tour-women",
+            "raceDate": "2027-02-03",
+            "raceClass": "2.WWT"
+          }
+        ]
+      },
+      "dateOfBirth": "1984-01-02",
+      "weight": 56,
+      "height": 1.73
+    },
+    {
+      "id": "clara-copponi",
+      "slug": "clara-copponi",
+      "name": "COPPONI Clara",
+      "team": "Lidl - Trek",
+      "ranking": 47,
+      "points": 516,
+      "nationality": "France",
+      "nationalityCode": "FR",
+      "specialties": [
+        "sprinter",
+        "one-day"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/clara-copponi",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:05.297Z",
+        "races": []
+      },
+      "dateOfBirth": "1999-01-12",
+      "weight": 55,
+      "height": 1.65
+    },
+    {
+      "id": "steffi-haberlin",
+      "slug": "steffi-haberlin",
+      "name": "HÄBERLIN Steffi",
+      "team": "CANYON//SRAM Scalable Capital",
+      "ranking": 48,
+      "points": 491,
+      "nationality": "Switzerland",
+      "nationalityCode": "SW",
+      "specialties": [],
+      "pcsUrl": "https://www.procyclingstats.com/rider/steffi-haberlin",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:05.787Z",
+        "races": []
+      },
+      "dateOfBirth": "1997-12-11",
+      "height": 1.64
+    },
+    {
+      "id": "silvia-persico",
+      "slug": "silvia-persico",
+      "name": "PERSICO Silvia",
+      "team": "UAE Team L'IMAD",
+      "ranking": 49,
+      "points": 489,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "specialties": [
+        "all-rounder",
+        "cyclocross"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/silvia-persico",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:06.947Z",
+        "races": []
+      },
+      "dateOfBirth": "1997-07-25",
+      "weight": 53,
+      "height": 1.64
+    },
+    {
+      "id": "lieke-nooijen",
+      "slug": "lieke-nooijen",
+      "name": "NOOIJEN Lieke",
+      "team": "Rabobank | Lease a Bike Women's Pro Cycling Team",
+      "ranking": 50,
+      "points": 488,
+      "nationality": "Netherlands",
+      "nationalityCode": "NE",
+      "specialties": [
+        "time-trialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/lieke-nooijen",
+      "raceProgram": {
+        "status": "not-announced",
+        "lastFetched": "2026-12-30T07:24:11.535Z",
+        "races": []
+      },
+      "dateOfBirth": "2001-07-20",
+      "height": 1.83
     }
   ]
 }

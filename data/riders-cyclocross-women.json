@@ -1,244 +1,314 @@
 {
-  "lastUpdated": "2026-12-30T06:15:08.177Z",
+  "lastUpdated": "2026-12-30T07:18:22.162Z",
   "riders": [
     {
       "id": "lucinda-brand-cx",
       "slug": "lucinda-brand",
       "name": "BRAND Lucinda",
-      "team": "Baloise Lions",
+      "team": "Baloise Verzekeringen - Het Poetsbureau Lions",
       "ranking": 1,
-      "points": 920,
+      "points": 2850,
       "nationality": "Netherlands",
       "nationalityCode": "NL",
       "dateOfBirth": "1989-07-02",
-      "weight": 58,
-      "height": 1.7,
-      "specialties": [
-        "cx-specialist",
-        "experienced",
-        "world-champion"
-      ],
-      "photoUrl": "riders/photos/lucinda-brand.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/lucinda-brand",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "puck-pieterse-cx",
-      "slug": "puck-pieterse",
-      "name": "PIETERSE Puck",
-      "team": "Alpecin-Deceuninck",
-      "ranking": 2,
-      "points": 880,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "2002-05-08",
-      "weight": 55,
+      "weight": 57,
       "height": 1.68,
       "specialties": [
         "cx-specialist",
-        "technical",
-        "young-talent"
+        "one-day",
+        "time-trialist"
       ],
-      "photoUrl": "riders/photos/puck-pieterse.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/puck-pieterse",
+      "pcsUrl": "https://www.procyclingstats.com/rider/lucinda-brand",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "fem-van-empel-cx",
-      "slug": "fem-van-empel",
-      "name": "VAN EMPEL Fem",
-      "team": "Visma-Lease a Bike",
-      "ranking": 3,
-      "points": 850,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "2002-11-12",
-      "weight": 56,
-      "height": 1.69,
-      "specialties": [
-        "cx-specialist",
-        "explosive",
-        "young-talent"
-      ],
-      "photoUrl": "riders/photos/fem-van-empel.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/fem-van-empel",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
       }
     },
     {
       "id": "ceylin-del-carmen-alvarado-cx",
       "slug": "ceylin-del-carmen-alvarado",
       "name": "ALVARADO Ceylin del Carmen",
-      "team": "Fenix-Deceuninck",
-      "ranking": 4,
-      "points": 780,
+      "team": "Fenix-Premier Tech",
+      "ranking": 2,
+      "points": 2301,
       "nationality": "Netherlands",
       "nationalityCode": "NL",
-      "dateOfBirth": "1998-01-15",
-      "weight": 57,
-      "height": 1.7,
+      "dateOfBirth": "1998-08-06",
+      "weight": 51,
+      "height": 1.63,
       "specialties": [
-        "cx-specialist",
-        "explosive",
-        "world-champion"
+        "cx-specialist"
       ],
-      "photoUrl": "riders/photos/ceylin-del-carmen-alvarado.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/ceylin-del-carmen-alvarado",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
       }
     },
     {
-      "id": "inge-van-der-heijden-cx",
-      "slug": "inge-van-der-heijden",
-      "name": "VAN DER HEIJDEN Inge",
-      "team": "Fenix-Deceuninck",
+      "id": "manon-bakker-cx",
+      "slug": "manon-bakker",
+      "name": "BAKKER Manon",
+      "team": "Independent",
+      "ranking": 3,
+      "points": 2072,
+      "nationality": "Netherlands",
+      "nationalityCode": "NL",
+      "dateOfBirth": "1999-07-15",
+      "height": 1.82,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/manon-bakker",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sara-casasola-cx",
+      "slug": "sara-casasola",
+      "name": "CASASOLA Sara",
+      "team": "Crelan - Corendon",
+      "ranking": 4,
+      "points": 1930,
+      "nationality": "Italy",
+      "nationalityCode": "IT",
+      "dateOfBirth": "1999-11-29",
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/sara-casasola",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "marie-schreiber-cx",
+      "slug": "marie-schreiber",
+      "name": "SCHREIBER Marie",
+      "team": "Team SD Worx - Protime",
       "ranking": 5,
-      "points": 720,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "1999-09-17",
-      "weight": 54,
-      "height": 1.66,
+      "points": 1623,
+      "nationality": "Luxembourg",
+      "nationalityCode": "LU",
+      "dateOfBirth": "2003-04-17",
+      "height": 1.75,
       "specialties": [
-        "cx-specialist",
-        "technical",
-        "consistent"
+        "cx-specialist"
       ],
-      "photoUrl": "riders/photos/inge-van-der-heijden.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/inge-van-der-heijden",
+      "pcsUrl": "https://www.procyclingstats.com/rider/marie-schreiber",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "aniek-van-alphen-cx",
-      "slug": "aniek-van-alphen",
-      "name": "VAN ALPHEN Aniek",
-      "team": "777",
-      "ranking": 6,
-      "points": 680,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "1999-01-11",
-      "weight": 56,
-      "height": 1.68,
-      "specialties": [
-        "cx-specialist",
-        "consistent",
-        "powerful"
-      ],
-      "photoUrl": "riders/photos/aniek-van-alphen.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/aniek-van-alphen",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
       }
     },
     {
       "id": "amandine-fouquenet-cx",
       "slug": "amandine-fouquenet",
       "name": "FOUQUENET Amandine",
-      "team": "Team FDJ-Suez",
-      "ranking": 7,
-      "points": 640,
+      "team": "Skylux - Altez Industriebouw",
+      "ranking": 6,
+      "points": 1539,
       "nationality": "France",
       "nationalityCode": "FR",
-      "dateOfBirth": "1994-08-06",
-      "weight": 55,
-      "height": 1.67,
+      "dateOfBirth": "2001-02-19",
+      "weight": 60,
+      "height": 1.66,
       "specialties": [
-        "cx-specialist",
-        "consistent",
-        "experienced"
+        "cx-specialist"
       ],
-      "photoUrl": "riders/photos/amandine-fouquenet.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/amandine-fouquenet",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inge-van-der-heijden-cx",
+      "slug": "inge-van-der-heijden",
+      "name": "VAN DER HEIJDEN Inge",
+      "team": "Crelan - Corendon",
+      "ranking": 7,
+      "points": 1464,
+      "nationality": "Netherlands",
+      "nationalityCode": "NL",
+      "dateOfBirth": "1999-08-12",
+      "weight": 50,
+      "height": 1.65,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/inge-van-der-heijden",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aniek-van-alphen-cx",
+      "slug": "aniek-van-alphen",
+      "name": "VAN ALPHEN Aniek",
+      "team": "777tv CX Team",
+      "ranking": 8,
+      "points": 1399,
+      "nationality": "Netherlands",
+      "nationalityCode": "NL",
+      "dateOfBirth": "1999-02-01",
+      "weight": 51,
+      "height": 1.68,
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/aniek-van-alphen",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kristyna-zemanova-cx",
+      "slug": "kristyna-zemanova",
+      "name": "ZEMANOVÁ Kristýna",
+      "team": "Crelan - Corendon",
+      "ranking": 9,
+      "points": 1297,
+      "nationality": "Czech Republic",
+      "nationalityCode": "CZ",
+      "dateOfBirth": "2003-10-27",
+      "specialties": [
+        "cx-specialist"
+      ],
+      "pcsUrl": "https://www.procyclingstats.com/rider/kristyna-zemanova",
+      "raceProgram": {
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          }
+        ]
       }
     },
     {
       "id": "zoe-backstedt-cx",
       "slug": "zoe-backstedt",
       "name": "BACKSTEDT Zoe",
-      "team": "Canyon-SRAM",
-      "ranking": 8,
-      "points": 600,
+      "team": "CANYON//SRAM Scalable Capital",
+      "ranking": 10,
+      "points": 1270,
       "nationality": "Great Britain",
       "nationalityCode": "GB",
-      "dateOfBirth": "2004-07-01",
-      "weight": 58,
-      "height": 1.72,
+      "dateOfBirth": "2004-09-24",
+      "height": 1.73,
       "specialties": [
         "cx-specialist",
-        "explosive",
-        "young-talent"
+        "time-trialist"
       ],
-      "photoUrl": "riders/photos/zoe-backstedt.jpg",
       "pcsUrl": "https://www.procyclingstats.com/rider/zoe-backstedt",
       "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "marion-norbert-riberolle-cx",
-      "slug": "marion-norbert-riberolle",
-      "name": "NORBERT-RIBEROLLE Marion",
-      "team": "AS De Fondettes",
-      "ranking": 9,
-      "points": 560,
-      "nationality": "France",
-      "nationalityCode": "FR",
-      "dateOfBirth": "2000-02-21",
-      "weight": 56,
-      "height": 1.68,
-      "specialties": [
-        "cx-specialist",
-        "technical",
-        "consistent"
-      ],
-      "photoUrl": "riders/photos/marion-norbert-riberolle.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/marion-norbert-riberolle",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
-      }
-    },
-    {
-      "id": "leonie-bentveld-cx",
-      "slug": "leonie-bentveld",
-      "name": "BENTVELD Leonie",
-      "team": "Fenix-Deceuninck",
-      "ranking": 10,
-      "points": 520,
-      "nationality": "Netherlands",
-      "nationalityCode": "NL",
-      "dateOfBirth": "2002-02-07",
-      "weight": 55,
-      "height": 1.67,
-      "specialties": [
-        "cx-specialist",
-        "technical",
-        "young-talent"
-      ],
-      "photoUrl": "riders/photos/leonie-bentveld.jpg",
-      "pcsUrl": "https://www.procyclingstats.com/rider/leonie-bentveld",
-      "raceProgram": {
-        "status": "unannounced",
-        "races": []
+        "status": "announced",
+        "lastFetched": "2026-12-30T06:00:00.000Z",
+        "races": [
+          {
+            "raceName": "UCI Cyclocross World Cup Zonhoven",
+            "raceSlug": "cx-world-cup-zonhoven-2027-women",
+            "raceDate": "2027-01-03",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Benidorm",
+            "raceSlug": "cx-world-cup-benidorm-2027-women",
+            "raceDate": "2027-01-17",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Hamme",
+            "raceSlug": "cx-world-cup-hamme-2027-women",
+            "raceDate": "2027-01-23",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Cup Hoogerheide",
+            "raceSlug": "cx-world-cup-hoogerheide-2027-women",
+            "raceDate": "2027-01-24",
+            "raceClass": "CX.WC"
+          },
+          {
+            "raceName": "UCI Cyclocross World Championships - Women Elite",
+            "raceSlug": "cx-world-championships-2027-women",
+            "raceDate": "2027-01-30",
+            "raceClass": "CX.WCh"
+          }
+        ]
       }
     }
   ]
