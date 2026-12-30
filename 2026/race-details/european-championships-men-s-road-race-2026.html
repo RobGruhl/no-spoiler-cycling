@@ -115,8 +115,18 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
+.fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
 .fav .sub{grid-column:1/-1;padding:10px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid var(--rule-soft);border-top:1px solid var(--rule)}
 .sl .sub{grid-column:1/-1;padding:10px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-top:1px solid var(--rule)}
 .sl .riderx.outsider::before{content:"✦  ";color:var(--signal);font-weight:600}
@@ -138,6 +148,10 @@
 .ed-notes .en-kind{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .ed-notes .en-text{font-family:var(--font-sans);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
 .prose{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink-2);margin:10px 0;max-width:72ch}
+.status-detail .sd-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:20px 0 4px}
+.status-detail .prose{max-width:74ch}
+.status-detail .sd-sources{font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-top:18px;line-height:1.7}
+.status-detail .sd-sources a{color:var(--ink-2);border-bottom:1px solid var(--rule-soft)}
 .cxl-banner{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding:16px 18px;border:2px solid var(--uci-red);background:rgba(200,16,46,.06)}
 .cxl-banner .cxl-mark{font-family:var(--font-mono);font-weight:700;font-size:22px;color:var(--uci-red);line-height:1}
 .cxl-banner .cxl-text{font-family:var(--font-sans);font-size:14.5px;line-height:1.5;color:var(--ink)}
@@ -240,7 +254,7 @@
           <span>Sunday, October 4, 2026</span>
         </div>
         <h1>European Championships: Men&#39;s Road Race</h1>
-        <p class="sub">The first UEC Road European Championships held in Slovenia. The 196.3km elite men&#39;s race (2,571m of climbing) starts at Kongresni trg in central Ljubljana, with a 9km neutralised roll past the Triple Bridge to kilometre zero in Šentvid. The opening 86km run through Škofja Loka, Kranj, Kamnik and Komenda to Šenčur, then the race settles into five laps of a 22.1km finishing circuit near Strmol Castle. Each lap climbs Možjanca (2.1km at 10.2%, steepest in the final 200m), rolls on over Štefanja Gora rather than descending straight away, drops technically towards Krvavec, then races fast valley roads back to Šenčur.</p>
+        <p class="sub">UEC European Championships elite men&#39;s road race in Slovenia</p>
       </div>
       <aside>
         <div class="stat"><span class="k">Location</span><span class="v sm">Slovenia</span></div>
@@ -253,6 +267,7 @@
       </aside>
     </section>
 
+    
     
 
     <section class="section watch">
@@ -290,6 +305,12 @@
     
     <p class="prose" style="margin-top:10px;font-size:12px;letter-spacing:.04em">⚠️ Spoiler warning: live streams and broadcaster home pages may show current standings. Disable autoplay &amp; avoid sidebar recommendations on YouTube.</p>
   </section>
+
+    <section class="section">
+      <div class="eyebrow">§ 01 — The Course</div>
+      <h2>What the race looks like</h2>
+      <p class="prose">The first UEC Road European Championships held in Slovenia. The 196.3km elite men&#39;s race (2,571m of climbing) starts at Kongresni trg in central Ljubljana, with a 9km neutralised roll past the Triple Bridge to kilometre zero in Šentvid. The opening 86km run through Škofja Loka, Kranj, Kamnik and Komenda to Šenčur, then the race settles into five laps of a 22.1km finishing circuit near Strmol Castle. Each lap climbs Možjanca (2.1km at 10.2%, steepest in the final 200m), rolls on over Štefanja Gora rather than descending straight away, drops technically towards Krvavec, then races fast valley roads back to Šenčur.</p>
+    </section>
 
     <section class="section">
       <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
@@ -332,37 +353,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
-      <div class="no">№ 01 · TITLEFAVORITES</div>
-      <div class="nm">EVENEPOEL Remco</div>
-      <div class="tm">BEL / Red Bull - BORA - hansgrohe</div>
-      <div class="ft"><span>pre-race favourite; the European road title is the only majo</span></div>
-    </div><div class="card">
-      <div class="no">№ 02 · TITLEFAVORITES</div>
-      <div class="nm">ROGLIČ Primož</div>
-      <div class="tm">SLO / Red Bull - BORA - hansgrohe</div>
-      <div class="ft"><span>home leader with Pogačar absent; a steep, repeated climb lik</span></div>
-    </div><div class="card">
-      <div class="no">№ 03 · TITLEFAVORITES</div>
-      <div class="nm">CICCONE Giulio</div>
-      <div class="tm">ITA / Lidl - Trek</div>
-      <div class="ft"><span>strong on both long climbs and short steep ones, as he showe</span></div>
-    </div><div class="card">
-      <div class="no">№ 04 · TITLEFAVORITES</div>
-      <div class="nm">AYUSO Juan</div>
-      <div class="tm">ESP / Lidl - Trek</div>
-      <div class="ft"><span>leads Spain; Možjanca&#39;s gradients suit his climbing.</span></div>
-    </div><div class="card">
-      <div class="no">№ 05 · TITLEFAVORITES</div>
-      <div class="nm">GRÉGOIRE Romain</div>
-      <div class="tm">FRA / Groupama - FDJ United</div>
-      <div class="ft"><span>one of the peloton&#39;s best puncheurs and the French rider bes</span></div>
-    </div><div class="card">
-      <div class="no">№ 06 · TITLEFAVORITES</div>
-      <div class="nm">PEDERSEN Mads</div>
-      <div class="tm">DEN / Lidl - Trek</div>
-      <div class="ft"><span>2019 World Champion; the question is whether he can survive </span></div>
-    </div></div>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Title Favorites</div><div class="ft-v"><p class="ft-rider"><b>EVENEPOEL Remco</b> <span class="ft-team mono">BEL / Red Bull - BORA - hansgrohe</span> <span class="ft-note">— pre-race favourite; the European road title is the only major championship he has yet to win. Backed by one of the strongest teams in the race.</span></p><p class="ft-rider"><b>ROGLIČ Primož</b> <span class="ft-team mono">SLO / Red Bull - BORA - hansgrohe</span> <span class="ft-note">— home leader with Pogačar absent; a steep, repeated climb like Možjanca suits his punch.</span></p><p class="ft-rider"><b>CICCONE Giulio</b> <span class="ft-team mono">ITA / Lidl - Trek</span> <span class="ft-note">— strong on both long climbs and short steep ones, as he showed winning the 2025 Clásica San Sebastián; the timing of his effort over Možjanca will be key.</span></p><p class="ft-rider"><b>AYUSO Juan</b> <span class="ft-team mono">ESP / Lidl - Trek</span> <span class="ft-note">— leads Spain; Možjanca&#39;s gradients suit his climbing.</span></p><p class="ft-rider"><b>GRÉGOIRE Romain</b> <span class="ft-team mono">FRA / Groupama - FDJ United</span> <span class="ft-note">— one of the peloton&#39;s best puncheurs and the French rider best suited to making the difference on the steepest ramps.</span></p><p class="ft-rider"><b>PEDERSEN Mads</b> <span class="ft-team mono">DEN / Lidl - Trek</span> <span class="ft-note">— 2019 World Champion; the question is whether he can survive five ascents of a climb longer and steeper than his usual terrain.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Dark Horses</div><div class="ft-v"><p class="ft-rider"><b>OMRZEL Jakob</b> <span class="ft-team mono">SLO / Bahrain - Victorious</span> <span class="ft-note">— 20-year-old home climber with a fearsome uphill kick; Slovenia&#39;s second card behind Roglič.</span></p><p class="ft-rider"><b>VAN GILS Maxim</b> <span class="ft-team mono">BEL / Red Bull - BORA - hansgrohe</span> <span class="ft-note">— Belgian puncheur who gives Belgium a second card if the race is controlled for Evenepoel.</span></p><p class="ft-rider"><b>PELLIZZARI Giulio</b> <span class="ft-team mono">ITA / Red Bull - BORA - hansgrohe</span> <span class="ft-note">— young Italian climber; an alternative if Ciccone is marked.</span></p><p class="ft-rider"><b>VAUQUELIN Kévin</b> <span class="ft-team mono">FRA / Netcompany INEOS Cycling Team</span> <span class="ft-note">— one of several French riders capable of attacking from distance.</span></p><p class="ft-rider"><b>CHRISTEN Jan</b> <span class="ft-team mono">SUI / UAE Team Emirates - XRG</span> <span class="ft-note">— Swiss puncheur; leads Switzerland alongside Marc Hirschi.</span></p><p class="ft-rider"><b>HIRSCHI Marc</b> <span class="ft-team mono">SUI / Tudor Pro Cycling Team</span> <span class="ft-note">— former Worlds medallist with a proven record on short, steep climbs.</span></p></div></div></div>
     </section>
 
     
@@ -379,6 +370,11 @@
       
     </section>
     
+    <section class="section">
+      <div class="eyebrow">§ 07 — Viewing Notes</div>
+      <h2>When to tune in</h2>
+      <p class="prose">Five ascents of Možjanca shape the race — expect it to wear the field down lap by lap rather than produce one early decisive attack. The final lap matters most, but because the summit is followed by rolling roads, a technical descent and a fast 7km run-in past Strmol Castle, a move made on the climb still has to survive what comes after. Start 12:30 CEST in Ljubljana, expected finish around 17:10 CEST.</p>
+    </section>
     
   
     <footer class="foot">

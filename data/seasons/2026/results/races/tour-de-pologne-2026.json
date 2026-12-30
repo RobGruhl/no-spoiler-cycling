@@ -2,33 +2,99 @@
   "raceId": "tour-de-pologne-2026",
   "raceName": "Tour de Pologne",
   "raceDate": "2026-08-03",
-  "researchedAt": "2026-08-03T19:26:00Z",
-  "inProgress": true,
-  "tldr": "The 83rd Tour de Pologne opened in Gdynia with a 234km sprint stage into Koszalin, won by Jonathan Milan (Lidl-Trek) in a photo-finish over Paul Magnier. Milan takes the first yellow jersey into six more days of racing across Poland.",
+  "researchedAt": "2026-12-30T08:55:01Z",
+  "inProgress": false,
+  "tldr": "Marco Brenner won the 83rd Tour de Pologne on the last day, moving from fourth to first in the 12.5 km Wieliczka time trial to beat Finn Fisher-Black by ten seconds, with Iván Romeo third at sixteen. The yellow jersey had four owners in seven days: Jonathan Milan, who won all three opening sprints, then Bart Lemmen, Christian Scaroni and finally Brenner. A mass crash on stage 4 put pre-race favourite João Almeida out of the race.",
   "podium": [
-    { "position": 1, "riderId": "jonathan-milan", "name": "Jonathan Milan", "team": "Lidl - Trek", "gap": "race leader, GC in progress" },
-    { "position": 2, "riderId": "paul-magnier", "name": "Paul Magnier", "team": "Soudal Quick-Step", "gap": "s.t." },
-    { "position": 3, "name": "Noah Hobbs", "team": "EF Education - EasyPost", "gap": "s.t." }
+    { "position": 1, "name": "Marco Brenner", "team": "Tudor Pro Cycling Team", "gap": "winner, 24h 33m 49s" },
+    { "position": 2, "name": "Finn Fisher-Black", "team": "Red Bull - BORA - hansgrohe", "gap": "+0:10" },
+    { "position": 3, "name": "Iván Romeo", "team": "Movistar Team", "gap": "+0:16" }
   ],
   "narrative": {
-    "headline": "Milan seizes the yellow jersey on the opening day in Koszalin",
-    "openingMoves": "The 83rd Tour de Pologne began in Gdynia with its longest stage of the week, a 234km run down the Baltic coast and through Kashubia to Koszalin. A six-rider breakaway featuring home favourites Kamil Malecki and Radoslaw Fratczak built a lead of around two and a half minutes before the sprinters' teams began organising the chase.",
-    "raceUnfolds": "Malecki mopped up intermediate sprints and bonus seconds through his home region, including a pass through his home town of Bytow, and grabbed the most-combative jersey for his efforts. The breakaway was caught with around 17km to go, prompting an immediate solo counter from Dries De Bondt, who took the day's only KOM points atop Gora Chelmska before being swept up inside the final 6km.",
-    "decision": "Decathlon CMA CGM Team lifted the pace in the closing kilometres as the bunch came back together at speed, setting up a mass sprint finish in Koszalin.",
-    "finale": "Jonathan Milan timed his effort perfectly from around 300m out, holding off Paul Magnier at the line with Noah Hobbs third. The win gives Milan the yellow, points and combined leads heading into stage 2."
+    "headline": "Four leaders in seven days, and Brenner takes it in the last twelve kilometres",
+    "openingMoves": "The race ran north to south, starting in Gdynia with its longest stage, 234 km down the Baltic coast to Koszalin. Jonathan Milan won it in a photo finish over Paul Magnier, then beat Magnier again in a technical, tram-tracked finale in Szczecin, and completed a hat-trick in Zielona Góra ahead of Noah Hobbs. Three sprints, three wins, and an overall lead of 18 seconds over Magnier built entirely on finish-line bonuses. Home rider Kamil Małecki spent the opening stage in the break collecting bonus seconds through his own region.",
+    "raceUnfolds": "Stage 4 from Żagań to Karpacz was the first day for the climbers and it was reshaped by a crash. About 42 km from the finish, near Sobieszów, some twenty riders came down, among them João Almeida and most of his UAE team. The race was neutralised for medical treatment and the route shortened by around 15 km. When racing resumed, Team Visma | Lease a Bike took control of the finale and Bart Lemmen attacked alone with just under 5 km to go, holding off a fast-closing Christian Scaroni on the Orlinek climb for his first professional win and the yellow jersey, six seconds ahead of the Italian. Milan, as expected, dropped out of the overall picture. Almeida finished about sixteen minutes down and did not start the next morning.\n\nStage 5 ended on the wall at Kocierz Resort, a little over a kilometre at 11.5 percent with ramps near 20. Jan Christen attacked 2.1 km out, was passed by Marco Brenner on the false flat when he eased too early, and came back past him on the last ramp for his first WorldTour win. Lemmen kept yellow by the same six seconds, with Brenner now third at 15.",
+    "decision": "The queen stage around Bukowina Tatrzańska changed the lead again. Santiago Buitrago attacked on the penultimate ascent of the Bukovina Wall, Louis Barré bridged to him, then dropped him on the final ascent and rode the last 13 km alone to his first professional win. Ten seconds back, Scaroni won the sprint for second ahead of Brenner, and the bonus was enough to lift him past Lemmen into yellow. Going into the closing time trial the top five were covered by 23 seconds: Scaroni, Barré at 3, Lemmen at 5, Brenner at 11 and Christen at 23.",
+    "finale": "The 12.5 km time trial around the Wieliczka salt mine started uphill and finished fast. Stefan Küng won it in 14:25, four seconds ahead of Finn Fisher-Black and Callum Thornley, his first win since returning from a broken femur suffered in February. His teammate Brenner was seventh, eleven seconds back, and that was better than every rider ahead of him on the overall. Barré and Lemmen both lost time to him, Scaroni lost 47 seconds to Küng and fell from first to seventh, and Fisher-Black and Romeo rode themselves onto the podium from sixth and tenth. Brenner won the race by ten seconds."
   },
   "decisiveMoments": [
-    { "kmFromFinish": 17, "location": "Approach to Koszalin (Stage 1)", "headline": "Breakaway caught", "description": "The day-long six-rider move was reeled in with roughly 17km to go, setting up the finale." },
-    { "kmFromFinish": 6, "location": "Gora Chelmska (Stage 1)", "headline": "De Bondt's late solo", "description": "Dries De Bondt countered immediately after the catch and soloed to the stage's only KOM points before being caught again inside the final 6km." },
-    { "kmFromFinish": 0.3, "location": "Koszalin finish (Stage 1)", "headline": "Milan out-sprints Magnier", "description": "Jonathan Milan launched from 300m out and held off Paul Magnier for the stage win and the first yellow jersey of the race." }
+    { "kmFromFinish": null, "location": "Koszalin, Szczecin, Zielona Góra (Stages 1–3)", "headline": "Milan's hat-trick", "description": "Jonathan Milan won all three opening sprints, twice ahead of Paul Magnier and once ahead of Noah Hobbs, and carried an 18-second lead into the hills on finish bonuses alone." },
+    { "kmFromFinish": 42, "location": "Near Sobieszów (Stage 4)", "headline": "Mass crash, race neutralised", "description": "Around twenty riders went down, including João Almeida and most of UAE Team Emirates - XRG. The stage was neutralised for medical treatment and shortened by about 15 km. Almeida lost roughly sixteen minutes and withdrew before stage 5." },
+    { "kmFromFinish": 5, "location": "Karpacz, Orlinek (Stage 4)", "headline": "Lemmen's first pro win", "description": "Bart Lemmen attacked alone with just under 5 km left and held off Christian Scaroni on the finishing climb to take the stage and the race lead by six seconds." },
+    { "kmFromFinish": 2, "location": "Kocierz Resort (Stage 5)", "headline": "Christen attacks, is passed, and comes back", "description": "Jan Christen went clear 2.1 km from the summit, was overtaken by Marco Brenner when he eased on the false flat, and retook him on the final ramp for his first WorldTour victory. Brenner moved up to third overall." },
+    { "kmFromFinish": 13, "location": "Bukovina Wall (Stage 6)", "headline": "Barré solos, Scaroni takes yellow on bonuses", "description": "Louis Barré dropped Santiago Buitrago on the last ascent of the wall and rode 13 km alone to the win. Scaroni's sprint for second, ten seconds behind, earned the bonus that moved him three seconds clear of Barré at the top of the standings." },
+    { "kmFromFinish": null, "location": "Wieliczka ITT (Stage 7)", "headline": "Brenner goes from fourth to first", "description": "Seventh in the 12.5 km time trial, eleven seconds behind stage winner and teammate Stefan Küng, Marco Brenner overturned an eleven-second deficit to win the race by ten seconds. Overnight leader Scaroni dropped to seventh." }
   ],
   "teamStories": [
     {
-      "team": "Lidl - Trek",
-      "verdict": "Stage 1 win + yellow jersey",
+      "team": "Tudor Pro Cycling Team",
+      "verdict": "Overall and the final stage",
       "verdictClass": "win",
-      "narrative": "Lidl-Trek controlled the front of the race for much of the 234km opening stage, reeling in the breakaway and delivering Jonathan Milan into position for the sprint. He timed his effort perfectly to win in Koszalin and take the race's first yellow jersey.",
+      "narrative": "A double on the last day. Stefan Küng won the Wieliczka time trial, his first victory for the team and his first since breaking his femur at Omloop Nieuwsblad in February, and Marco Brenner took the overall with the seventh-best time. Brenner said afterwards that the stage 4 crash had left him unsure how his race would go; he finished second at Kocierz Resort the next day and third on the queen stage, and never sat lower than fourth once the race reached the hills. He also took the points classification from Jonathan Milan on the final day.",
+      "riderIds": []
+    },
+    {
+      "team": "Lidl - Trek",
+      "verdict": "Three stages, three days in yellow",
+      "verdictClass": "win",
+      "narrative": "Lidl-Trek controlled the first three stages and Jonathan Milan finished all three off, in Koszalin, Szczecin and Zielona Góra. He led the race until the road went uphill on stage 4 and held the points jersey until the final time trial, when Brenner overtook him. Matteo Sobrero finished eighth overall.",
       "riderIds": ["jonathan-milan"]
+    },
+    {
+      "team": "Team Visma | Lease a Bike",
+      "verdict": "Two stages, two days in yellow",
+      "verdictClass": "win",
+      "narrative": "The strongest team in the hills. Bart Lemmen, who had been in the break on the opening stage, won in Karpacz and led the race for two days; Louis Barré was third at Kocierz Resort and then won the queen stage alone. Both took their first professional victories here. They started the time trial second and third overall and finished it fourth and fifth, three and four seconds off the podium, with the teams classification as consolation.",
+      "riderIds": []
+    },
+    {
+      "team": "XDS Astana Team",
+      "verdict": "Yellow lost on the last day",
+      "verdictClass": "loss",
+      "narrative": "Christian Scaroni was second in Karpacz and second on the queen stage, took the lead on bonus seconds with one day to go, and then lost 47 seconds in a 12.5 km time trial to finish seventh. The sprinters were close too: Matteo Malucelli was third in Szczecin and Alessandro Romele third in Zielona Góra. A week of podium places without a win.",
+      "riderIds": ["christian-scaroni"]
+    },
+    {
+      "team": "UAE Team Emirates - XRG",
+      "verdict": "Leader lost, stage salvaged",
+      "verdictClass": "neutral",
+      "narrative": "The team came for the overall with João Almeida and lost him to the stage 4 crash, which brought down most of the squad; Almeida, Benoît Cosnefroy and Sebastian Molano all failed to start stage 5. That same afternoon Jan Christen won at Kocierz Resort, his first WorldTour victory, and he rode on to sixth overall, 22 seconds behind the winner.",
+      "riderIds": ["joao-almeida", "jan-christen"]
+    },
+    {
+      "team": "Red Bull - BORA - hansgrohe",
+      "verdict": "Second overall via the time trial",
+      "verdictClass": "win",
+      "narrative": "Finn Fisher-Black and Callum Thornley finished second and third in the closing time trial, four seconds behind Küng. For Fisher-Black, who had been active in the finale of the queen stage, it meant a jump from sixth to second overall.",
+      "riderIds": []
+    },
+    {
+      "team": "Movistar Team",
+      "verdict": "Romeo up seven places to third",
+      "verdictClass": "win",
+      "narrative": "Iván Romeo was tenth overall on the morning of the final stage. Fourth in the time trial, five seconds off the win, put him on the podium, sixteen seconds behind Brenner.",
+      "riderIds": []
+    },
+    {
+      "team": "Soudal Quick-Step",
+      "verdict": "Magnier twice second",
+      "verdictClass": "neutral",
+      "narrative": "Paul Magnier was the closest challenger to Milan in the sprints, second in Koszalin by a photo and second again in Szczecin, and sat second overall after three stages. He was in the break on stage 5 once the race had left the sprinters behind.",
+      "riderIds": ["paul-magnier"]
+    },
+    {
+      "team": "EF Education - EasyPost",
+      "verdict": "Hobbs on two sprint podiums",
+      "verdictClass": "neutral",
+      "narrative": "Noah Hobbs was third on the opening stage and second in Zielona Góra, the nearest anyone but Magnier came to Milan in the first three days, and he was third overall before the hills.",
+      "riderIds": []
+    },
+    {
+      "team": "Pinarello-Q36.5 Pro Cycling Team",
+      "verdict": "Mountains jersey for Calzoni",
+      "verdictClass": "win",
+      "narrative": "Walter Calzoni was the most active rider in the nine-man break on the queen stage and took the mountains jersey from Dries De Bondt, who had held it since the opening day.",
+      "riderIds": []
     }
   ],
   "riderPerformances": [
@@ -36,25 +102,97 @@
       "riderId": "jonathan-milan",
       "name": "Jonathan Milan",
       "team": "Lidl - Trek",
-      "role": "leader",
-      "position": 1,
-      "gap": "—",
-      "narrative": "Milan's team spent the long opening stage controlling the gap to the break, and he rewarded the effort by winning the sprint into Koszalin, taking his first Tour de Pologne stage win along with the yellow, points and combined jerseys.",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Won every sprint the race offered. He took the 234 km opening stage in Koszalin in a photo finish over Paul Magnier, beat him again by two bike lengths through the tram tracks of Szczecin, and held off Noah Hobbs in Zielona Góra for three wins in three days. He led the race by 18 seconds going into stage 4, lost the jersey on the first climbs as expected, and kept the points classification until Marco Brenner passed him on the final day.",
       "keyMoments": [
-        { "km": 234, "what": "Won the stage 1 bunch sprint in Koszalin to take the race lead" }
+        { "km": null, "what": "Stage 1: won the Koszalin sprint in a photo finish, first yellow jersey" },
+        { "km": null, "what": "Stage 2: second straight win, in Szczecin" },
+        { "km": null, "what": "Stage 3: hat-trick in Zielona Góra, overall lead out to 18 seconds" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "paul-magnier",
+      "name": "Paul Magnier",
+      "team": "Soudal Quick-Step",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Second to Milan on each of the first two stages, the first by a photo, and second overall after three days. With the sprints done he went into the seven-rider break on the road to Kocierz Resort on stage 5.",
+      "keyMoments": [
+        { "km": null, "what": "Stages 1 and 2: second behind Milan in both sprints" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "christian-scaroni",
+      "name": "Christian Scaroni",
+      "team": "XDS Astana Team",
+      "role": "leader",
+      "position": 7,
+      "gap": "+0:25",
+      "narrative": "The most consistent rider of the hilly stages and the one who lost the most on the last day. He nearly caught Bart Lemmen on the Orlinek climb to finish second on stage 4, stayed six seconds behind him through Kocierz Resort, and took the yellow jersey on the queen stage when his sprint for second earned the bonus he needed. He started the time trial three seconds ahead of Louis Barré, finished it 49th, 47 seconds behind Stefan Küng, and dropped to seventh overall.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 4: second in Karpacz, six seconds off the race lead" },
+        { "km": null, "what": "Stage 6: second on the queen stage, took the yellow jersey on bonus seconds" },
+        { "km": null, "what": "Stage 7: 49th in the time trial, fell from first to seventh overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "jan-christen",
+      "name": "Jan Christen",
+      "team": "UAE Team Emirates - XRG",
+      "role": "leader",
+      "position": 6,
+      "gap": "+0:22",
+      "narrative": "Became his team's leader overnight when João Almeida withdrew, and won that same day. He attacked 2.1 km from the top at Kocierz Resort, let Marco Brenner past when he eased up too soon, and found one more effort on the final ramp for his first WorldTour victory. He lost a few seconds on the queen stage, rode a solid time trial for 16th, and finished sixth overall.",
+      "keyMoments": [
+        { "km": 2, "what": "Stage 5: attacked 2.1 km out and won at Kocierz Resort" },
+        { "km": null, "what": "Stage 7: 16th in the time trial, sixth overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "joao-almeida",
+      "name": "João Almeida",
+      "team": "UAE Team Emirates - XRG",
+      "role": "leader",
+      "position": "DNF",
+      "gap": "DNS stage 5",
+      "narrative": "The pre-race favourite's Tour de Pologne ended in the stage 4 mass crash. He came down with most of his team about 42 km from the finish, cut his leg, remounted after the neutralisation and reached Karpacz roughly sixteen minutes behind. He did not start stage 5.",
+      "keyMoments": [
+        { "km": 42, "what": "Stage 4: caught in the mass crash near Sobieszów, lost about 16 minutes" },
+        { "km": null, "what": "Stage 5: did not start" }
       ],
       "incident": null
     }
   ],
-  "incidents": {},
+  "incidents": {
+    "crashes": [
+      { "km": 42, "location": "Stage 4, near Sobieszów", "description": "A mass crash brought down about twenty riders, including João Almeida and most of UAE Team Emirates - XRG. The race was neutralised for medical treatment and the remaining route shortened by about 15 km, cutting a loop around Karpacz, the Borowice climb and an intermediate sprint." }
+    ],
+    "abandons": [
+      { "riderId": "joao-almeida", "reason": "Did not start stage 5, with a leg injury from the stage 4 mass crash. Teammates Benoît Cosnefroy and Sebastian Molano also withdrew." }
+    ]
+  },
   "aftermath": {
-    "headline": "One stage down, six to go",
-    "quotes": [],
-    "body": "After the opening 234km stage from Gdynia to Koszalin, Jonathan Milan leads the general classification, points classification and combined classification. Dries De Bondt holds the mountains jersey after the day's lone KOM effort, and Kamil Malecki leads the most-combative classification. The race continues with a flat stage to Szczecin on day two."
+    "headline": "Germany's first WorldTour stage-race win since 2021",
+    "quotes": [
+      { "rider": "Marco Brenner", "team": "Tudor Pro Cycling Team", "quote": "After the crash on Stage 4, I wasn't sure how things would pan out, but I never gave up. The next day, I was able to show that I'm one of the strongest climbers, and that's when I really started to believe that a podium place in the general classification might be possible." },
+      { "rider": "Stefan Küng", "team": "Tudor Pro Cycling Team", "quote": "My last international race ended in a crash and a broken thigh bone, and during some of the toughest moments of my recovery, I honestly doubted whether I'd ever be able to compete at the highest level again. To come back from rock bottom and win again is incredible." }
+    ],
+    "body": "Brenner, 23 and from Augsburg, took the third win of his professional career and the first German overall victory in a WorldTour stage race since Maximilian Schachmann at Paris-Nice in 2021. The final standings were as tight as the week had been: Fisher-Black at 10 seconds, Romeo at 16, Barré at 19, Lemmen at 20, Christen at 22 and Scaroni at 25, seven riders inside half a minute.\n\nBrenner also won the points classification, overtaking Jonathan Milan on the last day. Walter Calzoni won the mountains jersey, Team Visma | Lease a Bike the teams classification, and Radosław Frątczak of the Polish national team the prize for the most active rider. The best-placed Polish rider was Filip Gruszczyński in 25th."
   },
   "sources": [
-    { "url": "https://cyclinguptodate.com/cycling/results-tour-de-pologne-2026-stage-1-jonathan-milan-beats-paul-magnier-in-koszalin-sprint-to-take-first-yellow-jersey", "publication": "CyclingUpToDate", "title": "Results Tour de Pologne 2026 Stage 1 - Jonathan Milan beats Paul Magnier in Koszalin sprint to take first yellow jersey", "lang": "en" },
-    { "url": "https://www.tourdepologne.pl/2026/08/03/potezny-finisz-jonathana-milana-w-koszalinie-za-nami-1-etap-83-tour-de-pologne-uci-worldtour/", "publication": "Tour de Pologne (official)", "title": "Potężny finisz Jonathana Milana w Koszalinie! Za nami 1. etap 83. Tour de Pologne UCI WorldTour", "lang": "pl" },
-    { "url": "https://www.domestiquecycling.com/en/news/jonathan-milan-thunders-to-victory-in-frantic-tour-de-pologne-opener/", "publication": "Domestique", "title": "Jonathan Milan thunders to powerful victory in frantic Tour de Pologne opener", "lang": "en" }
+    { "url": "https://www.tourdepologne.pl/en/2026/08/09/a-thrilling-finale-in-wieliczka-and-a-spectacular-triumph-for-marco-brenner/", "publication": "Tour de Pologne (official)", "title": "A Thrilling Finale in Wieliczka and a Spectacular Triumph for Marco Brenner", "lang": "en" },
+    { "url": "https://www.tourdepologne.pl/en/2026/08/25/a-week-of-world-class-cycling-in-the-83rd-tour-de-pologne-lets-relive-it-once-again", "publication": "Tour de Pologne (official)", "title": "A week of world-class cycling in the 83rd Tour de Pologne. Let's relive it once again.", "lang": "en" },
+    { "url": "https://www.tour-magazin.de/en/professional-cycling/round-trips/tour-of-poland/tour-de-pologne-stage-7-tudor-shines-brenner-wins-the-tour-kueng-the-final-time-trial/", "publication": "TOUR Magazin", "title": "Tour de Pologne – Stage 7: Tudor shines: Brenner wins the tour, Küng the final time trial", "lang": "en" },
+    { "url": "https://cyclingflash.com/race/tour-de-pologne-2026/result/stage-7/gc", "publication": "CyclingFlash", "title": "Tour de Pologne 2026 Final Overall Individual Classification", "lang": "en" },
+    { "url": "https://cyclinguptodate.com/cycling/results-tour-de-pologne-2026-stage-7-double-victory-for-tudor-as-marco-brenner-conquers-yellow-jersey-and-stefan-kung-wins-final-time-trial", "publication": "CyclingUpToDate", "title": "Results Tour de Pologne 2026 Stage 7 - Double victory for Tudor as Marco Brenner conquers yellow jersey and Stefan Küng wins final time trial", "lang": "en" },
+    { "url": "https://cyclinguptodate.com/cycling/results-tour-de-pologne-2026-stage-4-bart-lemmen-overcomes-mass-crash-to-take-first-pro-win-for-visma", "publication": "CyclingUpToDate", "title": "Results Tour de Pologne 2026 Stage 4 - Bart Lemmen overcomes mass crash to take first pro win for Visma", "lang": "en" },
+    { "url": "https://cyclinguptodate.com/cycling/results-tour-de-pologne-2026-stage-1-jonathan-milan-beats-paul-magnier-in-koszalin-sprint-to-take-first-yellow-jersey", "publication": "CyclingUpToDate", "title": "Results Tour de Pologne 2026 Stage 1 - Jonathan Milan beats Paul Magnier in Koszalin sprint to take first yellow jersey", "lang": "en" }
   ]
 }

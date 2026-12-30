@@ -2,79 +2,221 @@
   "raceId": "renewi-tour-2026",
   "raceName": "Renewi Tour",
   "raceDate": "2026-08-19",
-  "researchedAt": "2026-08-20T19:27:09Z",
-  "inProgress": true,
-  "tldr": "The 21st Renewi Tour opened with a chaotic, rain-soaked photo finish in Diest, then blew wide open on stage 2 when a mass crash near Ardooie took down overnight leader Jonathan Milan, who lost more than six minutes and was lapped by the peloton. Jasper Philipsen won the reduced sprint and inherited the race lead heading into Friday's decisive Geraardsbergen stage.",
+  "researchedAt": "2026-12-30T08:55:01Z",
+  "inProgress": false,
+  "tldr": "Jasper Philipsen won the 21st Renewi Tour, his first overall victory in a WorldTour stage race, with three stage wins in five days. He took the lead in Ardooie when a mass crash ended Jonathan Milan's race, lost it to Jenno Berckmoes's late attack in Geraardsbergen, won it back in a photo finish over Olav Kooij in Bilzen-Hoeselt, and sealed it by winning the final sprint in Leuven. Berckmoes finished second at 14 seconds and Kooij third at 20.",
   "podium": [
-    { "position": 1, "riderId": "jasper-philipsen", "name": "Philipsen Jasper", "team": "Alpecin-Premier Tech", "gap": "race leader, GC in progress" },
-    { "position": 2, "riderId": "olav-kooij", "name": "Kooij Olav", "team": "Decathlon CMA CGM Team", "gap": "+0:04" },
-    { "position": 3, "name": "De Bondt Dries", "team": "Team Jayco AlUla", "gap": "+0:04" }
+    { "position": 1, "riderId": "jasper-philipsen", "name": "Jasper Philipsen", "team": "Alpecin-Premier Tech", "gap": "winner, 19h 28m 57s" },
+    { "position": 2, "name": "Jenno Berckmoes", "team": "Lotto Intermarché", "gap": "+0:14" },
+    { "position": 3, "riderId": "olav-kooij", "name": "Olav Kooij", "team": "Decathlon CMA CGM Team", "gap": "+0:20" }
   ],
   "narrative": {
-    "headline": "Milan's Diest win undone by an Ardooie crash as Philipsen takes over",
-    "openingMoves": "The 21st edition of the Renewi Tour set off from Diest on a circuit stage that mixed repeated passages of the finish with short Flemish bergs — Heuvelstraat, Kerkstraat and Grasbos — never hard enough to force a real selection but awkward enough to keep the peloton nervous. Five riders — Lionel Taminiaux, Dries De Bondt, Timo Kielich, Carl-Frederik Bévort and Quinten Hermans — got clear early and built a lead approaching two minutes, banking bonus seconds at the Green KM intermediate sprints in Engsbergen.",
-    "raceUnfolds": "Rain arrived with roughly 67 km to go on stage 1 and turned the finale technical and dangerous: Jonas Abrahamsen, Oliver Naesen and Pier-André Côté all crashed on the wet, narrow closing circuits. Despite the chaos behind them, the five leaders defended their advantage smartly, still 18 seconds clear with 2 km to go — until hesitation among the escapees let the sprinters' trains close the gap and swallow the break just before the flamme rouge, where Jonathan Milan out-sprinted Olav Kooij by a tyre's width to take the first yellow jersey.\n\nStage 2's flat, crosswind-exposed run from Blankenberge to Ardooie stayed nervous throughout, and with roughly 67 km to go a mass crash — triggered by a wheel contact involving Tobias Bayer — brought down a large section of the bunch, race leader Milan among the worst affected. Milan remounted but struggled to hold his handlebars through an injured wrist; his deficit grew past six minutes, and with about 5 km left at the front, the peloton lapped him and teammate Simone Consonni on the finishing circuit, forcing them to pull aside.",
-    "decision": "Not yet decided. Two of five stages are complete; Philipsen inherited the race lead on bonus seconds after Milan's stage-2 misfortune, four seconds up on Olav Kooij and Dries De Bondt. The race now turns to Friday's 182 km stage from Celles to Geraardsbergen — the highest-rated profile of the week and the traditionally decisive Flemish-hills day.",
-    "finale": "Not yet raced. Stages 3 (2026-08-21), 4 (2026-08-22) and 5 (2026-08-23) remain."
+    "headline": "A race of seconds, and Philipsen kept finding ten more",
+    "openingMoves": "The 21st Renewi Tour set off from Diest on a circuit stage that mixed repeated passages of the finish with short bergs, never hard enough to force a selection but awkward enough to keep the peloton nervous. Five riders, Lionel Taminiaux, Dries De Bondt, Timo Kielich, Carl-Frederik Bévort and Quinten Hermans, got clear early and banked bonus seconds at the Green Kilometre sprints. Rain arrived with about 67 km to go and several riders crashed on the wet closing circuits. The break was still 18 seconds clear with 2 km left and was caught just before the flamme rouge, where Jonathan Milan beat Olav Kooij by a tyre's width in a photo finish for the first leader's jersey.",
+    "raceUnfolds": "Stage 2 from Blankenberge to Ardooie was flat, exposed and nervous, and roughly 67 km from the finish a touch of wheels brought down a large part of the bunch. Milan was among the worst affected. He remounted with an injured wrist, fell more than six minutes behind, and was lapped by the peloton on the finishing circuit. Jasper Philipsen won the reduced sprint, his third stage win in Ardooie, and the ten-second bonus lifted him from ninth to the race lead, four seconds ahead of Kooij and De Bondt. Milan did not start the next day.\n\nStage 3 took the race over the Muur and the Bosberg to Geraardsbergen. Jenno Berckmoes attacked over the Kapelmuur with Alec Segaert, the pair took the bonus seconds on the Bosberg, and with the bunch closing to within a few seconds Berckmoes left Segaert about 700 metres out and held on by three seconds from Philipsen and Kooij. He went from 16th overall to the lead, six seconds ahead of Philipsen.",
+    "decision": "Philipsen took the jersey back the next day. On stage 4 to Bilzen-Hoeselt, Lotto Intermarché kept the intermediate bonuses away from him, and a late solo by Søren Kragh Andersen was only caught inside the final 600 metres, but on the rising finish Philipsen and Kooij threw their bikes at the line together and the photo went to Philipsen. The winner's bonus put him four seconds ahead of Berckmoes with one stage left, Kooij third at ten.",
+    "finale": "The last stage ran around Leuven on roads used for the 2021 World Championships, and nobody let it be a procession. Florian Vermeersch split the front of the bunch with 10 km to go, Berckmoes attacked inside the final 6 km with Philipsen on his wheel, a crash with under 2 km left took out Biniam Girmay, and Bévort jumped clear inside the final kilometre. Philipsen, without a lead-out, came off Bévort's wheel to win his third stage of the week ahead of Luca Mozzato and Mike Teunissen. The bonus stretched his final margin to 14 seconds over Berckmoes and 20 over Kooij, with Teunissen fourth at 32 and Hermans fifth at 33."
   },
   "decisiveMoments": [
-    { "kmFromFinish": 0, "location": "Diest (Stage 1)", "headline": "Milan wins the photo finish, takes yellow", "description": "A five-man breakaway was caught just inside the final kilometre after leading much of the rain-soaked stage; Jonathan Milan then out-sprinted Olav Kooij by the narrowest of margins to win stage 1 and the race's first leader's jersey." },
-    { "kmFromFinish": 67, "location": "Between Blankenberge and Ardooie (Stage 2)", "headline": "Mass crash ends Milan's race lead", "description": "A wheel contact involving Tobias Bayer triggered a mass crash roughly 67 km from the Ardooie finish. Race leader Jonathan Milan was among those most affected, losing more than six minutes and being lapped by the peloton before the finish — handing the lead to stage-2 winner Jasper Philipsen." }
+    { "kmFromFinish": null, "location": "Diest (Stage 1)", "headline": "Milan wins the photo finish, takes the lead", "description": "A five-man breakaway was caught just before the final kilometre after leading much of the rain-soaked stage; Jonathan Milan then beat Olav Kooij by the narrowest of margins to win stage 1 and the race's first leader's jersey." },
+    { "kmFromFinish": 67, "location": "Between Blankenberge and Ardooie (Stage 2)", "headline": "Mass crash ends Milan's race lead", "description": "A wheel contact triggered a mass crash roughly 67 km from the Ardooie finish. Race leader Jonathan Milan lost more than six minutes and was lapped by the peloton before the finish, and Jasper Philipsen won the stage to take the lead." },
+    { "kmFromFinish": 0.7, "location": "Geraardsbergen (Stage 3)", "headline": "Berckmoes goes alone 700 metres out", "description": "After attacking over the Kapelmuur with Alec Segaert and collecting bonus seconds on the Bosberg, Jenno Berckmoes rode away from his companion about 700 metres from the line and held off the sprinters by three seconds. He moved from 16th to first overall, six seconds ahead of Philipsen." },
+    { "kmFromFinish": null, "location": "Bilzen-Hoeselt (Stage 4)", "headline": "Philipsen beats Kooij in a photo to retake the lead", "description": "Philipsen and Kooij hit the line together on the rising finish and the photo went to Philipsen. The ten-second bonus moved him back in front of Berckmoes by four seconds." },
+    { "kmFromFinish": 6, "location": "Leuven (Stage 5)", "headline": "Philipsen covers Berckmoes, then wins the sprint", "description": "Berckmoes's attack inside the final 6 km was his last chance to overturn four seconds. Philipsen marked it himself, came through a late crash and a last-kilometre attack by Carl-Frederik Bévort, and won the stage to make the final margin 14 seconds." }
   ],
-  "teamStories": [],
+  "teamStories": [
+    {
+      "team": "Alpecin-Premier Tech",
+      "verdict": "Overall and three stages",
+      "verdictClass": "win",
+      "narrative": "Jasper Philipsen won in Ardooie, Bilzen-Hoeselt and Leuven and was second in Geraardsbergen, and every one of those results mattered in a race decided by finish-line bonuses. The team spent the final stage defending a four-second lead on a circuit built for attackers, and when the lead-out dissolved in the last kilometres Philipsen covered the decisive moves himself. It was his first overall win in a WorldTour stage race, with the points classification on top.",
+      "riderIds": ["jasper-philipsen"]
+    },
+    {
+      "team": "Lotto Intermarché",
+      "verdict": "Stage win, second overall",
+      "verdictClass": "win",
+      "narrative": "Jenno Berckmoes won in Geraardsbergen with an attack that began on the Kapelmuur and finished 700 metres from the line, and he led the race for a day. The team raced for him after that, with Lionel Taminiaux taking bonus seconds out of circulation on stage 4 and Arnaud De Lie leading him out on the final climb. De Lie, fourth in Geraardsbergen and the 2025 winner, did not start the last stage through illness, which left Berckmoes to attack Philipsen alone in Leuven. Joshua Giddings was second in Ardooie and Taminiaux won the combativity classification.",
+      "riderIds": ["arnaud-de-lie"]
+    },
+    {
+      "team": "Decathlon CMA CGM Team",
+      "verdict": "Kooij third, two lost photos",
+      "verdictClass": "neutral",
+      "narrative": "Olav Kooij lost stage 1 to Milan and stage 4 to Philipsen by margins that needed the photo-finish camera, and was third in Geraardsbergen in between. The two photos cost him eight bonus seconds in a race he finished 20 seconds behind. Third overall and second in the points classification.",
+      "riderIds": ["olav-kooij"]
+    },
+    {
+      "team": "Lidl - Trek",
+      "verdict": "Stage 1, then the crash",
+      "verdictClass": "neutral",
+      "narrative": "Jonathan Milan won the opening stage and the first leader's jersey, and a day later was on the ground 67 km from Ardooie with an injured wrist. He finished the stage, lapped by the peloton, and did not start stage 3. Søren Kragh Andersen came closest to rescuing the week with a late solo on stage 4 that was caught inside the final 600 metres.",
+      "riderIds": ["jonathan-milan"]
+    },
+    {
+      "team": "XDS Astana Team",
+      "verdict": "Teunissen fourth overall",
+      "verdictClass": "neutral",
+      "narrative": "Mike Teunissen picked up Green Kilometre bonus seconds early in the week, his team helped keep Bévort's late attack in range in Leuven, and he finished third on the final stage, which moved him up to fourth overall, 12 seconds off the podium, and third in the points classification.",
+      "riderIds": []
+    },
+    {
+      "team": "Uno-X Mobility",
+      "verdict": "Third in Ardooie, close in Leuven",
+      "verdictClass": "neutral",
+      "narrative": "Søren Wærenskjold avoided the stage 2 crash and sprinted to third in Ardooie. Carl-Frederik Bévort was in the five-man break that nearly survived on stage 1 and came within a few hundred metres of winning the final stage with an attack inside the last kilometre.",
+      "riderIds": ["soren-waerenskjold"]
+    },
+    {
+      "team": "Tudor Pro Cycling Team",
+      "verdict": "Mozzato second in Leuven",
+      "verdictClass": "neutral",
+      "narrative": "Luca Mozzato was the best of the rest behind Philipsen in the final sprint. Matteo Trentin picked up Green Kilometre bonus seconds early in the week and stayed in the overall top ten throughout.",
+      "riderIds": []
+    },
+    {
+      "team": "Soudal Quick-Step",
+      "verdict": "Merlier third on day one",
+      "verdictClass": "neutral",
+      "narrative": "Tim Merlier was third in the opening sprint and fifth overall after two stages, but his lead-out man Bert Van Lerberghe had a mechanical 9 km from the finish in Ardooie, and the climbs around Geraardsbergen put him out of the overall. He was 11th in the stage 4 sprint, on Philipsen's wheel and unable to come round.",
+      "riderIds": ["tim-merlier"]
+    },
+    {
+      "team": "Team Jayco AlUla",
+      "verdict": "De Bondt four seconds off lead",
+      "verdictClass": "neutral",
+      "narrative": "Dries De Bondt was in the stage 1 break, took one of the two largest shares of its bonus seconds and sat four seconds off the race lead for the first two days. He was in the break again on the final stage in Leuven.",
+      "riderIds": []
+    }
+  ],
   "riderPerformances": [
     {
       "riderId": "jasper-philipsen",
-      "name": "Philipsen Jasper",
+      "name": "Jasper Philipsen",
       "team": "Alpecin-Premier Tech",
       "role": "leader",
       "position": 1,
-      "gap": "race leader",
-      "narrative": "Philipsen stayed clear of stage 2's mass crash and won the reduced bunch sprint into Ardooie for his 65th career victory. The stage bonus, added to his existing deficit, vaulted him from ninth to the overall lead, four seconds up on Olav Kooij and Dries De Bondt with three stages remaining.",
+      "gap": null,
+      "narrative": "Fourth in the opening sprint and ninth overall, then the winner of three of the next four stages. He stayed clear of the stage 2 crash and won in Ardooie to take the lead, led the bunch home three seconds behind Berckmoes in Geraardsbergen, beat Kooij in a photo in Bilzen-Hoeselt to take the lead back, and on the last day marked Berckmoes's attacks himself before winning the Leuven sprint without a lead-out. First overall victory in a WorldTour stage race, plus the points classification.",
       "keyMoments": [
-        { "km": 0, "what": "Stage 2: won the reduced bunch sprint in Ardooie and took over the race lead after Milan's crash" }
+        { "km": null, "what": "Stage 2: won the reduced sprint in Ardooie and took the race lead" },
+        { "km": null, "what": "Stage 3: second in Geraardsbergen, lost the lead to Berckmoes by six seconds" },
+        { "km": null, "what": "Stage 4: beat Kooij in a photo finish to retake the lead by four seconds" },
+        { "km": null, "what": "Stage 5: covered Berckmoes's attack, won in Leuven, overall by 14 seconds" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "olav-kooij",
+      "name": "Olav Kooij",
+      "team": "Decathlon CMA CGM Team",
+      "role": "leader",
+      "position": 3,
+      "gap": "+0:20",
+      "narrative": "Second on stage 1 by a tyre's width, third in Geraardsbergen, second on stage 4 in another photo finish. He was within twelve seconds of the lead every evening until the last, and never in it. Two photo finishes that went the other way would have been worth eight bonus seconds; he finished third overall, 20 seconds down, and second in the points classification.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 1: second to Milan in a photo finish in Diest" },
+        { "km": null, "what": "Stage 3: third in Geraardsbergen, up to third overall" },
+        { "km": null, "what": "Stage 4: second to Philipsen in a photo finish" }
       ],
       "incident": null
     },
     {
       "riderId": "jonathan-milan",
-      "name": "Milan Jonathan",
+      "name": "Jonathan Milan",
       "team": "Lidl - Trek",
       "role": "leader",
-      "position": null,
-      "gap": "+6:00 or more",
-      "narrative": "Milan won stage 1 in a photo finish to take the race's first yellow jersey, then lost it a day later when a mass crash roughly 67 km from the Ardooie finish left him with an injured wrist and unable to hold pace. He fell more than six minutes behind and was lapped by the peloton before the finish, ending his brief race lead.",
+      "position": "DNF",
+      "gap": "DNS stage 3",
+      "narrative": "Won stage 1 in a photo finish to take the first leader's jersey, then lost it a day later when a mass crash roughly 67 km from the Ardooie finish left him with an injured wrist. He fell more than six minutes behind and was lapped by the peloton on the finishing circuit, though he reached the finish inside the time limit. He did not start stage 3.",
       "keyMoments": [
-        { "km": 0, "what": "Stage 1: won a photo-finish sprint in Diest to take the yellow jersey" },
-        { "km": 0, "what": "Stage 2: caught in a mass crash, lost the race lead, and was lapped by the peloton before the finish" }
+        { "km": null, "what": "Stage 1: won the photo-finish sprint in Diest to take the lead" },
+        { "km": 67, "what": "Stage 2: caught in the mass crash, lost the lead and more than six minutes" },
+        { "km": null, "what": "Stage 3: did not start" }
       ],
-      "incident": { "type": "crash", "description": "Caught in a mass crash on stage 2 roughly 67 km from the finish; injured his wrist, lost the race lead, and was lapped by the peloton before the finish." }
+      "incident": null
     },
     {
-      "riderId": "olav-kooij",
-      "name": "Kooij Olav",
-      "team": "Decathlon CMA CGM Team",
+      "riderId": "arnaud-de-lie",
+      "name": "Arnaud De Lie",
+      "team": "Lotto Intermarché",
       "role": "stage-hunter",
-      "position": 2,
-      "gap": "+0:04",
-      "narrative": "Kooij was beaten by a tyre's width in the stage 1 photo finish, then came through stage 2's crash-affected reduced sprint safely without bonus seconds. He sits second overall after two stages, four seconds off the lead.",
+      "position": "DNF",
+      "gap": "DNS stage 5",
+      "narrative": "The 2025 winner was tenth in the opening sprint, picked up bonus seconds on stage 2, and finished fourth in Geraardsbergen behind his own teammate's winning attack, which put him fourth overall. On stage 4 he gave up his own chances to lead Berckmoes out on the finishing climb. He did not start the final stage in Leuven because of illness.",
       "keyMoments": [
-        { "km": 0, "what": "Stage 1: second in the photo-finish sprint in Diest" },
-        { "km": 0, "what": "Stage 2: came through the reduced bunch sprint safely, unaffected by the crash" }
+        { "km": null, "what": "Stage 3: fourth in Geraardsbergen, fourth overall" },
+        { "km": null, "what": "Stage 4: worked for race leader Berckmoes on the final climb" },
+        { "km": null, "what": "Stage 5: did not start, illness" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "tim-merlier",
+      "name": "Tim Merlier",
+      "team": "Soudal Quick-Step",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Third in the opening sprint in Diest and fifth overall after two stages. His stage 2 sprint was compromised when his lead-out man had a mechanical 9 km out, he was dropped on the Geraardsbergen climbs and fell out of the overall picture, and on stage 4 he followed Philipsen's wheel to the line and finished 11th.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 1: third in the Diest sprint" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "soren-waerenskjold",
+      "name": "Søren Wærenskjold",
+      "team": "Uno-X Mobility",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Avoided the stage 2 crash and finished third in Ardooie, which carried him up 65 places to sixth overall. He was seventh in Geraardsbergen and did not reach another podium.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 2: third in Ardooie, up to sixth overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "biniam-girmay",
+      "name": "Biniam Girmay",
+      "team": "NSN Cycling Team",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Opened the sprint on stage 4 from distance and finished seventh. His team chased for him on the final day in Leuven, but he was brought down in the crash with under 2 km to go and took no part in the finish.",
+      "keyMoments": [
+        { "km": 2, "what": "Stage 5: caught in the late crash before the Leuven sprint" }
       ],
       "incident": null
     }
   ],
-  "incidents": {},
+  "incidents": {
+    "crashes": [
+      { "riderId": "jonathan-milan", "km": 67, "location": "Stage 2, between Blankenberge and Ardooie", "description": "A front-to-rear wheel contact triggered a mass crash that brought down a large section of the peloton. Race leader Jonathan Milan injured his wrist and lost more than six minutes; Amaury Capiot abandoned with a broken collarbone and fractured ribs." },
+      { "location": "Stage 3, approach to Geraardsbergen", "description": "A high-speed crash took down several riders. Young-rider leader Vlad Van Mechelen and Magnus Sheffield both abandoned; Tiesj Benoot, Paul Lapeira and Huub Artz were also involved." },
+      { "riderId": "biniam-girmay", "km": 2, "location": "Stage 5, Leuven", "description": "A crash about 1.8 km from the finish brought down several riders, including Biniam Girmay and Michael Valgren, and broke up the sprint trains." }
+    ],
+    "abandons": [
+      { "riderId": "jonathan-milan", "reason": "Did not start stage 3 after the injuries sustained in the stage 2 mass crash." },
+      { "riderId": "arnaud-de-lie", "reason": "Did not start stage 5 because of illness." }
+    ]
+  },
   "aftermath": {
-    "headline": "Mid-race summary after stage 2 of 5",
-    "quotes": [],
-    "body": "As of the evening of 20 August 2026, after stage 2, Jasper Philipsen (Alpecin - Premier Tech) leads the Renewi Tour by four seconds over Olav Kooij and Dries De Bondt, having inherited the jersey when a mass crash near Ardooie cost overnight leader Jonathan Milan more than six minutes. With three stages remaining — including Friday's 182 km run from Celles to Geraardsbergen, the highest-rated profile of the week — the overall picture remains unsettled ahead of the race's traditionally decisive finale terrain."
+    "headline": "Philipsen's first WorldTour stage race",
+    "quotes": [
+      { "rider": "Jasper Philipsen", "team": "Alpecin-Premier Tech", "quote": "Winning the overall classification and taking the final stage victory makes this a very special week. It's definitely one of the best stage races I've ever had." }
+    ],
+    "body": "The Renewi Tour is decided by seconds: bonuses at the finish, bonuses at the Green Kilometre, and whatever a late attack can hold. The lead changed hands three times in five days, from Milan to Philipsen to Berckmoes and back to Philipsen, and the final gaps were 14 and 20 seconds. Philipsen won three stages and was second in a fourth, and those four results alone were worth 36 bonus seconds.\n\nBerckmoes's second place came from a single attack in Geraardsbergen and a refusal to settle for the podium in Leuven. Kooij was beaten twice by a photo. Philipsen also won the points classification ahead of Kooij and Mike Teunissen, and Lionel Taminiaux won the combativity prize."
   },
   "sources": [
-    { "url": "https://procyclinguk.com/renewi-tour-2026-stage-1-jonathan-milan-beats-olav-kooij-in-photo-finish-after-late-breakaway-caught/", "publication": "ProCyclingUK", "title": "Renewi Tour 2026 stage 1: Jonathan Milan beats Olav Kooij in photo finish after late breakaway caught", "lang": "en" },
+    { "url": "https://renewitour.com/en/jasper-philipsen-completes-dominant-week-with-final-stage-win-in-leuven/", "publication": "Renewi Tour (official)", "title": "Jasper Philipsen completes dominant week with final stage win in Leuven", "lang": "en" },
+    { "url": "https://procyclinguk.com/renewi-tour-2026-stage-5-jasper-philipsen-wins-in-leuven-to-seal-overall-title/", "publication": "ProCyclingUK", "title": "Renewi Tour 2026 stage 5: Jasper Philipsen wins in Leuven to seal overall title", "lang": "en" },
+    { "url": "https://www.rouleur.cc/racing/races/renewi-tour/2026/stages/5/results", "publication": "Rouleur", "title": "Renewi Tour 2026 — Stage 5 Results", "lang": "en" },
+    { "url": "https://www.domestiquecycling.com/en/cycling-races/renewi-tour/2026/stage-5/", "publication": "Domestique", "title": "Renewi Tour 2026 - Stage 5", "lang": "en" },
+    { "url": "https://cyclinguptodate.com/cycling/results-renewi-tour-2026-stage-5-jasper-philipsen-wins-in-leuven-and-conquers-overall-win", "publication": "CyclingUpToDate", "title": "Results Renewi Tour 2026 Stage 5 - Jasper Philipsen wins in Leuven and conquers overall win", "lang": "en" },
+    { "url": "https://cyclinguptodate.com/cycling/results-renewi-tour-2026-stage-3-jenno-berckmoes-stuns-jasper-philipsen-and-olav-kooij-with-last-gasp-attack-in-geraardsbergen", "publication": "CyclingUpToDate", "title": "Results Renewi Tour 2026 Stage 3 - Jenno Berckmoes stuns Jasper Philipsen and Olav Kooij with last-gasp attack in Geraardsbergen", "lang": "en" },
     { "url": "https://cyclinguptodate.com/cycling/results-renewi-tour-2026-stage-2-jasper-philipsen-wins-in-ardooie-as-crash-hit-race-leader-jonathan-milan-is-lapped-by-peloton", "publication": "CyclingUpToDate", "title": "Results Renewi Tour 2026 Stage 2 - Jasper Philipsen wins in Ardooie as crash-hit race leader Jonathan Milan is lapped by peloton", "lang": "en" },
-    { "url": "https://cyclinguptodate.com/cycling/renewi-tour-2026-classifications-after-stage-2-jasper-philipsen-takes-race-lead-as-mass-crash-costs-jonathan-milan-dearly", "publication": "CyclingUpToDate", "title": "Renewi Tour 2026 Classifications after stage 2 – Jasper Philipsen takes race lead as mass crash costs Jonathan Milan dearly", "lang": "en" },
-    { "url": "https://escapecollective.com/philipsen-wins-a-hectic-stage-2-of-the-renewi-tour/", "publication": "Escape Collective", "title": "Philipsen wins a hectic stage 2 of the Renewi Tour", "lang": "en" }
+    { "url": "https://procyclinguk.com/renewi-tour-2026-stage-1-jonathan-milan-beats-olav-kooij-in-photo-finish-after-late-breakaway-caught/", "publication": "ProCyclingUK", "title": "Renewi Tour 2026 stage 1: Jonathan Milan beats Olav Kooij in photo finish after late breakaway caught", "lang": "en" }
   ]
 }

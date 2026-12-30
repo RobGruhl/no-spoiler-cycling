@@ -2,140 +2,212 @@
   "raceId": "tour-de-france-2026",
   "raceName": "Tour de France 2026",
   "raceDate": "2026-07-04",
-  "researchedAt": "2026-07-06T20:10:00.000Z",
-  "inProgress": true,
-  "tldr": "The 113th Tour de France opened in Barcelona with a history-making team time trial where Visma | Lease a Bike took the stage and Jonas Vingegaard claimed the first yellow jersey. Stage 2 saw UAE produce back-to-back stage wins, with Isaac del Toro prevailing on the Montjuïc circuit. Stage 3 (Granollers → Les Angles) delivered the first Pyrenean summit finish: Tadej Pogacar won on the Les Angles ramp and takes the yellow jersey — he and Vingegaard are identically level on time entering Stage 4.",
+  "researchedAt": "2026-12-30T08:55:01Z",
+  "inProgress": false,
+  "tldr": "Tadej Pogačar won the 113th Tour de France, his fifth, to draw level with Anquetil, Merckx, Hinault and Induráin. He took five stages, including a solo over the Tourmalet and a record ascent of Alpe d'Huez, and reached Paris 6:26 ahead of Remco Evenepoel, with UAE teammate Isaac del Toro third at 9:42 and in the white jersey. Jonas Vingegaard was second overall when he crashed out on stage 15. Mads Pedersen won green, Richard Carapaz the polka dots and two Alpine stages.",
   "podium": [
-    {
-      "position": 1,
-      "name": "Tadej Pogačar",
-      "team": "UAE Team Emirates - XRG",
-      "note": "GC leader after Stage 3 — race in progress"
-    },
-    {
-      "position": 2,
-      "name": "Jonas Vingegaard",
-      "team": "Team Visma | Lease a Bike",
-      "gap": "s.t.",
-      "note": "Level on time after Stage 3; Pogacar leads on stage-win countback"
-    },
-    {
-      "position": 3,
-      "name": "Remco Evenepoel",
-      "team": "Red Bull - BORA - hansgrohe",
-      "gap": "+0:23",
-      "note": "After Stage 3"
-    }
+    { "position": 1, "riderId": "tadej-pogacar", "name": "Tadej Pogačar", "team": "UAE Team Emirates - XRG", "gap": "winner, 73h 56m 26s" },
+    { "position": 2, "riderId": "remco-evenepoel", "name": "Remco Evenepoel", "team": "Red Bull - BORA - hansgrohe", "gap": "+6:26" },
+    { "position": 3, "riderId": "isaac-del-toro", "name": "Isaac del Toro", "team": "UAE Team Emirates - XRG", "gap": "+9:42" }
   ],
   "narrative": {
-    "headline": "Pogacar in yellow after the first Pyrenean summit as the GC battle takes its first decisive shape.",
-    "openingMoves": "The 2026 Tour de France makes history with its first-ever opening team time trial since 1971 and first Spanish Grand Départ in decades. Barcelona's seafront, city centre, and the iconic Montjuïc hill form the 19.6 km course, where teams race as units but each rider earns their own GC time — a format borrowed from Paris-Nice. The Catalan crowds pack Montjuïc's slopes as 23 teams attempt to establish early GC advantages.\n\nCaja Rural-Seguros RGA set the early benchmark at 22'59'' as local heroes, quickly overhauled by French teams before the GC favourites arrive. Netcompany Ineos surge to provisional lead at 21'55'' — but a puncture for Kévin Vauquelin forces Filippo Ganna to carry the team alone over the Montjuïc finale. Lidl-Trek impress with Ayuso at 22'03'', Red Bull-Bora confirm strength with Evenepoel at +19'' on Ineos. Then Visma | Lease a Bike deliver the day's masterclass: Vingegaard rides clear of his own teammates on the final climb to record 21'47''. UAE complete the podium, with Pogačar fastest over the last 3.7 km but 12 seconds in arrears.",
-    "raceUnfolds": "Stage 2 (168.5 km, Tarragona → Barcelona) brings the first road race of the Tour back to the Montjuïc circuit. A three-man breakaway — Frank van den Broek, Alex Molenaar, Felix Engelhardt — builds over three minutes before being caught entering the closing Montjuïc laps. With approximately 60 km remaining, Isaac del Toro suffers a mechanical and waits roadside for a replacement bike. He rejoins within 10 km, just in time for the decisive finale.\n\nUAE systematically control the Montjuïc circuit laps: Brandon McNulty sets a fierce tempo on the first ascent, Pogačar and three teammates command the second, and Visma's Jorgenson counters on the penultimate lap. Mathieu van der Poel is among those dropped as the lead group reduces to around 15 on the final ascent. Mattias Skjelmose attacks but del Toro responds immediately, then accelerates through a corner to open a decisive gap. Pogačar tucks in behind his teammate, controlling rather than contesting, and del Toro crosses the line first — his first Tour stage win in his second Tour appearance, and Mexico's first Tour stage since Raul Alcala in 1986.\n\nStage 3 (195.9 km, Granollers → Les Angles) delivers the race's first genuine summit finish into the Pyrenees. A 19-rider breakaway eventually goes clear, with EF Education-EasyPost's Alex Baudin the star of the escape — cresting the Col de Toses first to take the polka-dot jersey and attacking again on the Col du Calvaire. Baudin is caught 11 km from Les Angles. On the final ramp del Toro delivers a long lead-out for Pogacar, who sprints to victory with 200 metres to go and crosses the line 2 seconds ahead of Vingegaard. The 10-second bonus (versus 6 for Vingegaard) cancels Visma's 6-second GC advantage exactly — the two leaders are level on time entering Stage 4, with Pogacar wearing yellow on stage-win countback. Skjelmose loses 1:31 on the stage, dropping from fifth to fifteenth GC.",
-    "decision": null,
-    "finale": null
+    "headline": "A fifth Tour for Pogačar, settled on the Tourmalet and confirmed on Alpe d'Huez",
+    "openingMoves": "The race opened in Barcelona with a 19.6 km team time trial in which every rider kept his own time. Team Visma | Lease a Bike won it and Jonas Vingegaard, riding away from his own teammates on Montjuïc, took the first yellow jersey, twelve seconds ahead of Pogačar. UAE answered at once. Isaac del Toro won stage 2 on the Montjuïc circuit after a mid-stage bike change, and Pogačar won the first summit finish at Les Angles on stage 3, where the time bonus cancelled Visma's lead exactly and left the two favourites level on time, Pogačar in yellow on countback.\n\nThen the race gave the jersey away. On stage 4 to Foix, in 40-degree heat, a large break finished almost thirteen minutes ahead of the favourites. Mads Pedersen won the sprint with Lidl-Trek teammates around him, and Torstein Træen took yellow, the first in Uno-X Mobility's history. Olav Kooij won the first bunch sprint in Pau a day later. Stage 6 put things back in order: Pogačar rode clear of Vingegaard on the Col du Tourmalet with del Toro, left his teammate soon after, rode the rest of the way to Gavarnie-Gèdre alone and won by 2:38. Træen, already dropped, crashed on the descent and lost half an hour. Pogačar led Vingegaard by 2:42.",
+    "raceUnfolds": "The middle of the race belonged to the sprinters and the breakaways. Tim Merlier won in Bordeaux and Bergerac on consecutive days and again in Chalon-sur-Saône. Mathieu van der Poel won a four-man sprint in Ussel on a stage shortened by a heat alert. Søren Wærenskjold took stage 11 in Nevers, the fastest road stage in Tour history at 50.9 km/h, in a sprint from which Jasper Philipsen was relegated. On stage 13 a group of nearly sixty riders went clear, Mauro Schmid won in Belfort, and Tom Pidcock gained seven and a half minutes to jump from tenth to fourth overall.\n\nPogačar added to his lead whenever the road allowed. On Bastille Day he attacked on the Col de Pertus, passed a solo Richard Carapaz and won at Le Lioran with Remco Evenepoel second; del Toro lost a minute and a half and dropped from third to seventh. On stage 14 he went clear 1.6 km from the top of the Col du Haag for a fourth stage win. After two weeks he led Vingegaard by 4:30 and Evenepoel by 5:04, with Paul Seixas, Juan Ayuso, Florian Lipowitz and del Toro all within a minute of the podium.",
+    "decision": "The contest for the podium was rewritten on stage 15. With 20 km to go to the Plateau de Solaison, while Visma were setting the pace, Vingegaard and del Toro went down in the same crash. Del Toro got back on. Vingegaard abandoned with a suspected broken collarbone, second overall at the time. On the final climb only del Toro and Evenepoel could stay with Pogačar, and Evenepoel won the sprint after covering two attacks from del Toro. Two days later Evenepoel won the Thonon-les-Bains time trial by 28 seconds from Pogačar, his second stage in a row, while his teammate Lipowitz, fifth overall, crashed 6 km from the finish and abandoned. Evenepoel was now a clear second at 4:32, and third place was a contest between del Toro and the 19-year-old Seixas, twenty seconds apart.",
+    "finale": "Philipsen finally won a sprint in Voiron on stage 17, and Carapaz won alone from the break at Orcières-Merlette on stage 18 as illness ran through the UAE team: Adam Yates lost 26 minutes one day and Brandon McNulty abandoned the next. It made no difference to the leader. On stage 19 Pogačar attacked at the foot of Alpe d'Huez, caught the break, dropped Lenny Martinez 800 metres from the top and set a new record for the climb, stretching his lead over Evenepoel to 7:11. Ayuso and Pidcock both cracked.\n\nThe last mountain stage, over the Croix de Fer, Galibier and Sarenne to Alpe d'Huez, went to Carapaz, who secured the mountains jersey on the Galibier and inherited the stage lead when Sepp Kuss crashed twice in the final 7 km. Evenepoel took second and 45 seconds back. Pogačar rode for del Toro, whose acceleration on the Sarenne dropped Seixas and settled the podium and the white jersey. Stage 21 was cut to 89 km because of wildfires and the overall times were taken before the Montmartre laps. Pogačar attacked there anyway; only van der Poel could follow, and the Dutchman held off the sprinters on the Champs-Élysées by centimetres."
   },
   "decisiveMoments": [
-    {
-      "kmFromFinish": 3.7,
-      "location": "Montjuïc Olympic climb — Stage 1",
-      "headline": "Vingegaard solos away to claim the first yellow jersey",
-      "description": "Using the individual-timing TTT format, Vingegaard attacks on the Montjuïc ascent, separating from his own teammates and finishing in 21'47'' — eight seconds faster than Filippo Ganna and 12 seconds ahead of Pogačar. The move immediately establishes Visma's dominance from day one."
-    },
-    {
-      "kmFromFinish": 0,
-      "location": "Stage 1 — Kévin Vauquelin puncture",
-      "headline": "Vauquelin flat disrupts Ineos's TTT plan",
-      "description": "A puncture near checkpoint 3 forces Ganna to carry Ineos alone over the finale; despite the mechanical, Ganna's 21'55'' holds the team in second place."
-    },
-    {
-      "kmFromFinish": 60,
-      "location": "Open road — Stage 2",
-      "headline": "Del Toro mechanical and roadside wait",
-      "description": "A radio miscommunication leaves del Toro waiting for a replacement bike with 60 km remaining. He rejoins the peloton in under 10 km and goes on to win the stage."
-    },
-    {
-      "kmFromFinish": 1.5,
-      "location": "Côte du Château de Montjuïc — Stage 2",
-      "headline": "Del Toro counters Skjelmose and attacks through a corner",
-      "description": "Skjelmose's acceleration is chased and snuffed out by del Toro, who then carries remarkable momentum through a corner to open a gap nobody can close. Pogačar controls behind, and the stage goes to UAE for a second consecutive day."
-    },
-    {
-      "kmFromFinish": 0.2,
-      "location": "Les Angles summit — Stage 3",
-      "headline": "Pogacar's sprint erases Vingegaard's lead and transfers yellow",
-      "description": "Del Toro delivers a prolonged lead-out pace on the final 1.7 km Les Angles ramp before Pogacar launches in the final 200 metres. The Slovenian crosses the line 2 seconds ahead of Vingegaard. With 10 seconds of stage bonus against 6 for Vingegaard, the 6-second GC gap from Stage 1's TTT is cancelled exactly — the two rivals are level on aggregate time, and Pogacar dons yellow by stage-win countback."
-    }
+    { "kmFromFinish": 3.7, "location": "Montjuïc, Barcelona (Stage 1)", "headline": "Vingegaard rides clear of his own team for the first yellow jersey", "description": "In a team time trial run on individual times, Vingegaard left his teammates on the Montjuïc climb and finished in 21:47, eight seconds faster than Filippo Ganna and twelve ahead of Pogačar." },
+    { "kmFromFinish": 0.2, "location": "Les Angles (Stage 3)", "headline": "Pogačar's sprint erases Vingegaard's lead", "description": "Del Toro led out the final ramp and Pogačar won the first summit finish two seconds ahead of Vingegaard. The bonus seconds cancelled the six-second gap exactly, leaving the pair level on time and Pogačar in yellow on countback." },
+    { "kmFromFinish": null, "location": "Foix (Stage 4)", "headline": "The break takes thirteen minutes and the jersey", "description": "A breakaway finished 12:59 ahead of the favourites. Mads Pedersen won the stage and took the green jersey; Torstein Træen became the first Uno-X Mobility rider to wear yellow." },
+    { "kmFromFinish": null, "location": "Col du Tourmalet (Stage 6)", "headline": "Pogačar goes alone on the Tourmalet", "description": "Inside the final 5 km of the climb Pogačar and del Toro rode clear of Vingegaard and Seixas, and Pogačar then left his teammate. He crossed the summit 30 seconds ahead of Vingegaard and won at Gavarnie-Gèdre by 2:38, retaking yellow with a lead of 2:42. Race leader Træen crashed on the descent and lost half an hour." },
+    { "kmFromFinish": null, "location": "Col de Pertus, Le Lioran (Stage 10)", "headline": "Bastille Day attack reshapes the top ten", "description": "Pogačar attacked on the Col de Pertus, passed lone leader Richard Carapaz and won by 32 seconds from Evenepoel. Vingegaard lost 44 seconds on the stage, del Toro 1:31, and Evenepoel moved up to third overall." },
+    { "kmFromFinish": 1.6, "location": "Col du Haag, Le Markstein (Stage 14)", "headline": "Fourth stage win, lead out to 4:30", "description": "Pogačar accelerated 1.6 km from the summit and won alone. Del Toro and Seixas came in 38 seconds later, Vingegaard at 44, and the gap between first and second overall grew from 3:36 to 4:30." },
+    { "kmFromFinish": 20, "location": "Descent before the Plateau de Solaison (Stage 15)", "headline": "Vingegaard crashes out", "description": "Vingegaard and del Toro fell in the same incident on a technical section with 20 km to go. Del Toro remounted and finished third on the stage. Vingegaard, second overall at 4:30, abandoned with a suspected fractured collarbone. Evenepoel won the stage and moved into second." },
+    { "kmFromFinish": 6, "location": "Thonon-les-Bains ITT (Stage 16)", "headline": "Evenepoel wins the time trial, Lipowitz crashes out", "description": "Evenepoel won the 26.1 km time trial in 32:19, 28 seconds ahead of Pogačar, for a second stage win in a row. His teammate Florian Lipowitz, fifth overall, slid out on a right-hand bend 6 km from the finish and abandoned with a shoulder injury." },
+    { "kmFromFinish": 0.8, "location": "Alpe d'Huez (Stage 19)", "headline": "A record on Alpe d'Huez", "description": "Pogačar attacked from the favourites' group at the foot of the climb, caught a break containing Lenny Martinez and Richard Carapaz, and dropped Martinez 800 metres from the line for his fifth stage win and a new record time for the ascent. Evenepoel lost 2:39 on the day, Ayuso more than six minutes and Pidcock more than eight." },
+    { "kmFromFinish": 7, "location": "Descent of the Col de Sarenne (Stage 20)", "headline": "Kuss crashes twice while leading; Carapaz wins", "description": "Sepp Kuss had ridden clear on the Sarenne and led over the top. He crashed with 7 km to go, remounted still in front, and crashed again a kilometre later. Carapaz passed him to win the stage, having already made the mountains jersey safe on the Galibier. Behind, del Toro's attack on the Sarenne dropped Seixas and decided third place." },
+    { "kmFromFinish": 10.4, "location": "Butte Montmartre, Paris (Stage 21)", "headline": "Van der Poel and Pogačar attack in Paris", "description": "With the overall times already taken, Pogačar attacked on Montmartre and only van der Poel could follow. The two worked together through Paris with a lead of eight to ten seconds, and van der Poel held on in the sprint by centimetres ahead of his own teammate Jasper Philipsen." }
   ],
   "teamStories": [
     {
       "team": "UAE Team Emirates - XRG",
-      "verdict": "Back-to-back stage wins, GC at +6\"",
+      "verdict": "Yellow, white, six stages",
       "verdictClass": "win",
-      "narrative": "UAE enter the race with a clear plan for both GC and stage wins and execute it over the first two days: Pogačar's fastest finale split in the TTT earns the polka-dot jersey, and del Toro's Montjuïc attack gives UAE the Stage 2 win despite a mechanical delay. Pogačar sits second at +0:06, del Toro fourth at +0:16 — the team holds two GC cards in the top five.",
-      "riderIds": ["tadej-pogacar", "isaac-del-toro"]
-    },
-    {
-      "team": "Team Visma | Lease a Bike",
-      "verdict": "Yellow jersey, controlling but not dominant",
-      "verdictClass": "win",
-      "narrative": "Visma's collective TTT masterclass on Stage 1 puts Vingegaard in yellow from day one. On Stage 2, Jorgenson acts as road captain on the Montjuïc laps and Vingegaard finishes fourth, retaining the lead. The 6-second advantage over Pogačar is modest — Visma will need the mountains to extend it.",
-      "riderIds": ["jonas-vingegaard"]
+      "narrative": "The team of the race by any measure: first and third overall, the yellow and white jerseys and six stage wins, five for Tadej Pogačar and one for Isaac del Toro. Del Toro won on the second day, led Pogačar out at Les Angles and on the Tourmalet, and finished on the podium. Illness ran through the squad in the final week, with Adam Yates losing 26 minutes on stage 17 and Brandon McNulty abandoning on stage 18, and it changed nothing. On the last mountain stage Pogačar rode as del Toro's helper to protect third place.",
+      "riderIds": ["tadej-pogacar", "isaac-del-toro", "brandon-mcnulty", "adam-yates"]
     },
     {
       "team": "Red Bull - BORA - hansgrohe",
-      "verdict": "Solid double stage, Evenepoel on podium",
-      "verdictClass": "neutral",
-      "narrative": "Red Bull-Bora set the third-fastest TTT on Stage 1 and Evenepoel finishes third on Stage 2, earning a 4-second bonus to move to third in GC at +0:15. Both Evenepoel and Lipowitz remain in the top eight overall. The mountain stages will determine whether the team can challenge for victory.",
+      "verdict": "Second overall, two stages",
+      "verdictClass": "win",
+      "narrative": "The team came with two leaders and rode only for the overall. Remco Evenepoel was third after the opening weekend, slipped back on the Tourmalet, and then built the strongest final week of anyone but the winner: the mountain stage at the Plateau de Solaison, the Thonon time trial two days later and second on the last Alpine stage. Florian Lipowitz was fifth overall when he crashed out of that time trial. Second place at 6:26 was the best any rival managed.",
       "riderIds": ["remco-evenepoel", "florian-lipowitz"]
     },
     {
-      "team": "Netcompany INEOS Cycling Team",
-      "verdict": "TTT disrupted but Ganna impresses",
+      "team": "Lidl - Trek",
+      "verdict": "Green jersey and teams prize",
+      "verdictClass": "win",
+      "narrative": "Lidl-Trek wanted the overall, the sprints and the breakaways, and came away with most of it. Mads Pedersen won in Foix with Quinn Simmons second, took the green jersey that day and won the classification by scoring in breaks and at intermediate sprints deep into the Alps. Mattias Skjelmose finished sixth and Juan Ayuso seventh; Ayuso had been fifth until he was dropped at the foot of Alpe d'Huez on stage 19. Three riders that consistent won the team classification, which they had led since the first week.",
+      "riderIds": ["mads-pedersen", "mattias-skjelmose-jensen", "juan-ayuso-pesquera"]
+    },
+    {
+      "team": "EF Education - EasyPost",
+      "verdict": "Two stages and the polka dots",
+      "verdictClass": "win",
+      "narrative": "Richard Carapaz spent two weeks attacking without reward, including a solo on Bastille Day that Pogačar ended on the last climb, and then won twice in three days in the Alps, at Orcières-Merlette and on the second Alpe d'Huez stage. He took the mountains classification, the overall combativity prize and eighth place. Earlier, Sean Quinn sat second overall for two days after the Foix breakaway and Alex Baudin wore the polka dots after the first Pyrenean stage.",
+      "riderIds": ["richard-carapaz", "alex-baudin", "ben-healy"]
+    },
+    {
+      "team": "Decathlon CMA CGM Team",
+      "verdict": "Stage win and fourth at nineteen",
+      "verdictClass": "win",
+      "narrative": "Both halves of the plan worked. Olav Kooij won the first bunch sprint of the race in Pau and was on the podium of four more stages. Paul Seixas, 19, was third on two of Pogačar's mountain stages and started the final Alpine day 24 seconds off the podium. The team went all-in for him on the Col de Sarenne, del Toro turned the attack around, and Seixas finished fourth overall, second in the young rider classification.",
+      "riderIds": ["olav-kooij", "paul-seixas"]
+    },
+    {
+      "team": "Soudal Quick-Step",
+      "verdict": "Merlier wins three sprints",
+      "verdictClass": "win",
+      "narrative": "Tim Merlier was the fastest finisher in the race, winning in Bordeaux, Bergerac and Chalon-sur-Saône, twice after being boxed in. It was not enough for green against Pedersen's all-terrain scoring. Valentin Paret-Peintre chased the mountains jersey through the Alps and was a single point off the lead after stage 18 before Carapaz put it out of reach on the Galibier.",
+      "riderIds": ["tim-merlier"]
+    },
+    {
+      "team": "Alpecin-Premier Tech",
+      "verdict": "Three stages, one-two in Paris",
+      "verdictClass": "win",
+      "narrative": "Mathieu van der Poel won from a four-man group in Ussel and again on the Champs-Élysées after attacking over Montmartre with the yellow jersey. Jasper Philipsen's Tour was harder work: relegated from third in Nevers, beaten repeatedly by Merlier, he finally won in Voiron on stage 17 off van der Poel's lead-out, finished second in Paris behind his teammate and second in the points classification.",
+      "riderIds": ["mathieu-van-der-poel", "jasper-philipsen"]
+    },
+    {
+      "team": "Uno-X Mobility",
+      "verdict": "First yellow jersey, sprint win",
+      "verdictClass": "win",
+      "narrative": "Torstein Træen rode into the Foix breakaway and out of it in yellow, the first leader's jersey in the team's history, and held it for two days until the Tourmalet, where he was dropped and then crashed on the descent. Søren Wærenskjold was second in Bordeaux and won in Nevers with a long sprint at a record average speed. Tobias Halland Johannessen was second in Ussel and fifth on two Alpine stages.",
+      "riderIds": ["soren-waerenskjold"]
+    },
+    {
+      "team": "Team Jayco AlUla",
+      "verdict": "Schmid wins in Belfort",
+      "verdictClass": "win",
+      "narrative": "With no rider for the overall, the team raced for breakaways and Mauro Schmid delivered. He won the two-man sprint in Belfort on stage 13 after slipping clear on the run-in with Harold Tejada, then finished second in the Voiron sprint and second again from the break at Orcières-Merlette.",
+      "riderIds": ["michael-matthews"]
+    },
+    {
+      "team": "Team Visma | Lease a Bike",
+      "verdict": "Won day one, lost their leader",
+      "verdictClass": "loss",
+      "narrative": "Visma won the Barcelona team time trial and Jonas Vingegaard wore yellow for the opening days. He lost 2:38 on the Tourmalet and more at Le Lioran and Le Markstein, and was second overall at 4:30 when he crashed out on stage 15. The team turned to stage hunting. Matteo Jorgenson was third at Orcières-Merlette, and Sepp Kuss was fourth on the first Alpe d'Huez stage and leading the second when he crashed twice in the last 7 km, finishing third.",
+      "riderIds": ["jonas-vingegaard", "matteo-jorgenson"]
+    },
+    {
+      "team": "Bahrain - Victorious",
+      "verdict": "Martinez fifth overall",
       "verdictClass": "neutral",
-      "narrative": "Vauquelin's Stage 1 puncture disrupts Ineos's TTT plan, yet Ganna holds second place individually through pure TT strength. On Stage 2 the team's GC options are less visible as the race shifts to puncheur terrain. Ganna and the team enter France needing to define their overall objectives.",
-      "riderIds": ["filippo-ganna"]
+      "narrative": "Lenny Martinez carried the team. Between eighth and tenth overall through the middle of the race, he went into the break on stage 19, stayed with Pogačar on Alpe d'Huez until 800 metres from the top and finished second, then held his place on the final mountain stage to reach Paris fifth. There was little else to report from the rest of the squad.",
+      "riderIds": ["lenny-martinez"]
+    },
+    {
+      "team": "Pinarello-Q36.5 Pro Cycling Team",
+      "verdict": "Top ten on Tour debut",
+      "verdictClass": "neutral",
+      "narrative": "The team's first Tour was a one-man campaign. Tom Pidcock was third in Ussel after a mid-stage mechanical and third again in Belfort, where the big breakaway lifted him from tenth to fourth overall for a day. He lost more than eight minutes on the first Alpe d'Huez stage and nearly as much on the second, and finished ninth without the stage win he had been chasing.",
+      "riderIds": ["tom-pidcock"]
+    },
+    {
+      "team": "TotalEnergies",
+      "verdict": "Jegat in the top ten again",
+      "verdictClass": "neutral",
+      "narrative": "Jordan Jegat rode into the top ten through breakaways for the second year running and finished tenth, 33 minutes down. Anthony Turgis added a handful of top-ten stage finishes, and the team was in the early move most days.",
+      "riderIds": []
+    },
+    {
+      "team": "Netcompany INEOS Cycling Team",
+      "verdict": "Bright start, little after",
+      "verdictClass": "loss",
+      "narrative": "The opening team time trial was the high point: second place, with Filippo Ganna setting the second-best individual time after a puncture for Kévin Vauquelin left him to finish the job alone. Vauquelin dropped out of the overall fight on the second day and was sixth from the break in Foix. Egan Bernal was tenth overall after the Pyrenees and faded to twentieth, and Thymen Arensman was seventh in the time trial.",
+      "riderIds": ["filippo-ganna", "kevin-vauquelin", "egan-bernal", "thymen-arensman"]
+    },
+    {
+      "team": "NSN Cycling Team",
+      "verdict": "Girmay close, no win",
+      "verdictClass": "neutral",
+      "narrative": "Biniam Girmay was third in Bordeaux, second in Bergerac and close in most of the other sprints, and for a time was within reach of the green jersey before his challenge faded in the last week. Lewis Askey was fourth in Voiron. The team has not won a Tour stage since 2023.",
+      "riderIds": ["biniam-girmay"]
+    },
+    {
+      "team": "XDS Astana Team",
+      "verdict": "Two second places",
+      "verdictClass": "neutral",
+      "narrative": "Max Kanter was second to Kooij in Pau and fourth in Bordeaux, and Harold Tejada was beaten by Mauro Schmid in the two-man sprint in Belfort. Seven top-ten stage finishes in all, and no win.",
+      "riderIds": []
+    },
+    {
+      "team": "Cofidis",
+      "verdict": "Fretin third in Nevers",
+      "verdictClass": "neutral",
+      "narrative": "All of the team's results came from Milan Fretin in the sprints: third on stage 11 in Nevers, fifth the next day in Chalon-sur-Saône, and five top-ten finishes in total.",
+      "riderIds": []
+    },
+    {
+      "team": "Movistar Team",
+      "verdict": "Leader out early",
+      "verdictClass": "loss",
+      "narrative": "Cian Uijtdebroeks started the race unwell and was gone within days of the Grand Départ, which left the team hunting breakaways. Raúl García Pierna was third in Foix on stage 4. That was the only podium.",
+      "riderIds": []
+    },
+    {
+      "team": "Lotto Intermarché",
+      "verdict": "Artz: five top tens",
+      "verdictClass": "neutral",
+      "narrative": "No stage win and nobody near the overall, but the team was visible. Huub Artz finished in the top ten five times, with fourth in a bunch sprint his best, and Baptiste Veistroffer was a regular attacker on the flat stages and the first to go clear in Paris.",
+      "riderIds": []
+    },
+    {
+      "team": "Tudor Pro Cycling Team",
+      "verdict": "Voisard eleventh overall",
+      "verdictClass": "neutral",
+      "narrative": "Yannis Voisard finished eleventh overall, one place outside the top ten, and Rick Pluimers was fifth in the Voiron sprint. The team's bigger names made no impression on the race.",
+      "riderIds": []
+    },
+    {
+      "team": "Groupama - FDJ United",
+      "verdict": "Seven top tens, nothing more",
+      "verdictClass": "loss",
+      "narrative": "The team placed riders in breaks and collected seven top-ten stage finishes, several of them from Clément Russo in the sprints, without ever threatening a win. Romain Grégoire, 22nd in Foix on stage 4, had a Tour below his season's form.",
+      "riderIds": ["romain-gregoire1"]
+    },
+    {
+      "team": "Team Picnic PostNL",
+      "verdict": "Fifth in Bergerac the peak",
+      "verdictClass": "loss",
+      "narrative": "Pavel Bittner was fifth in the Bergerac sprint on stage 8, and was the rider impeded in Nevers when Philipsen was relegated. Otherwise the team was rarely seen at the front of the race or in its breakaways.",
+      "riderIds": []
+    },
+    {
+      "team": "Caja Rural - Seguros RGA",
+      "verdict": "Quiet debut for the wildcard",
+      "verdictClass": "loss",
+      "narrative": "The Spanish team set the early benchmark in the Barcelona team time trial in front of a home crowd and was seldom prominent again. Its one top-ten stage finish came from Fernando Gaviria, ninth in Nevers, a day before he crashed out of the sprint in Chalon-sur-Saône with a broken collarbone.",
+      "riderIds": []
     }
   ],
   "riderPerformances": [
-    {
-      "riderId": "jonas-vingegaard",
-      "name": "Jonas Vingegaard",
-      "team": "Team Visma | Lease a Bike",
-      "role": "leader",
-      "position": 1,
-      "gap": null,
-      "narrative": "Vingegaard claims yellow at the first opportunity in Stage 1, attacking his own Visma teammates on the Montjuïc climb to record 21'47'' — the fastest individual time of the day. In Stage 2 he controls from yellow, finishes fourth in the same time as the stage winner, and retains the race lead. After two stages the Dane leads by 6 seconds — a small margin that reflects how tightly balanced this Tour is shaping up.",
-      "keyMoments": [
-        { "km": 16, "what": "Stage 1: Solos away from Visma on Montjuïc climb, fastest of the day" },
-        { "km": 168.5, "what": "Stage 2: Finishes fourth same time, retains yellow" }
-      ],
-      "incident": null
-    },
     {
       "riderId": "tadej-pogacar",
       "name": "Tadej Pogačar",
       "team": "UAE Team Emirates - XRG",
       "role": "leader",
-      "position": 2,
-      "gap": "+0:06",
-      "narrative": "Pogačar posts the fastest finale split in Stage 1's TTT — taking the polka-dot jersey — but finishes 12 seconds behind Vingegaard. In Stage 2 he controls UAE's Montjuïc strategy and crosses in the same time as del Toro, earning a 6-second time bonus to cut his overall deficit to 6 seconds. He celebrates del Toro's win with a symbolic lift at the finish — UAE's dual-captain approach is working precisely as planned.",
+      "position": 1,
+      "gap": null,
+      "narrative": "Five stage wins and a fifth Tour. He lost twelve seconds to Vingegaard in the opening team time trial and had them back by stage 3, when he won at Les Angles. He gave the jersey away to the Foix breakaway and took it back two days later with a solo over the Tourmalet that put 2:38 into Vingegaard. Le Lioran on Bastille Day and the Col du Haag in the Vosges added two more wins and nearly two more minutes. He was second to Evenepoel at Solaison and in the time trial, then set a record on Alpe d'Huez for his fifth stage. On the final mountain day he rode for del Toro's podium place, and on the last stage he attacked on Montmartre in the yellow jersey for no reason but the racing.",
       "keyMoments": [
-        { "km": 16, "what": "Stage 1: Fastest over last 3.7 km, takes polka-dot jersey" },
-        { "km": 168.5, "what": "Stage 2: Sits on del Toro's wheel to control rivals, earns 6-second bonus" }
-      ],
-      "incident": null
-    },
-    {
-      "riderId": "isaac-del-toro",
-      "name": "Isaac del Toro",
-      "team": "UAE Team Emirates - XRG",
-      "role": "leader",
-      "position": 4,
-      "gap": "+0:16",
-      "narrative": "Del Toro plays a measured support role in Stage 1 (sixth on GC at +26'') before delivering UAE's Stage 2 victory despite a mid-stage mechanical. His counterattack through the final Montjuïc corner is executed with remarkable composure for a 22-year-old in just his second Tour. The win makes him only the second Mexican in Tour history to win a stage and moves him to fourth in GC at +0:16.",
-      "keyMoments": [
-        { "km": 108, "what": "Stage 2: Mechanical forces roadside wait for replacement bike" },
-        { "km": 167, "what": "Stage 2: Chases Skjelmose then attacks to win the stage" }
+        { "km": null, "what": "Stage 3: won at Les Angles, took yellow on countback" },
+        { "km": null, "what": "Stage 6: solo over the Tourmalet, won by 2:38, retook yellow" },
+        { "km": null, "what": "Stage 10: attacked on the Col de Pertus, won at Le Lioran" },
+        { "km": 1.6, "what": "Stage 14: fourth stage win at Le Markstein, lead out to 4:30" },
+        { "km": 0.8, "what": "Stage 19: record ascent of Alpe d'Huez, fifth stage win" }
       ],
       "incident": null
     },
@@ -144,49 +216,45 @@
       "name": "Remco Evenepoel",
       "team": "Red Bull - BORA - hansgrohe",
       "role": "leader",
+      "position": 2,
+      "gap": "+6:26",
+      "narrative": "Third after the opening weekend in Barcelona, fourth after the Tourmalet, and stronger with each mountain stage after that. He fought back from difficulty to finish second at Le Lioran and moved up to third overall. At the Plateau de Solaison he covered two attacks from del Toro inside the final kilometre and won the sprint, his first Tour mountain stage, and two days later he won the Thonon time trial by 28 seconds. He lost 2:39 to Pogačar on the first Alpe d'Huez stage and took 45 seconds back on the second, finishing second overall with two stage wins.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 10: second at Le Lioran, up to third overall" },
+        { "km": null, "what": "Stage 15: won at the Plateau de Solaison, up to second overall" },
+        { "km": null, "what": "Stage 16: won the Thonon-les-Bains time trial by 28 seconds" },
+        { "km": null, "what": "Stage 20: second on the final mountain stage, gap cut to 6:26" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "isaac-del-toro",
+      "name": "Isaac del Toro",
+      "team": "UAE Team Emirates - XRG",
+      "role": "leader",
       "position": 3,
-      "gap": "+0:15",
-      "narrative": "Evenepoel delivers a textbook opening at the Tour — third-fastest TTT on Stage 1 (+0:19 on Vingegaard) and third in the Stage 2 bunch sprint on Montjuïc, earning a 4-second bonus to move to third overall at +0:15. Red Bull-Bora look capable of contesting the overall. The Belgian will need the mountains to close the remaining gap to Vingegaard.",
+      "gap": "+9:42",
+      "narrative": "Won stage 2 on Montjuïc after a mechanical and a roadside wait, which made him only the second Mexican rider to win a Tour stage, then worked for Pogačar at Les Angles and on the Tourmalet and was still third on that stage. A bad day at Le Lioran dropped him to seventh. He came back with second at Le Markstein, survived the crash that ended Vingegaard's race, and finished third at Solaison to move onto the podium. With Seixas 24 seconds behind going into the last mountain stage, he attacked on the Col de Sarenne and settled it. Third overall and the white jersey.",
       "keyMoments": [
-        { "km": 168.5, "what": "Stage 2: Third across the line, earns 4-second GC bonus" }
+        { "km": null, "what": "Stage 2: won on the Montjuïc circuit after a mid-stage bike change" },
+        { "km": null, "what": "Stage 10: lost 1:31 at Le Lioran, fell from third to seventh" },
+        { "km": 20, "what": "Stage 15: crashed with Vingegaard, remounted, third on the stage and third overall" },
+        { "km": null, "what": "Stage 20: dropped Seixas on the Sarenne to secure the podium" }
       ],
       "incident": null
     },
     {
-      "riderId": "florian-lipowitz",
-      "name": "Florian Lipowitz",
-      "team": "Red Bull - BORA - hansgrohe",
+      "riderId": "paul-seixas",
+      "name": "Paul Seixas",
+      "team": "Decathlon CMA CGM Team",
       "role": "leader",
-      "position": 8,
-      "gap": "+0:45",
-      "narrative": "Lipowitz started the Tour eighth in GC at +0:35 after the TTT and finishes eighth overall after Stage 2 at +0:45. The German climber concedes 10 seconds to the stage-winner group on the hilly Montjuïc — terrain not ideally suited to his pure climbing strength. He will look to the Pyrénées and Alps to make his GC mark.",
-      "keyMoments": [],
-      "incident": null
-    },
-    {
-      "riderId": "filippo-ganna",
-      "name": "Filippo Ganna",
-      "team": "Netcompany INEOS Cycling Team",
-      "role": "leader",
-      "position": null,
-      "gap": null,
-      "narrative": "Ganna's Stage 1 TTT is his standout moment — carrying Ineos alone after Vauquelin's puncture to post 21'55'', second-best individual time on the day. The specialist is not expected to contest Stage 2's puncheur finale and is not in the top ten on the stage. His Tour role is likely to be limited to TT stages ahead.",
+      "position": 4,
+      "gap": "+11:56",
+      "narrative": "At 19 he was one of the last three riders with Pogačar on the Tourmalet, finished third at Le Lioran and third again at Le Markstein, and climbed to fourth overall after two weeks. He was fourth in the time trial and went into the final mountain stage 24 seconds behind del Toro. His team attacked for him on the Col de Sarenne, del Toro answered, and Seixas lost 1:50. Fourth in Paris, second in the young rider classification.",
       "keyMoments": [
-        { "km": 19.6, "what": "Stage 1: Second-best individual TTT time (21'55'') after carrying the team solo" }
-      ],
-      "incident": null
-    },
-    {
-      "riderId": "mathieu-van-der-poel",
-      "name": "Mathieu van der Poel",
-      "team": "Alpecin-Premier Tech",
-      "role": "helper",
-      "position": null,
-      "gap": null,
-      "narrative": "Van der Poel sets an interim TTT best of 22'26'' in Stage 1 and anchors Alpecin-Premier Tech to 11th individually. On Stage 2 he is dropped on the final Montjuïc ascent as the lead group reduces, confirming this Tour's hilly circuit stages are not his preferred hunting ground. He will target sprint and classics-style stage opportunities in the weeks ahead.",
-      "keyMoments": [
-        { "km": 19.6, "what": "Stage 1: Sets interim best time of 22'26'' for Alpecin-Premier Tech" },
-        { "km": 162, "what": "Stage 2: Dropped on the final Montjuïc ascent" }
+        { "km": null, "what": "Stage 10: third at Le Lioran" },
+        { "km": null, "what": "Stage 14: third at Le Markstein, up to fourth overall" },
+        { "km": null, "what": "Stage 20: dropped on the Sarenne, podium bid ended" }
       ],
       "incident": null
     },
@@ -195,11 +263,52 @@
       "name": "Lenny Martinez",
       "team": "Bahrain - Victorious",
       "role": "leader",
-      "position": 9,
-      "gap": "+0:53",
-      "narrative": "Martinez finishes 15th in GC after the TTT (+0:50) and then moves to ninth overall after a solid Stage 2 performance (eighth at +0:03). The young Frenchman punches above Bahrain's TTT weight, gaining three positions across two stages. He enters the Pyrénées as a dark horse for the mountain stages.",
+      "position": 5,
+      "gap": "+13:02",
+      "narrative": "Ninth overall after the opening weekend and still around there after two weeks, having lost two minutes at Le Lioran. His race turned on stage 19. He got into the break, answered every attack from Carapaz on Alpe d'Huez, held Pogačar's wheel until 800 metres from the line and finished second, six seconds back, which moved him from seventh to fifth. He lost two seconds to the yellow jersey on the last mountain stage and kept the place.",
       "keyMoments": [
-        { "km": 168.5, "what": "Stage 2: Eighth in the stage, moves to ninth overall" }
+        { "km": 0.8, "what": "Stage 19: second on Alpe d'Huez from the break, up to fifth overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "mattias-skjelmose-jensen",
+      "name": "Mattias Skjelmose",
+      "team": "Lidl - Trek",
+      "role": "leader",
+      "position": 6,
+      "gap": "+14:59",
+      "narrative": "Lost a minute and a half on the first summit finish at Les Angles and spent the rest of the race recovering ground. He was in the chase group over the Tourmalet, sixth at Le Lioran, and third in the Thonon time trial, where he held the provisional lead until Evenepoel's ride. He passed teammate Ayuso in the standings on Alpe d'Huez and finished sixth.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 16: third in the time trial" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "juan-ayuso-pesquera",
+      "name": "Juan Ayuso",
+      "team": "Lidl - Trek",
+      "role": "leader",
+      "position": 7,
+      "gap": "+17:48",
+      "narrative": "In the top six overall from the Tourmalet to the Alps, with fifth at Le Lioran and sixth at Le Markstein. The Alps undid it. He was dropped at the very foot of Alpe d'Huez on stage 19 and lost more than six minutes, falling to seventh. The next day he attacked early on the Croix de Fer and rode in the break.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 19: dropped at the foot of Alpe d'Huez, fell from fifth to seventh" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "richard-carapaz",
+      "name": "Richard Carapaz",
+      "team": "EF Education - EasyPost",
+      "role": "stage-hunter",
+      "position": 8,
+      "gap": "+20:00",
+      "narrative": "More than ten minutes down after the Tourmalet and free to attack from then on. He was alone in front at Le Lioran when Pogačar caught him on the final climb. In the Alps it came together: a solo win from the break at Orcières-Merlette on stage 18, third on Alpe d'Huez the next day, and a second win on stage 20 after taking maximum points on the Croix de Fer and Galibier. Two stages, the mountains jersey for the second time, the combativity prize and eighth overall.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 10: caught by Pogačar on the Col de Pertus after a long solo" },
+        { "km": 3.2, "what": "Stage 18: solo win at Orcières-Merlette" },
+        { "km": 6, "what": "Stage 20: won at Alpe d'Huez and sealed the mountains classification" }
       ],
       "incident": null
     },
@@ -208,84 +317,208 @@
       "name": "Tom Pidcock",
       "team": "Pinarello-Q36.5 Pro Cycling Team",
       "role": "leader",
-      "position": 10,
-      "gap": "+1:00",
-      "narrative": "Pidcock follows the lead group through Stage 2's Montjuïc laps to finish tenth at +0:03 on the stage, moving to tenth overall at +1:00. His ability to stay with the best on the hilly circuit signals that the British climber has the legs for the mountain stages ahead, where he will target stage wins.",
+      "position": 9,
+      "gap": "+29:28",
+      "narrative": "Tenth after the opening weekend, then eight minutes lost on the Tourmalet. He raced for stages from there: third in Ussel after a mechanical, third in Belfort from the big breakaway, which carried him to fourth overall. It did not last. He lost 3:44 at Le Markstein the next day, more than eight minutes on the first Alpe d'Huez stage and almost eight on the second, and finished ninth.",
       "keyMoments": [
-        { "km": 168.5, "what": "Stage 2: Tenth in stage, tenth overall — confirms mountain form" }
+        { "km": null, "what": "Stage 9: third in the four-man sprint in Ussel" },
+        { "km": null, "what": "Stage 13: third in Belfort, up from tenth to fourth overall" },
+        { "km": null, "what": "Stage 19: lost 8:22 on Alpe d'Huez" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "jonas-vingegaard",
+      "name": "Jonas Vingegaard",
+      "team": "Team Visma | Lease a Bike",
+      "role": "leader",
+      "position": "DNF",
+      "gap": "DNF (stage 15)",
+      "narrative": "Took the first yellow jersey in Barcelona by riding away from his own team on Montjuïc and held it for two days. He finished second on the Tourmalet stage, 2:38 down, then lost a further 54 seconds at Le Lioran and another 54 at Le Markstein. He was second overall at 4:30 when he crashed with 20 km to go on stage 15 and abandoned with a suspected fractured collarbone.",
+      "keyMoments": [
+        { "km": 3.7, "what": "Stage 1: fastest individual time in the team time trial, first yellow jersey" },
+        { "km": null, "what": "Stage 6: second on the Tourmalet stage, 2:38 behind Pogačar" },
+        { "km": 20, "what": "Stage 15: crashed and abandoned while second overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "florian-lipowitz",
+      "name": "Florian Lipowitz",
+      "team": "Red Bull - BORA - hansgrohe",
+      "role": "leader",
+      "position": "DNF",
+      "gap": "DNF (stage 16)",
+      "narrative": "Rode steadily in Evenepoel's shadow: sixth on the Tourmalet stage, fourth at Le Lioran, fifth at the Plateau de Solaison, and fifth overall after fifteen stages. He crashed on a right-hand bend 6 km from the end of the stage 16 time trial, hurt his shoulder and abandoned.",
+      "keyMoments": [
+        { "km": 6, "what": "Stage 16: crashed in the time trial and abandoned while fifth overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "mads-pedersen",
+      "name": "Mads Pedersen",
+      "team": "Lidl - Trek",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Won stage 4 in Foix from the breakaway, with two teammates alongside him, and took the green jersey that day. He won the classification by scoring where the pure sprinters could not: in breaks, at intermediate sprints in the mountains, in reduced finishes. On stage 20 he bridged to the break over the Croix de Fer solely for the intermediate sprint, which put him 82 points ahead of Philipsen. He was third on the Champs-Élysées and won the points classification.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 4: won in Foix from the break, took the green jersey" },
+        { "km": null, "what": "Stage 20: won the intermediate sprint from the break to make green safe" },
+        { "km": null, "what": "Stage 21: third in Paris" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "tim-merlier",
+      "name": "Tim Merlier",
+      "team": "Soudal Quick-Step",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Third in the first sprint in Pau, then the winner of the next two, in Bordeaux and Bergerac, both times after losing position in the final kilometre. He made it three in Chalon-sur-Saône on stage 12. No other sprinter won more than once in a bunch finish.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 7: won in Bordeaux" },
+        { "km": null, "what": "Stage 8: won in Bergerac" },
+        { "km": null, "what": "Stage 12: won in Chalon-sur-Saône" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "mathieu-van-der-poel",
+      "name": "Mathieu van der Poel",
+      "team": "Alpecin-Premier Tech",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Dropped on Montjuïc on stage 2, he won the four-man sprint in Ussel on stage 9. He led Philipsen out for the win in Voiron, then produced the finish of the race in Paris: clear over Montmartre with Pogačar, and first across the line by centimetres with the sprinters closing. Two stage wins.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 9: won the four-man sprint in Ussel" },
+        { "km": null, "what": "Stage 17: led out Philipsen's win in Voiron" },
+        { "km": 10.4, "what": "Stage 21: attacked over Montmartre and won on the Champs-Élysées" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "jasper-philipsen",
+      "name": "Jasper Philipsen",
+      "team": "Alpecin-Premier Tech",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Fifth, fifth and fourth in the first three sprints, then relegated from third to nineteenth in Nevers for impeding Pavel Bittner. He was third in Chalon-sur-Saône and got his win at last in Voiron on stage 17, in a reduced sprint off van der Poel's lead-out. Second in Paris behind his teammate and second in the points classification.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 11: relegated from third in Nevers" },
+        { "km": null, "what": "Stage 17: won the sprint in Voiron" },
+        { "km": null, "what": "Stage 21: second in Paris behind teammate van der Poel" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "olav-kooij",
+      "name": "Olav Kooij",
+      "team": "Decathlon CMA CGM Team",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Won the first bunch sprint of the race in Pau on stage 5, launching early after a late crash split the field. He was third in Bergerac, second in Nevers and in Chalon-sur-Saône, third in Voiron and fifth in Paris.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 5: won the sprint in Pau" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "soren-waerenskjold",
+      "name": "Søren Wærenskjold",
+      "team": "Uno-X Mobility",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Second to Merlier in Bordeaux, then the winner in Nevers on stage 11 with a long-range sprint at the end of the fastest road stage the Tour has run, 50.9 km/h.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 7: second in Bordeaux" },
+        { "km": null, "what": "Stage 11: won in Nevers" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "biniam-girmay",
+      "name": "Biniam Girmay",
+      "team": "NSN Cycling Team",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Consistent and winless. Sixth in Pau, third in Bordeaux, second in Bergerac, fifth in Nevers and fourth in Chalon-sur-Saône kept him in the green jersey contest into the final week, when the mountains and Pedersen's breakaway points took it out of reach.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 8: second in Bergerac" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "filippo-ganna",
+      "name": "Filippo Ganna",
+      "team": "Netcompany INEOS Cycling Team",
+      "role": "domestique",
+      "position": null,
+      "gap": null,
+      "narrative": "Set the second-best individual time in the Barcelona team time trial, finishing alone after Kévin Vauquelin's puncture, and was fifth in Ussel on stage 9, six seconds behind the winning group. He was on the edge of the top ten in the Thonon time trial.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 1: second-best individual time in the team time trial" },
+        { "km": null, "what": "Stage 9: fifth in Ussel" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "brandon-mcnulty",
+      "name": "Brandon McNulty",
+      "team": "UAE Team Emirates - XRG",
+      "role": "domestique",
+      "position": "DNF",
+      "gap": "DNF (stage 18)",
+      "narrative": "Set the tempo for Pogačar on Montjuïc on stage 2 and was fifth in Belfort from the big breakaway on stage 13. He fell ill with the virus that went through the UAE team after the second rest day and abandoned with 21 km to go on stage 18, the first of the team's riders to leave the race.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 13: fifth in Belfort from the breakaway" },
+        { "km": 21, "what": "Stage 18: abandoned through illness" }
       ],
       "incident": null
     }
   ],
   "incidents": {
-    "crashes": [],
-    "abandons": [],
-    "mechanicals": [
-      {
-        "name": "Kévin Vauquelin",
-        "team": "Netcompany INEOS Cycling Team",
-        "detail": "Stage 1: Puncture near checkpoint 3 forced bike change, disrupting Ineos TTT plan"
-      },
-      {
-        "name": "Isaac del Toro",
-        "team": "UAE Team Emirates - XRG",
-        "detail": "Stage 2: Mechanical issue ~60 km from finish; radio miscommunication left him roadside. Rejoined within 10 km and went on to win."
-      }
+    "crashes": [
+      { "location": "Stage 6, descent of the Col du Tourmalet", "description": "Race leader Torstein Træen, already dropped on the climb, crashed after touching wheels with a teammate. He remounted and finished almost half an hour down." },
+      { "location": "Stage 12, Chalon-sur-Saône", "description": "Fernando Gaviria crashed about 500 metres from the line in the bunch sprint, bringing down several riders. He abandoned with a fractured collarbone." },
+      { "riderId": "jonas-vingegaard", "km": 20, "location": "Stage 15, before the Plateau de Solaison", "description": "Jonas Vingegaard and Isaac del Toro crashed together on a technical section while Visma were setting the pace. Del Toro continued; Vingegaard abandoned with a suspected fractured collarbone." },
+      { "riderId": "florian-lipowitz", "km": 6, "location": "Stage 16, Thonon-les-Bains time trial", "description": "Florian Lipowitz slid out on a sharp right-hand bend and hit the kerb. He abandoned with a shoulder injury." },
+      { "km": 7, "location": "Stage 20, descent of the Col de Sarenne", "description": "Sepp Kuss crashed twice within about a kilometre while leading the stage alone. He remounted both times and finished third." }
+    ],
+    "abandons": [
+      { "riderId": "jonas-vingegaard", "km": 20, "reason": "Crashed on stage 15 while second overall at 4:30; suspected fractured collarbone." },
+      { "riderId": "florian-lipowitz", "km": 6, "reason": "Crashed in the stage 16 time trial while fifth overall; shoulder injury." },
+      { "riderId": "brandon-mcnulty", "km": 21, "reason": "Illness on stage 18, part of a virus that went through the UAE team in the final week." }
+    ],
+    "controversies": [
+      { "description": "Stage 11: Jasper Philipsen was relegated from third to nineteenth in the Nevers sprint for impeding Pavel Bittner." },
+      { "description": "Stage 21 was shortened from about 160 km to 89 km because wildfires elsewhere in France required police and emergency resources, and the jury took the overall times before the Montmartre laps for safety reasons. Stage 9 had earlier been cut from 185.5 km to 154.6 km under a red heat alert." }
     ]
   },
   "aftermath": {
-    "headline": "Race in progress — 18 stages remaining after Stage 3.",
+    "headline": "Five Tours, alongside Anquetil, Merckx, Hinault and Induráin",
     "quotes": [],
-    "body": "After Stage 3, Tadej Pogacar leads the Tour de France in yellow — level on aggregate time with Jonas Vingegaard, ahead only on stage-win countback. UAE hold two riders in the top four (Pogacar 1st, del Toro 4th at +0:24), while Evenepoel sits third at +0:23 for Red Bull-Bora. Stage 4 (Carcassonne → Foix, hilly, 182 km) on July 7 offers another terrain that suits the puncheurs and could further separate the GC contenders. Skjelmose's Stage 3 time loss has dramatically altered the secondary GC narrative."
+    "body": "Pogačar's wins in 2020, 2021, 2024, 2025 and 2026 make him the fifth rider to take the Tour five times. This one was won on the climbs, with stage victories in the Pyrenees, the Massif Central, the Vosges and the Alps, and by the last mountain stage his lead was large enough that he spent it working for a teammate. UAE finished with first and third overall, the yellow and white jerseys and six stages.\n\nBehind him the order was shaped by who stayed upright. Vingegaard and Lipowitz both crashed out of the top five in the space of three days. Evenepoel, with two stages and second place, and del Toro, on the podium and in white, were the riders who gained most. Paul Seixas finished fourth at 19 and Lenny Martinez fifth, two French riders in the first five.\n\nMads Pedersen won the points classification, 82 points clear of Philipsen before Paris. Richard Carapaz won the mountains classification for the second time, with two stages and the overall combativity award. Lidl-Trek won the team classification. Ten teams won a stage, Tim Merlier's three making him the most successful sprinter. The 2027 race starts in Edinburgh."
   },
   "sources": [
-    {
-      "url": "https://www.letour.fr/en/news/2026/stage-1/montjuics-magic-smiles-on-vingegaard/1333818",
-      "publication": "Tour de France Official",
-      "title": "Montjuïc's magic smiles on Vingegaard",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-1-results-tdf-2026/",
-      "publication": "Cycling Stage",
-      "title": "Tour de France 2026: Visma wins TTT, Vingegaard takes yellow jersey",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.theguardian.com/sport/live/2026/jul/04/tour-de-france-2026-stage-one-race-begins-with-team-time-trial-in-barcelona-live",
-      "publication": "The Guardian",
-      "title": "Tour de France 2026 stage one: Vingegaard in yellow after team time trial success",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-2-results-tdf-2026/",
-      "publication": "Cycling Stage",
-      "title": "Tour de France 2026: Del Toro triumphs, Vingegaard still leads",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.reuters.com/sports/del-toro-wins-tour-de-france-stage-two-pogacar-closes-vingegaard-2026-07-05/",
-      "publication": "Reuters",
-      "title": "Del Toro wins Tour de France stage two as Pogacar closes in on Vingegaard",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.usatoday.com/story/sports/cycling/tourdefrance/2026/07/05/tour-de-france-standings-results-stage-2/90811727007/",
-      "publication": "USA Today",
-      "title": "2026 Tour de France standings, results: Mexico's Del Toro wins Stage 2",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-3-results-tdf-2026/",
-      "publication": "Cycling Stage",
-      "title": "Tour de France 2026: Pogacar strikes double in Les Angles",
-      "lang": "en"
-    },
-    {
-      "url": "https://www.letour.fr/en/rankings/stage-3",
-      "publication": "Tour de France Official",
-      "title": "Official classifications of Tour de France 2026 — Stage 3",
-      "lang": "en"
-    }
+    { "url": "https://apnews.com/article/tour-de-france-general-news-cycling-674c318bb10faf3e81f745e0fdbe3efe", "publication": "AP News", "title": "Tour de France Results", "lang": "en" },
+    { "url": "https://procyclinguk.com/tour-de-france-2026-final-results-and-classification-winners/", "publication": "ProCyclingUK", "title": "Who won the Tour de France 2026? Final results and classification winners", "lang": "en" },
+    { "url": "https://www.cyclingnews.com/pro-cycling/racing/tour-de-france-gc-standings-2026/", "publication": "Cyclingnews", "title": "Tour de France final GC standings – No changes to top 10 as Tadej Pogačar puts on a show in Paris and confirms fifth title", "lang": "en" },
+    { "url": "https://www.letour.fr/en/news/2026/stage-21/van-der-poel-and-pogacar-illuminate-paris/1356643", "publication": "Tour de France Official", "title": "Van der Poel and Pogacar illuminate Paris", "lang": "en" },
+    { "url": "https://www.bbc.com/sport/cycling/articles/c07r8d4d2z5o", "publication": "BBC Sport", "title": "Tour de France 2026: Tadej Pogacar wins fifth Tour as Mathieu van der Poel takes stage 21", "lang": "en" },
+    { "url": "https://www.cyclist.co.uk/in-depth/we-graded-every-teams-2026-tour-de-france", "publication": "Cyclist", "title": "We graded every team's 2026 Tour de France", "lang": "en" },
+    { "url": "https://www.tuttobiciweb.it/article/2026/07/26/1785078306/tdf2026-paris-final-stage-?lang=en", "publication": "Tuttobiciweb", "title": "Stagi's ratings: absolute dominance UAE with the absolute dominator", "lang": "en" },
+    { "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-21-results-tdf-2026/", "publication": "Cycling Stage", "title": "Tour de France 2026 stage 21 results", "lang": "en" },
+    { "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-20-results-tdf-2026/", "publication": "Cycling Stage", "title": "Tour de France 2026 stage 20 results", "lang": "en" },
+    { "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-15-results-tdf-2026/", "publication": "Cycling Stage", "title": "Tour de France 2026 stage 15 results", "lang": "en" },
+    { "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-6-results-tdf-2026/", "publication": "Cycling Stage", "title": "Tour de France 2026 stage 6 results", "lang": "en" },
+    { "url": "https://www.cyclingstage.com/tour-de-france-2026-results/stage-1-results-tdf-2026/", "publication": "Cycling Stage", "title": "Tour de France 2026: Visma wins TTT, Vingegaard takes yellow jersey", "lang": "en" }
   ]
 }

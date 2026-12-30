@@ -2,80 +2,253 @@
   "raceId": "tour-de-suisse-2026",
   "raceName": "Tour de Suisse",
   "raceDate": "2026-06-17",
-  "researchedAt": "2026-06-20T18:30:00Z",
-  "inProgress": true,
-  "tldr": "Through four stages, Tadej Pogačar owns the Tour de Suisse. He blew the race apart on day one with a 71-kilometre solo in Sondrio, defended the lead across two hilly breakaway days in Locarno (won by Romain Grégoire) and Bad Ragaz (won by his own UAE teammate Jhonatan Narváez), then won the stage 4 time trial in Aarburg by four hundredths of a second over Mathieu van der Poel. He leads Richard Carapaz by 4:22 with only the final mountain stage to come.",
+  "researchedAt": "2026-12-30T08:55:01Z",
+  "inProgress": false,
+  "tldr": "Tadej Pogačar won the Tour de Suisse at his first attempt, and by the biggest margin the race has seen since 1959. He settled it on day one with a 71-kilometre solo around Sondrio, won the Aarburg time trial by four hundredths of a second over Mathieu van der Poel, then caught Lenny Martinez inside the final kilometre of the queen stage at Villars-sur-Ollon for a third stage win. Richard Carapaz finished second at 6:32 and Mathias Vacek third at 6:53.",
   "podium": [
-    { "position": 1, "riderId": "tadej-pogacar", "name": "Pogačar Tadej", "team": "UAE Team Emirates - XRG", "gap": "race leader, GC in progress" },
-    { "position": 2, "name": "Richard Carapaz", "team": "EF Education - EasyPost", "gap": "+4:22" },
-    { "position": 3, "name": "Mathias Vacek", "team": "Lidl - Trek", "gap": "+4:27" }
+    { "position": 1, "riderId": "tadej-pogacar", "name": "Tadej Pogačar", "team": "UAE Team Emirates - XRG", "gap": "winner, 15h 08m 43s" },
+    { "position": 2, "riderId": "richard-carapaz", "name": "Richard Carapaz", "team": "EF Education - EasyPost", "gap": "+6:32" },
+    { "position": 3, "name": "Mathias Vacek", "team": "Lidl - Trek", "gap": "+6:53" }
   ],
   "narrative": {
-    "headline": "Pogačar's day-one ambush has the race in a stranglehold",
-    "openingMoves": "Pogačar settled the question of who is strongest on the opening road stage. On the 144 km hilly loop around Sondrio he attacked with just over 71 kilometres to go, caught the lone breakaway, and soloed to victory and the first leader's jersey. Only Richard Carapaz had the nerve to chase, finishing second at 2:14; Andrea Bagioli was third. By the end of day one the GC margin was already 2:22.",
-    "raceUnfolds": "The next two hilly stages went to the breakaway while Pogačar managed his lead. In Locarno (stage 2) a fourteen-rider move thinned to six, with Romain Grégoire powering clear for the win; Pogačar drove the finish himself with Mathias Vacek and finished eighth, four seconds back, stretching his overall lead to 2:50. In a storm-lashed stage 3 to Bad Ragaz, UAE teammate Jhonatan Narváez won a two-up sprint over Xandro Meurisse as the chase fell just short; Pogačar sat in for 12th and kept his margin intact.",
-    "raceConfirms": "The stage 4 individual time trial in Aarburg only confirmed Pogačar's superiority: he won the 23.7 km test by 0.04 seconds over a flying Mathieu van der Poel, his third stage win of the week. Carapaz lost more than a minute and a half against the clock, and Pogačar's overall lead ballooned to 4:22 with Vacek climbing to third.",
-    "decision": "Still to come — the stage 5 mountain finish at Villars-sur-Ollon is the last chance for the GC to move, though Pogačar's margin makes the overall all but settled.",
-    "finale": "Not yet raced (as of 2026-06-20, after stage 4 of 9)."
+    "headline": "Pogačar wins the race on day one, then twice more for good measure",
+    "openingMoves": "Pogačar settled the question of who was strongest on the opening road stage. On the 144 km hilly loop around Sondrio he attacked with just over 71 kilometres to go, caught the lone breakaway rider Fredrik Dversnes, and soloed to victory and the first leader's jersey. Only Richard Carapaz had the nerve to chase, finishing second at 2:14; Andrea Bagioli was third. By the end of day one the overall margin was already 2:22.",
+    "raceUnfolds": "The next two hilly stages went to the breakaway while Pogačar managed his lead. In Locarno on stage 2 a fourteen-rider move thinned to six and Romain Grégoire powered clear for the win; Pogačar drove the final climbs himself with Mathias Vacek and finished eighth, four seconds back, stretching his overall lead to 2:50. In a storm-lashed stage 3 to Bad Ragaz, UAE teammate Jhonatan Narváez won a two-up sprint over Xandro Meurisse as the chase fell just short, and the standings did not move.\n\nThe stage 4 time trial in Aarburg was the one day his rivals hoped he might give something back. He won it instead, by 0.04 seconds over a flying Mathieu van der Poel, with Tobias Foss third. Carapaz lost more than a minute and a half against the clock, the lead grew to 4:22, and Vacek climbed to third overall, five seconds behind the Ecuadorian.",
+    "decision": "The overall was decided 71 kilometres from the finish of stage 1; everything after it was a contest for second. That contest came down to the queen stage, a 151 km loop around Villars-sur-Ollon with repeated ascents of the Col de la Croix, 4,226 metres of climbing and valley temperatures in the high thirties. Carapaz started it five seconds ahead of Vacek. Andrea Bagioli, fourth overnight, was dropped when Decathlon CMA CGM Team lifted the pace with about 50 kilometres left and fell to 20th.",
+    "finale": "An eleven-rider break led most of the final stage, and on the last climb to Villars Bart Lemmen attacked it, with Lenny Martinez and Nairo Quintana following before Martinez rode clear alone. Pogačar attacked from the favourites' group at the foot of the climb, dropped Carapaz almost at once, and closed a gap that was still close to a minute with 6 kilometres to go. He caught Martinez inside the final kilometre and won by seven seconds, with Lemmen third at 1:33. Carapaz limited his losses to hold second overall at 6:32, and Vacek survived a day that did not suit him to keep third at 6:53, ahead of Tobias Foss (+7:34) and Ilan Van Wilder (+7:51)."
   },
   "decisiveMoments": [
-    { "kmFromFinish": 71, "location": "Sondrio circuit (Stage 1)", "headline": "Pogačar's 71 km solo", "description": "Pogačar rode away from the entire field on the opening stage, soloing to the win and the leader's jersey and opening a 2:22 GC gap on day one." },
-    { "kmFromFinish": null, "location": "Locarno finale (Stage 2)", "headline": "Pogačar marks the climbs himself", "description": "Rather than control from behind, Pogačar drove the first finishing climb with Vacek and chased the break to within four seconds, extending his lead to 2:50." },
-    { "kmFromFinish": null, "location": "Bad Ragaz (Stage 3)", "headline": "UAE double up via Narváez", "description": "Pogačar's teammate Jhonatan Narváez took the breakaway win in the rain, letting the leader's team enjoy a quiet day with the GC lead untouched." },
-    { "kmFromFinish": 0, "location": "Aarburg ITT (Stage 4)", "headline": "Pogačar wins the time trial by 0.04s", "description": "Pogačar took the 23.7 km Aarburg time trial by four hundredths of a second over Mathieu van der Poel for his third stage win, while Carapaz haemorrhaged time and the GC lead grew to 4:22." }
+    { "kmFromFinish": 71, "location": "Sondrio circuit (Stage 1)", "headline": "Pogačar's 71 km solo", "description": "Pogačar rode away from the entire field on the opening stage, soloing to the win and the leader's jersey and opening a 2:22 overall gap on day one." },
+    { "kmFromFinish": null, "location": "Locarno finale (Stage 2)", "headline": "Pogačar marks the climbs himself", "description": "Rather than control from behind, Pogačar drove the first finishing climb with Vacek and chased the break to within four seconds, extending his lead to 2:50 while Romain Grégoire won from the breakaway." },
+    { "kmFromFinish": null, "location": "Bad Ragaz (Stage 3)", "headline": "UAE double up via Narváez", "description": "Pogačar's teammate Jhonatan Narváez took the breakaway win in the rain, letting the leader's team enjoy a quiet day with the overall lead untouched." },
+    { "kmFromFinish": null, "location": "Aarburg ITT (Stage 4)", "headline": "Pogačar wins the time trial by 0.04s", "description": "Pogačar took the 23.7 km Aarburg time trial by four hundredths of a second over Mathieu van der Poel for his second stage win, while Carapaz lost more than a minute and a half and the overall lead grew to 4:22." },
+    { "kmFromFinish": 1, "location": "Climb to Villars-sur-Ollon (Stage 5)", "headline": "Martinez caught inside the final kilometre", "description": "Lenny Martinez had ridden clear of the day's break and still held about a minute with 6 km to go. Pogačar, who had attacked from the favourites' group at the foot of the climb, closed it steadily, passed him inside the final kilometre and won by seven seconds to seal the overall by 6:32." }
   ],
   "teamStories": [
     {
       "team": "UAE Team Emirates - XRG",
-      "verdict": "Yellow jersey + three stages",
+      "verdict": "Overall, four stages, teams prize",
       "verdictClass": "win",
-      "narrative": "Total dominance through four stages. Tadej Pogačar made his Tour de Suisse debut a statement, soloing to the stage 1 win and the leader's jersey from 71 kilometres out, then winning the stage 4 time trial as well — three stage wins in four days. With the GC locked early, the team could even race for stages from the break, and Jhonatan Narváez delivered the rain-soaked stage 3 in Bad Ragaz. A near-perfect opening four days.",
-      "riderIds": ["tadej-pogacar"]
+      "narrative": "Total dominance. Tadej Pogačar made his Tour de Suisse debut a statement, soloing to the stage 1 win and the leader's jersey from 71 kilometres out, then adding the stage 4 time trial and the queen stage. With the overall locked early, the team could race for stages from the break as well, and Jhonatan Narváez delivered the rain-soaked stage 3 in Bad Ragaz. Four wins from five stages, the points classification for Pogačar, sixth overall for Brandon McNulty and the teams classification by more than twenty minutes.",
+      "riderIds": ["tadej-pogacar", "jhonatan-narvaez", "brandon-mcnulty"]
     },
     {
       "team": "EF Education - EasyPost",
-      "verdict": "Best of the rest, +4:22",
+      "verdict": "Best of the rest, +6:32",
       "verdictClass": "neutral",
-      "narrative": "Richard Carapaz was the only rider willing to take Pogačar on, chasing alone on stage 1 to finish second and establish himself as best-placed GC challenger. He clings to second overall, but a heavy loss in the stage 4 time trial blew his deficit out to 4:22 — and dropped Vacek to within five seconds of him for the runner-up spot.",
+      "narrative": "Richard Carapaz was the only rider willing to take Pogačar on, chasing alone on stage 1 to finish second and establish himself as the best-placed challenger. A heavy loss in the time trial left him only five seconds ahead of Mathias Vacek going into the final day, and he was dropped the moment Pogačar attacked at Villars, but he conceded only two minutes on the stage and kept the runner-up spot.",
+      "riderIds": ["richard-carapaz"]
+    },
+    {
+      "team": "Lidl - Trek",
+      "verdict": "Podium and the youth jersey",
+      "verdictClass": "win",
+      "narrative": "Mathias Vacek was the one rider able to follow Pogačar on the Locarno climbs, rode to fourth in the time trial, and then held third overall through a queen stage that favoured the pure climbers, taking the young rider's jersey as well. The week ended less happily for Andrea Bagioli, third on the opening stage and fourth overall until the final day, when he was dropped on the Col de la Croix and fell to 20th. Bauke Mollema finished second in the mountains classification from the final-stage break.",
       "riderIds": []
     },
     {
       "team": "Groupama - FDJ United",
       "verdict": "Stage 2 breakaway win",
       "verdictClass": "win",
-      "narrative": "Romain Grégoire read the stage 2 finale perfectly, surviving in the breakaway over the closing climbs and unleashing a dominant sprint from the final corner in Locarno to take the win ahead of Camprubí and Lemmen — a tidy reward for aggressive racing on a day the GC was always going to stay quiet.",
+      "narrative": "Romain Grégoire read the stage 2 finale perfectly, surviving in the breakaway over the closing climbs and launching from the final corner in Locarno to win ahead of Marcel Camprubí and Bart Lemmen. It was a tidy reward for aggressive racing on a day the overall was always going to stay quiet, and he finished third in the points classification.",
+      "riderIds": ["romain-gregoire1"]
+    },
+    {
+      "team": "Bahrain - Victorious",
+      "verdict": "Martinez caught in final km",
+      "verdictClass": "neutral",
+      "narrative": "Lenny Martinez produced the ride of the final stage and came away with second place. He was in the break from the first ascent of the Col de la Croix, took maximum mountain points on its last full passage, dropped Lemmen and Quintana on the climb to Villars and was still a minute clear of Pogačar with 6 kilometres left. The catch came inside the final kilometre.",
+      "riderIds": ["lenny-martinez"]
+    },
+    {
+      "team": "Soudal Quick-Step",
+      "verdict": "Mountains jersey, fifth overall",
+      "verdictClass": "win",
+      "narrative": "Louis Vervaeke spent the queen stage in the break collecting points on every passage of the Col de la Croix and won the mountains classification comfortably. Ilan Van Wilder moved up two places on the final day to finish fifth overall, and the team took third in the teams classification.",
       "riderIds": []
+    },
+    {
+      "team": "Team Visma | Lease a Bike",
+      "verdict": "Lemmen twice on the podium",
+      "verdictClass": "neutral",
+      "narrative": "Bart Lemmen was third from the break in Locarno and third again on the queen stage after launching the first attack on the final climb, a ride that lifted him eight places to tenth overall and to second in the points classification. Wilco Kelderman finished just outside the top ten.",
+      "riderIds": []
+    },
+    {
+      "team": "Alpecin-Premier Tech",
+      "verdict": "Twice second, 0.04s short",
+      "verdictClass": "neutral",
+      "narrative": "The closest anyone came to beating Pogačar head to head was Mathieu van der Poel in the Aarburg time trial, four hundredths of a second down after 23.7 kilometres. A day earlier Xandro Meurisse had been beaten in the two-up sprint in Bad Ragaz. Two second places and no win.",
+      "riderIds": ["mathieu-van-der-poel"]
+    },
+    {
+      "team": "Netcompany INEOS Cycling Team",
+      "verdict": "Foss fourth overall",
+      "verdictClass": "neutral",
+      "narrative": "Tobias Foss was third in the time trial, six seconds off the win, and climbed well enough on the final day to move from sixth to fourth overall, 41 seconds short of the podium.",
+      "riderIds": []
+    },
+    {
+      "team": "Decathlon CMA CGM Team",
+      "verdict": "Seventh overall, second team",
+      "verdictClass": "neutral",
+      "narrative": "The team took up the pace on the Col de la Croix with about 50 kilometres to go on the final stage, the move that put Andrea Bagioli in difficulty. Matthew Riccitello finished fifth on the stage and moved up three places to seventh overall, second in the young rider standings behind Vacek, and the squad was second in the teams classification.",
+      "riderIds": ["matthew-riccitello"]
     }
   ],
   "riderPerformances": [
     {
       "riderId": "tadej-pogacar",
-      "name": "Pogačar Tadej",
+      "name": "Tadej Pogačar",
       "team": "UAE Team Emirates - XRG",
       "role": "leader",
       "position": 1,
       "gap": null,
-      "narrative": "Has been on another level. The stage 1 solo from 71 kilometres out was the defining act of the race — a win that doubled as a GC knockout blow. He raced offensively on stage 2, driving the climbs and chasing the break to eighth, rode safely on stage 3 with a teammate winning from the front, then won the stage 4 time trial in Aarburg by 0.04 seconds over Mathieu van der Poel. Three stage wins in four days, and a GC lead of 4:22 over Carapaz with only the final mountain stage left.",
+      "narrative": "On another level all week. The stage 1 solo from 71 kilometres out was the defining act of the race, a win that doubled as a knockout blow for the overall. He raced offensively on stage 2, driving the climbs and chasing the break to eighth, rode safely on stage 3 with a teammate winning from the front, then won the stage 4 time trial by 0.04 seconds over Mathieu van der Poel. On the queen stage he attacked at the foot of the final climb and caught Lenny Martinez inside the final kilometre for a third stage win. Overall victory by 6:32 at his first Tour de Suisse, plus the points classification.",
       "keyMoments": [
         { "km": 71, "what": "Stage 1: solo attack to the win and the leader's jersey" },
         { "km": null, "what": "Stage 2: led the final climbs, chased to 8th, extended lead to 2:50" },
-        { "km": null, "what": "Stage 4: won the Aarburg ITT by 0.04s, GC lead out to 4:22" }
+        { "km": null, "what": "Stage 4: won the Aarburg ITT by 0.04s, lead out to 4:22" },
+        { "km": 1, "what": "Stage 5: caught Martinez inside the final kilometre, third stage win" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "richard-carapaz",
+      "name": "Richard Carapaz",
+      "team": "EF Education - EasyPost",
+      "role": "leader",
+      "position": 2,
+      "gap": "+6:32",
+      "narrative": "The only rider to chase Pogačar on the opening stage, finishing second at 2:14, and second overall from that day to the last. The time trial cost him more than a minute and a half and left Mathias Vacek five seconds behind him. On the queen stage he tried to follow Pogačar's attack, was gapped almost immediately, and rode his own pace to seventh on the day, two minutes down, which was enough to keep the runner-up spot by 21 seconds.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 1: lone chaser behind Pogačar, second at 2:14" },
+        { "km": null, "what": "Stage 4: lost over 1:30 in the time trial, margin over Vacek cut to 5 seconds" },
+        { "km": null, "what": "Stage 5: dropped by Pogačar on the final climb, held second overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "lenny-martinez",
+      "name": "Lenny Martinez",
+      "team": "Bahrain - Victorious",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Tried to get into the early move on stage 2 and was brought back, then put everything into the queen stage. He made the eleven-rider break, led over the last full ascent of the Col de la Croix, and rode away from Bart Lemmen and Nairo Quintana on the climb to Villars. With 6 kilometres left he still had about a minute on Pogačar. The world champion caught him inside the final kilometre and he finished second, seven seconds back, third in the mountains classification.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 5: in the day-long break, first over the final Col de la Croix passage" },
+        { "km": 1, "what": "Stage 5: caught by Pogačar inside the final kilometre, second on the stage" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "brandon-mcnulty",
+      "name": "Brandon McNulty",
+      "team": "UAE Team Emirates - XRG",
+      "role": "domestique",
+      "position": 6,
+      "gap": "+7:53",
+      "narrative": "Rode in support of Pogačar all week and still finished sixth overall. He was fifth after the Aarburg time trial and slipped one place on the queen stage, two seconds behind Ilan Van Wilder.",
+      "keyMoments": [],
+      "incident": null
+    },
+    {
+      "riderId": "matthew-riccitello",
+      "name": "Matthew Riccitello",
+      "team": "Decathlon CMA CGM Team",
+      "role": "leader",
+      "position": 7,
+      "gap": null,
+      "narrative": "In the first chase group behind Pogačar on stage 1 and steady from there. His team set the pace for him on the Col de la Croix on the final day and he finished fifth on the queen stage, moving up three places to seventh overall and second in the young rider classification behind Mathias Vacek.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 5: fifth on the queen stage, up to seventh overall" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "primoz-roglic",
+      "name": "Primož Roglič",
+      "team": "Red Bull - BORA - hansgrohe",
+      "role": "leader",
+      "position": 8,
+      "gap": "+9:23",
+      "narrative": "A quiet week. He was in the group that chased Pogačar in vain on the opening stage and never featured at the front of the race afterwards, finishing eighth overall, more than nine minutes down.",
+      "keyMoments": [],
+      "incident": null
+    },
+    {
+      "riderId": "jhonatan-narvaez",
+      "name": "Jhonatan Narváez",
+      "team": "UAE Team Emirates - XRG",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Paced Pogačar onto the first finishing climb in Locarno on stage 2, then was given his own chance a day later. He went clear with Xandro Meurisse and Michał Kwiatkowski after the Wildhaus climb, held off a peloton that cut the gap from 4:30 to barely a minute in torrential rain, and won the two-up sprint in Bad Ragaz from Meurisse's wheel.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 3: won the two-up sprint in Bad Ragaz from the breakaway" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "romain-gregoire1",
+      "name": "Romain Grégoire",
+      "team": "Groupama - FDJ United",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Made the fourteen-rider break on stage 2, was one of six left at the front after the two finishing climbs, took the final corner in Locarno first and sprinted to the win four seconds ahead of the chasing Pogačar. He finished third in the points classification.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 2: won the six-up breakaway sprint in Locarno" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "mathieu-van-der-poel",
+      "name": "Mathieu van der Poel",
+      "team": "Alpecin-Premier Tech",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Came within four hundredths of a second of beating Pogačar in the 23.7 km Aarburg time trial, the narrowest margin of the week and the nearest anyone got to the race winner on any stage. He was no factor in the overall.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 4: second in the Aarburg ITT, 0.04s behind Pogačar" }
+      ],
+      "incident": null
+    },
+    {
+      "riderId": "jarno-widar",
+      "name": "Jarno Widar",
+      "team": "Lotto Intermarché",
+      "role": "stage-hunter",
+      "position": null,
+      "gap": null,
+      "narrative": "Fourth on the queen stage at Villars-sur-Ollon, 1:53 behind Pogačar and first home from the group of climbers chasing the Pogačar and Martinez duel.",
+      "keyMoments": [
+        { "km": null, "what": "Stage 5: fourth on the queen stage" }
       ],
       "incident": null
     }
   ],
-  "incidents": {},
+  "incidents": {
+    "crashes": [
+      { "location": "Stage 5", "description": "Heat and repeated climbing made the final stage one of attrition. Five riders did not start, among them Julian Alaphilippe and Matthew Brennan, more than a dozen abandoned during the day, and Aleksandr Vlasov crashed after a touch of wheels." }
+    ],
+    "abandons": []
+  },
   "aftermath": {
-    "headline": "Mid-race summary after stage 4",
+    "headline": "The biggest winning margin since 1959",
     "quotes": [],
-    "body": "As of 20 June 2026, after four of nine stages, Tadej Pogačar leads the Tour de Suisse by 4:22 over Richard Carapaz, with Mathias Vacek third at 4:27 and Andrea Bagioli fourth at 4:46. Pogačar has won three of the four stages — including the Aarburg time trial — and the overall is all but settled. The final mountain stage to Villars-sur-Ollon is the last opportunity for movement, principally in the fight for the minor podium places between Carapaz and Vacek."
+    "body": "Pogačar won three of the five stages and the overall by 6:32, the first time since 1959 that the Tour de Suisse has been won by more than five minutes. His team won a fourth stage through Jhonatan Narváez and took the teams classification. Pogačar also won the points classification, Louis Vervaeke the mountains jersey and Mathias Vacek the young rider's jersey to go with his third place overall.\n\nThe 2026 edition was a shortened one, five stages in a new five-day format, and it left little room to recover from a bad day. Nobody but Pogačar won more than once; Romain Grégoire and Narváez took the two breakaway stages, and Mathieu van der Poel and Lenny Martinez each came within sight of beating the race winner and finished second. For Pogačar and his team it was the final preparation race before the Tour de France."
   },
   "sources": [
+    { "url": "https://www.tourdesuisse.ch/en/pogacar-seals-tour-victory-with-a-show-of-strength/", "publication": "Tour de Suisse (official)", "title": "Powerful Pogačar puts the icing on the cake", "lang": "en" },
+    { "url": "https://cyclinguptodate.com/cycling/tour-de-suisse-2026-final-classifications-tadej-pogacar-secures-huge-gc-win-with-nearest-challenger-richard-carapaz-over-six-minutes-down", "publication": "CyclingUpToDate", "title": "Tour de Suisse 2026 Final Classifications - Tadej Pogacar secures huge GC win, with nearest challenger Richard Carapaz over six minutes down", "lang": "en" },
+    { "url": "https://procyclinguk.com/tour-de-suisse-2026-stage-5-tadej-pogacar-wins-final-mountain-stage-to-seal-overall-victory", "publication": "ProCyclingUK", "title": "Tour de Suisse 2026 stage 5: Tadej Pogačar wins final mountain stage to seal overall victory", "lang": "en" },
+    { "url": "https://www.cyclingstage.com/tour-de-suisse-2026/stage-5-results-tds-2026/", "publication": "Cycling Stage", "title": "Tour de Suisse 2026: Pogacar caps overall success with third stage win", "lang": "en" },
     { "url": "https://www.cyclingstage.com/tour-de-suisse-2026/stage-1-results-tds-2026/", "publication": "Cycling Stage", "title": "Tour de Suisse 2026: Pogacar delivers early knockout punch", "lang": "en" },
     { "url": "https://www.cyclingstage.com/tour-de-suisse-2026/stage-2-results-tds-2026/", "publication": "Cycling Stage", "title": "Tour de Suisse 2026: Grégoire wins six-up sprint", "lang": "en" },
     { "url": "https://www.cyclingstage.com/tour-de-suisse-2026/stage-3-results-tds-2026/", "publication": "Cycling Stage", "title": "Tour de Suisse 2026: Breakaway bonanza - Narváez wins", "lang": "en" },
-    { "url": "https://www.cyclingstage.com/tour-de-suisse-2026/stage-4-results-tds-2026/", "publication": "Cycling Stage", "title": "Tour de Suisse 2026 stage 4: Pogacar wins time trial", "lang": "en" },
-    { "url": "https://www.procyclingstats.com/race/tour-de-suisse/2026/stage-4", "publication": "ProCyclingStats", "title": "Tour de Suisse 2026 Stage 4 (ITT) result", "lang": "en" },
-    { "url": "https://en.wikipedia.org/wiki/2026_Tour_de_Suisse", "publication": "Wikipedia", "title": "2026 Tour de Suisse — general classification after stage 4", "lang": "en" }
+    { "url": "https://www.cyclingstage.com/tour-de-suisse-2026/stage-4-results-tds-2026/", "publication": "Cycling Stage", "title": "Tour de Suisse 2026 stage 4: Pogacar wins time trial", "lang": "en" }
   ]
 }

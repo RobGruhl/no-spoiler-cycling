@@ -115,8 +115,18 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
+.fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
 .fav .sub{grid-column:1/-1;padding:10px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid var(--rule-soft);border-top:1px solid var(--rule)}
 .sl .sub{grid-column:1/-1;padding:10px 0;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--signal);border-top:1px solid var(--rule)}
 .sl .riderx.outsider::before{content:"✦  ";color:var(--signal);font-weight:600}
@@ -138,6 +148,10 @@
 .ed-notes .en-kind{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .ed-notes .en-text{font-family:var(--font-sans);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
 .prose{font-family:var(--font-sans);font-size:15px;line-height:1.6;color:var(--ink-2);margin:10px 0;max-width:72ch}
+.status-detail .sd-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:20px 0 4px}
+.status-detail .prose{max-width:74ch}
+.status-detail .sd-sources{font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-top:18px;line-height:1.7}
+.status-detail .sd-sources a{color:var(--ink-2);border-bottom:1px solid var(--rule-soft)}
 .cxl-banner{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding:16px 18px;border:2px solid var(--uci-red);background:rgba(200,16,46,.06)}
 .cxl-banner .cxl-mark{font-family:var(--font-mono);font-weight:700;font-size:22px;color:var(--uci-red);line-height:1}
 .cxl-banner .cxl-text{font-family:var(--font-sans);font-size:14.5px;line-height:1.5;color:var(--ink)}
@@ -240,7 +254,7 @@
           <span>Saturday, October 3, 2026</span>
         </div>
         <h1>European Championships: Women&#39;s Road Race</h1>
-        <p class="sub">The first UEC Road European Championships held in Slovenia. The 130km elite women&#39;s race (1,359m of climbing) starts at Kongresni trg in central Ljubljana, with a 9km neutralised roll past the Triple Bridge to kilometre zero in Šentvid, then runs through Škofja Loka, Kranj, Volčji Potok, Kamnik and Komenda to Šenčur. After 85.8km the race takes on two laps of the 22.1km Šenčur circuit (367m of climbing per lap): a gradual rise through Olševek towards Tupaliče, then Možjanca (2.1km at 10.2%, up to 15.8%, steepest in the final 200m), rolling roads over Štefanja Gora rather than an immediate descent, a technical drop towards Krvavec, and fast valley roads back past Strmol Castle into Šenčur.</p>
+        <p class="sub">UEC European Championships elite women&#39;s road race in Slovenia</p>
       </div>
       <aside>
         <div class="stat"><span class="k">Location</span><span class="v sm">Slovenia</span></div>
@@ -253,6 +267,7 @@
       </aside>
     </section>
 
+    
     
 
     <section class="section watch">
@@ -290,6 +305,12 @@
     
     <p class="prose" style="margin-top:10px;font-size:12px;letter-spacing:.04em">⚠️ Spoiler warning: live streams and broadcaster home pages may show current standings. Disable autoplay &amp; avoid sidebar recommendations on YouTube.</p>
   </section>
+
+    <section class="section">
+      <div class="eyebrow">§ 01 — The Course</div>
+      <h2>What the race looks like</h2>
+      <p class="prose">The first UEC Road European Championships held in Slovenia. The 130km elite women&#39;s race (1,359m of climbing) starts at Kongresni trg in central Ljubljana, with a 9km neutralised roll past the Triple Bridge to kilometre zero in Šentvid, then runs through Škofja Loka, Kranj, Volčji Potok, Kamnik and Komenda to Šenčur. After 85.8km the race takes on two laps of the 22.1km Šenčur circuit (367m of climbing per lap): a gradual rise through Olševek towards Tupaliče, then Možjanca (2.1km at 10.2%, up to 15.8%, steepest in the final 200m), rolling roads over Štefanja Gora rather than an immediate descent, a technical drop towards Krvavec, and fast valley roads back past Strmol Castle into Šenčur.</p>
+    </section>
 
     <section class="section">
       <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
@@ -332,37 +353,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
-      <div class="no">№ 01 · TITLEFAVORITES</div>
-      <div class="nm">VOLLERING Demi</div>
-      <div class="tm">NED / FDJ United - SUEZ</div>
-      <div class="ft"><span>defending European champion and the clear pre-race favourite</span></div>
-    </div><div class="card">
-      <div class="no">№ 02 · TITLEFAVORITES</div>
-      <div class="nm">NIEWIADOMA Kasia</div>
-      <div class="tm">POL / CANYON//SRAM zondacrypto</div>
-      <div class="ft"><span>the most likely rider to follow Vollering on the climb.</span></div>
-    </div><div class="card">
-      <div class="no">№ 03 · TITLEFAVORITES</div>
-      <div class="nm">LONGO BORGHINI Elisa</div>
-      <div class="tm">ITA / UAE Team ADQ</div>
-      <div class="ft"><span>experienced climber who will aim to hang on to the strongest</span></div>
-    </div><div class="card">
-      <div class="no">№ 04 · TITLEFAVORITES</div>
-      <div class="nm">BERTHET Juliette</div>
-      <div class="tm">FRA / FDJ United - SUEZ</div>
-      <div class="ft"><span>climber leading a French team built to attack.</span></div>
-    </div><div class="card">
-      <div class="no">№ 05 · TITLEFAVORITES</div>
-      <div class="nm">KERBAOL Cédrine</div>
-      <div class="tm">FRA / EF Education-Oatly</div>
-      <div class="ft"><span>aggressive all-rounder; France&#39;s other card.</span></div>
-    </div><div class="card">
-      <div class="no">№ 06 · TITLEFAVORITES</div>
-      <div class="nm">BLASI Paula</div>
-      <div class="tm">ESP / UAE Team ADQ</div>
-      <div class="ft"><span>one to watch for a long-range attack on a circuit that rewar</span></div>
-    </div></div>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Title Favorites</div><div class="ft-v"><p class="ft-rider"><b>VOLLERING Demi</b> <span class="ft-team mono">NED / FDJ United - SUEZ</span> <span class="ft-note">— defending European champion and the clear pre-race favourite; the steep Možjanca ramps suit her.</span></p><p class="ft-rider"><b>NIEWIADOMA Kasia</b> <span class="ft-team mono">POL / CANYON//SRAM zondacrypto</span> <span class="ft-note">— the most likely rider to follow Vollering on the climb.</span></p><p class="ft-rider"><b>LONGO BORGHINI Elisa</b> <span class="ft-team mono">ITA / UAE Team ADQ</span> <span class="ft-note">— experienced climber who will aim to hang on to the strongest climbers; third at the 2016 Euros.</span></p><p class="ft-rider"><b>BERTHET Juliette</b> <span class="ft-team mono">FRA / FDJ United - SUEZ</span> <span class="ft-note">— climber leading a French team built to attack.</span></p><p class="ft-rider"><b>KERBAOL Cédrine</b> <span class="ft-team mono">FRA / EF Education-Oatly</span> <span class="ft-note">— aggressive all-rounder; France&#39;s other card.</span></p><p class="ft-rider"><b>BLASI Paula</b> <span class="ft-team mono">ESP / UAE Team ADQ</span> <span class="ft-note">— one to watch for a long-range attack on a circuit that rewards it.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Dark Horses</div><div class="ft-v"><p class="ft-rider"><b>RÜEGG Noemi</b> <span class="ft-team mono">SUI / EF Education-Oatly</span> <span class="ft-note">— fast finisher if a small group arrives together.</span></p><p class="ft-rider"><b>WŁODARCZYK Dominika</b> <span class="ft-team mono">POL / UAE Team ADQ</span> <span class="ft-note">— Poland&#39;s second option behind Niewiadoma.</span></p><p class="ft-rider"><b>KOCH Franziska</b> <span class="ft-team mono">GER</span> <span class="ft-note">— leads Germany&#39;s challenge.</span></p></div></div></div>
     </section>
 
     
@@ -379,6 +370,11 @@
       
     </section>
     
+    <section class="section">
+      <div class="eyebrow">§ 07 — Viewing Notes</div>
+      <h2>When to tune in</h2>
+      <p class="prose">The second and final ascent of Možjanca is the last real chance to make a decisive gap. What follows — rolling summit roads, a technical descent and a fast 7km run-in past Strmol Castle — decides whether a climb attack survives or a small group comes back together. Start 13:30 CEST in Ljubljana, expected finish around 16:54 CEST.</p>
+    </section>
     
   
     <footer class="foot">
