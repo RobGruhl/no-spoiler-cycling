@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -307,32 +316,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
-      <div class="no">№ 01 · GCCONTENDERS</div>
-      <div class="nm">Punchy climbers and puncheurs who can win a 3 km uphill effort are the riders the traditional route suits; pure high</div>
-      <div class="tm"></div>
-      <div class="ft"><span>mountain climbers have too little terrain to make a differen</span></div>
-    </div><div class="card">
-      <div class="no">№ 02 · GCCONTENDERS</div>
-      <div class="nm">Riders who are still fresh in mid</div>
-      <div class="tm"></div>
-      <div class="ft"><span>October, often younger riders or those who started their sea</span></div>
-    </div><div class="card">
-      <div class="no">№ 03 · SPRINTERS</div>
-      <div class="nm">WorldTour sprinters and their lead</div>
-      <div class="tm"></div>
-      <div class="ft"><span>out trains target the flat and rolling stages, which on the </span></div>
-    </div><div class="card">
-      <div class="no">№ 04 · SPRINTERS</div>
-      <div class="nm">Fast finishers who can get over short climbs have extra chances on the hillier days in the karst country.</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 05 · STAGEHUNTERS</div>
-      <div class="nm">No riders had announced the Tour of Guangxi as part of their programme when this page was written, so no riders are named. The start list is published shortly before the race.</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div></div>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-prose">Punchy climbers and puncheurs who can win a 3 km uphill effort are the riders the traditional route suits; pure high-mountain climbers have too little terrain to make a difference.</p><p class="ft-prose">Riders who are still fresh in mid-October, often younger riders or those who started their season late, tend to be the ones contesting the overall classification.</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-prose">WorldTour sprinters and their lead-out trains target the flat and rolling stages, which on the traditional route make up most of the race.</p><p class="ft-prose">Fast finishers who can get over short climbs have extra chances on the hillier days in the karst country.</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">No riders had announced the Tour of Guangxi as part of their programme when this page was written, so no riders are named. The start list is published shortly before the race.</p></div></div></div>
     </section>
 
     

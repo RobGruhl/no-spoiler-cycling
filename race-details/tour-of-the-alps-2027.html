@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -350,32 +359,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-      <div class="no">№ 01 · GCCONTENDERS</div>
-      <div class="nm">Grand Tour climbers using the race as their last block of racing before the Giro d&#39;Italia</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 02 · GCCONTENDERS</div>
-      <div class="nm">Lightweight climbers who can handle very steep ramps such as Penone and Stronach as well as long passes</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 03 · CLIMBERS</div>
-      <div class="nm">Riders who climb well enough to be at the front on the Würzjoch and Furkelpass and still attack on the narrow final kilometres to Anras</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 04 · STAGEHUNTERS</div>
-      <div class="nm">Punchy climbers and good descenders targeting Stages 1, 3 and 5, where the last climb is followed by a descent or a flat, twisting run</div>
-      <div class="tm"></div>
-      <div class="ft"><span>in</span></div>
-    </div><div class="card">
-      <div class="no">№ 05 · STAGEHUNTERS</div>
-      <div class="nm">Breakaway riders on Stage 3, the least demanding day on paper</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div></div>
+      <p class="prose">No teams or riders have been announced for this edition, so nobody is named. The route is built for pure climbers and Grand Tour contenders sharpening their form: there is no time trial, every stage has significant climbing, and the gaps are likely to come on the queen stage and from time bonuses.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-prose">Grand Tour climbers using the race as their last block of racing before the Giro d&#39;Italia</p><p class="ft-prose">Lightweight climbers who can handle very steep ramps such as Penone and Stronach as well as long passes</p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-prose">Riders who climb well enough to be at the front on the Würzjoch and Furkelpass and still attack on the narrow final kilometres to Anras</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Punchy climbers and good descenders targeting Stages 1, 3 and 5, where the last climb is followed by a descent or a flat, twisting run-in</p><p class="ft-prose">Breakaway riders on Stage 3, the least demanding day on paper</p></div></div></div>
     </section>
 
     

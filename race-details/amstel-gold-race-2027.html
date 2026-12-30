@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -335,7 +344,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
+      <h3 class="fav-h">Announced starters, by ranking</h3><div class="fav"><div class="card">
         <div class="no">№ 01 · CLIMBER</div>
         <div class="nm">T. Pogačar</div>
         <div class="tm">UAE Team Emirates - XRG</div>
@@ -380,7 +389,7 @@
         <div class="nm">R. Grégoire</div>
         <div class="tm">Groupama - FDJ United</div>
         <div class="ft"><span>PCS #24</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p><h3 class="fav-h">Who the course suits</h3><p class="prose">No start list has been published. The riders named here are those whose plans for the Ardennes classics have been reported publicly; the course rewards punchy all-rounders who can repeat hard efforts over six hours and still think clearly in a tactical finale.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>Tadej Pogačar</b> <span class="ft-team mono">UAE Team Emirates - XRG</span> <span class="ft-note">— all-terrain climber and attacker; reported to be riding all three Ardennes classics in the programme his team has outlined</span></p><p class="ft-rider"><b>Paul Seixas</b> <span class="ft-team mono">Decathlon CMA CGM Team</span> <span class="ft-note">— young French climber with a sharp uphill kick; has named the Ardennes trilogy among his first major goals of the season</span></p><p class="ft-rider"><b>Tom Pidcock</b> <span class="ft-team mono">Pinarello-Q36.5 Pro Cycling Team</span> <span class="ft-note">— explosive climber and expert bike handler; the race is on the provisional programme he has outlined, which he stressed is not a guarantee of starting</span></p></div></div><div class="ft-row"><div class="ft-k mono">Classics riders</div><div class="ft-v"><p class="ft-prose">Cobbled-classics riders extending their spring by a week, who can use their positioning skills on the narrow Limburg roads and their power on climbs this short</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-prose">Fast finishers who climb well enough to survive the finale, in case the front of the race comes back together on the plateau before the line</p></div></div></div>
     </section>
 
     

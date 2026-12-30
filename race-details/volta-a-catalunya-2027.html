@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -389,57 +398,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · ONE-DAY</div>
-        <div class="nm">I. Del Toro</div>
-        <div class="tm">UAE Team Emirates - XRG</div>
-        <div class="ft"><span>PCS #3</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 02 · ONE-DAY</div>
-        <div class="nm">T. Pidcock</div>
-        <div class="tm">Pinarello-Q36.5 Pro Cycling Team</div>
-        <div class="ft"><span>PCS #5</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 03 · CLIMBER</div>
-        <div class="nm">F. Gall</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #15</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 04 · CLIMBER</div>
-        <div class="nm">G. Pellizzari</div>
-        <div class="tm">Red Bull - BORA - hansgrohe</div>
-        <div class="ft"><span>PCS #20</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 05 · GC-CONTENDER</div>
-        <div class="nm">F. Lipowitz</div>
-        <div class="tm">Red Bull - BORA - hansgrohe</div>
-        <div class="ft"><span>PCS #22</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 06 · GC-CONTENDER</div>
-        <div class="nm">D. Piganzoli</div>
-        <div class="tm">Lease a Bike Men&#39;s Pro Cycling Team</div>
-        <div class="ft"><span>PCS #26</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 07 · CLIMBER</div>
-        <div class="nm">E. Mas</div>
-        <div class="tm">Movistar Team</div>
-        <div class="ft"><span>PCS #29</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 08 · CLIMBER</div>
-        <div class="nm">J. Ayuso</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #30</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 09 · CLIMBER</div>
-        <div class="nm">S. Kuss</div>
-        <div class="tm">Lease a Bike Men&#39;s Pro Cycling Team</div>
-        <div class="ft"><span>PCS #45</span><span class="st">★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 10</div>
-        <div class="nm">M. Rondel</div>
-        <div class="tm">Tudor Pro Cycling Team</div>
-        <div class="ft"><span>PCS #46</span><span class="st">★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>AYUSO Juan</b> <span class="ft-note">— Spanish all-rounder at Lidl - Trek, reported to be making this his first WorldTour stage race of the season.</span></p><p class="ft-rider"><b>LIPOWITZ Florian</b> <span class="ft-note">— climber and strong time trialist at Red Bull - BORA - hansgrohe, reported as scheduled to race here with two team-mates as part of the team&#39;s Giro d&#39;Italia build-up.</span></p><p class="ft-rider"><b>DEL TORO Isaac</b> <span class="ft-note">— young all-round climber at UAE Team Emirates - XRG, provisionally scheduled to ride as part of his Giro d&#39;Italia preparation.</span></p><p class="ft-rider"><b>PIDCOCK Tom</b> <span class="ft-note">— punchy all-rounder at Pinarello-Q36.5 Pro Cycling Team, who has the race on the provisional programme he outlined at his team&#39;s media day.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-rider"><b>GALL Felix</b> <span class="ft-note">— pure climber at Lidl - Trek, reported as scheduled to start alongside Ayuso.</span></p><p class="ft-rider"><b>HINDLEY Jai</b> <span class="ft-note">— experienced Grand Tour climber, part of the Red Bull - BORA - hansgrohe trio scheduled to race here.</span></p><p class="ft-rider"><b>PELLIZZARI Giulio</b> <span class="ft-note">— young Italian climber, the third member of that Red Bull - BORA - hansgrohe trio.</span></p><p class="ft-prose">With three summit finishes and no time trial, the route favours pure climbers; the long, steady gradients of La Molina and Espot also suit riders who climb on power.</p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-prose">Punchy finishers have the opening stage around Sant Feliu de Guíxols, the new finish in Paüls and the Montjuïc circuit to aim at.</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-prose">Chances are limited: stage 4 to Granollers is the clearest, and only for sprinters who climb well. Stage 1 can also end in a reduced sprint.</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Breakaway riders should look at stage 4 to Granollers and stage 5 to Paüls, between the mountain blocks.</p></div></div></div>
     </section>
 
     

@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -557,67 +566,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · ONE-DAY</div>
-        <div class="nm">I. Del Toro</div>
-        <div class="tm">UAE Team Emirates - XRG</div>
-        <div class="ft"><span>PCS #3</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 02 · ONE-DAY</div>
-        <div class="nm">C. Scaroni</div>
-        <div class="tm">XDS Astana Team</div>
-        <div class="ft"><span>PCS #8</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 03 · CLIMBER</div>
-        <div class="nm">R. Carapaz</div>
-        <div class="tm">NSN Cycling Team</div>
-        <div class="ft"><span>PCS #13</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 04 · CLIMBER</div>
-        <div class="nm">F. Gall</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #15</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 05 · GC-CONTENDER</div>
-        <div class="nm">M. Skjelmose</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #17</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 06 · CLIMBER</div>
-        <div class="nm">G. Ciccone</div>
-        <div class="tm">Pinarello-Q36.5 Pro Cycling Team</div>
-        <div class="ft"><span>PCS #18</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 07 · CLIMBER</div>
-        <div class="nm">G. Pellizzari</div>
-        <div class="tm">Red Bull - BORA - hansgrohe</div>
-        <div class="ft"><span>PCS #20</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 08 · GC-CONTENDER</div>
-        <div class="nm">F. Lipowitz</div>
-        <div class="tm">Red Bull - BORA - hansgrohe</div>
-        <div class="ft"><span>PCS #22</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 09 · PUNCHEUR</div>
-        <div class="nm">R. Grégoire</div>
-        <div class="tm">Groupama - FDJ United</div>
-        <div class="ft"><span>PCS #24</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 10 · ONE-DAY</div>
-        <div class="nm">M. Pedersen</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #25</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 11 · ONE-DAY</div>
-        <div class="nm">T. Andresen</div>
-        <div class="tm">Decathlon CMA CGM Team</div>
-        <div class="ft"><span>PCS #27</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 12 · GC-CONTENDER</div>
-        <div class="nm">M. Jorgenson</div>
-        <div class="tm">Lease a Bike Men&#39;s Pro Cycling Team</div>
-        <div class="ft"><span>PCS #28</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <p class="prose">Named riders are those whose teams (or the riders themselves) have publicly named the Giro as a 2027 target in pre-season programme announcements; the official startlist is not published until shortly before the race and plans can change. The course rewards complete riders: enough time trialling to punish pure climbers, enough steep climbing in the final week to punish specialists against the clock.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>DEL TORO Isaac</b> <span class="ft-note">— young all-round climber named as UAE Team Emirates - XRG&#39;s leader in the team&#39;s announced programme, with Jay Vine as key lieutenant.</span></p><p class="ft-rider"><b>LIPOWITZ Florian</b> <span class="ft-note">— climber and strong time trialist announced as a leader for Red Bull - BORA - hansgrohe, who are sending three climbing leaders.</span></p><p class="ft-rider"><b>JORGENSON Matteo</b> <span class="ft-note">— all-rounder announced as leader of Lease a Bike Men&#39;s Pro Cycling Team for the race.</span></p><p class="ft-rider"><b>GALL Felix</b> <span class="ft-note">— pure climber announced as co-leader of Lidl - Trek.</span></p><p class="ft-rider"><b>SKJELMOSE Mattias</b> <span class="ft-note">— punchy all-rounder who time-trials well, announced as Lidl - Trek&#39;s other co-leader.</span></p><p class="ft-rider"><b>CARAPAZ Richard</b> <span class="ft-note">— attacking climber at NSN Cycling Team who has said the Giro is his main goal of the season.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-rider"><b>HINDLEY Jai</b> <span class="ft-note">— experienced Grand Tour climber, part of Red Bull - BORA - hansgrohe&#39;s announced three-leader line-up.</span></p><p class="ft-rider"><b>PELLIZZARI Giulio</b> <span class="ft-note">— young Italian climber, also in Red Bull - BORA - hansgrohe&#39;s announced line-up.</span></p><p class="ft-rider"><b>BUITRAGO Santiago</b> <span class="ft-note">— climber at NSN Cycling Team reported to be heading to the Giro alongside Carapaz; reports differ on whether he shares leadership.</span></p><p class="ft-rider"><b>RONDEL Mathys</b> <span class="ft-note">— young climber named as Tudor Pro Cycling Team&#39;s GC leader for the race in the team&#39;s reported plans.</span></p><p class="ft-prose">Lightweight climbers have seven summit finishes to aim at, with the Mortirolo, Piani di Bobbio and the Zoncolan all averaging 9% or more.</p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>PEDERSEN Mads</b> <span class="ft-note">— classics rider and strong sprinter, provisionally down for the Giro in Lidl - Trek&#39;s announced plans.</span></p><p class="ft-prose">Punchy finishers have an unusually rich opening: Trieste, Koper and Possagno on the first three days, then Naples on stage 8.</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-rider"><b>MAGNIER Paul</b> <span class="ft-note">— sprinter at Soudal Safety Jogger who has said he expects the Giro to be on his programme, though nothing is official.</span></p><p class="ft-prose">Pure sprinters get clear chances on stages 4, 13 and 21, with stages 11, 17 and 19 open to fast men who can survive late climbs.</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Breakaway specialists should target stage 6 (Lanciano), stage 10 (Norcia), stage 17 (Vo&#39;) and stage 19 (Sacile).</p><p class="ft-prose">Climbers who are out of the GC fight have long-range options on stage 18 to Madonna di Campiglio.</p></div></div><div class="ft-row"><div class="ft-k mono">Time trialists</div><div class="ft-v"><p class="ft-prose">No specialist has announced the race as a target yet. The flat 37.3 km Monza–Milano test on stage 15 is made for pure time trialists; the 19.6 km climb to Campo di Giove on stage 7 suits powerful all-rounders.</p></div></div></div>
     </section>
 
     

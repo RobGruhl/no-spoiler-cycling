@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -357,22 +366,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · CLASSICS</div>
-        <div class="nm">L. Kopecky</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #14</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 02 · CLIMBER</div>
-        <div class="nm">N. Fisher-Black</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #36</span><span class="st">★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 03 · CLIMBER</div>
-        <div class="nm">M. García</div>
-        <div class="tm">UAE Team L&#39;IMAD</div>
-        <div class="ft"><span>PCS #46</span><span class="st">★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>Mackenzie Coupland</b> <span class="ft-team mono">Team Jayco GreenEDGE</span> <span class="ft-note">— young Australian named as a leader in the home team&#39;s announced line-up.</span></p><p class="ft-rider"><b>Silke Smulders</b> <span class="ft-team mono">Team Jayco GreenEDGE</span> <span class="ft-note">— Dutch all-rounder named alongside her as a leader of the home team.</span></p><p class="ft-prose">Beyond the announced names, a summit finish on Willunga Hill and uphill finishes on the other two days point to punchy climbers and all-rounders for the overall.</p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-prose">Punchy climbers who can sustain a hard eight-to-ten-minute effort are best suited to Willunga Hill, and the three-day format leaves little room to recover from a bad day.</p></div></div><div class="ft-row"><div class="ft-k mono">Classics riders</div><div class="ft-v"><p class="ft-rider"><b>Lotte Kopecky</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— Belgian classics all-rounder confirmed by the race for her first start in this event; the uphill finishes suit her punch.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Fast finishers who survive Nettle Hill have a chance on the Victor Harbor esplanade on Stage 1; the uphill finish in Stirling suits puncheurs.</p></div></div></div>
     </section>
 
     

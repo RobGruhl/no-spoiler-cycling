@@ -576,6 +576,15 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -974,7 +983,7 @@ function renderStageRace(race) {
     ? `<ul class="narratives">${rd.narratives.map(n => `<li>${htmlEscape(n)}</li>`).join('')}</ul>`
     : '';
 
-  const favBlock = renderFavourites(race);
+  const favBlock = renderFavourites(race, { preferGroups: true });
 
   const body = `
     <section class="hero">
@@ -1190,12 +1199,78 @@ function rankingLabel(rider) {
     : { short: 'PCS', long: 'PCS # = position in the ProCyclingStats ranking' };
 }
 
-function renderFavourites(race) {
-  // Prefer explicit topRiders (already ranked) — promote to cards with derived form stars.
-  // Fall back to raceDetails.favorites groups if topRiders is empty.
+// Favourites by rider type, from raceDetails.favorites. A line that names a rider
+// ("Name (Team) — note") renders as name / team / note; anything else is prose
+// about the kind of rider the course suits and renders as a sentence — it must
+// never be pushed into a rider-name slot.
+const FAV_GROUP_LABELS = {
+  gcContenders: 'Overall contenders',
+  climbers: 'Climbers',
+  puncheurs: 'Puncheurs',
+  classicsRiders: 'Classics riders',
+  sprinters: 'Sprinters',
+  stageHunters: 'Stage hunters',
+  timeTrialists: 'Time trialists',
+  rouleurs: 'Rouleurs',
+  allRounders: 'All-rounders',
+  powerRiders: 'Power riders',
+  cxSpecialists: 'Cyclocross specialists',
+  sandSpecialists: 'Sand specialists',
+};
+const FAV_GROUP_ORDER = Object.keys(FAV_GROUP_LABELS);
+
+function parseFavouriteLine(text) {
+  const t = String(text || '').trim();
+  const looksLikeName = n => {
+    const words = n.split(/\s+/);
+    return words.length >= 2 && words.length <= 5 && /^[\p{L}'’.\- ]+$/u.test(n) &&
+      /^\p{Lu}/u.test(words[0]) && /\p{Lu}/u.test(words[words.length - 1]);
+  };
+  const paren = t.match(/^([^(—–:]{3,40}?)\s*\(([^)]{2,80})\)\s*[-–—:,]?\s*([\s\S]*)$/);
+  if (paren && looksLikeName(paren[1].trim())) {
+    return { name: paren[1].trim(), team: paren[2].trim(), note: paren[3].trim() };
+  }
+  const dash = t.match(/^(.{3,40}?)\s+[-–—]\s+([\s\S]+)$/);
+  if (dash && looksLikeName(dash[1].trim())) return { name: dash[1].trim(), team: '', note: dash[2].trim() };
+  return null;
+}
+
+function favouriteGroupLabel(key) {
+  return FAV_GROUP_LABELS[key] ||
+    String(key).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, c => c.toUpperCase());
+}
+
+function renderFavouriteGroups(race) {
+  const groups = race.raceDetails?.favorites;
+  if (!groups || typeof groups !== 'object' || Array.isArray(groups)) return '';
+  const keys = Object.keys(groups).filter(k => Array.isArray(groups[k]) && groups[k].length);
+  keys.sort((a, b) => {
+    const ia = FAV_GROUP_ORDER.indexOf(a), ib = FAV_GROUP_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  const intro = typeof groups.description === 'string' && groups.description.trim()
+    ? `<p class="prose">${htmlEscape(groups.description.trim())}</p>` : '';
+  if (!keys.length) return intro;
+  const rows = keys.map(k => {
+    const items = groups[k].filter(x => typeof x === 'string' && x.trim()).map(line => {
+      const r = parseFavouriteLine(line);
+      if (!r) return `<p class="ft-prose">${htmlEscape(line.trim())}</p>`;
+      return `<p class="ft-rider"><b>${htmlEscape(r.name)}</b>${r.team ? ` <span class="ft-team mono">${htmlEscape(r.team)}</span>` : ''}${r.note ? ` <span class="ft-note">— ${htmlEscape(r.note)}</span>` : ''}</p>`;
+    }).join('');
+    return items ? `<div class="ft-row"><div class="ft-k mono">${htmlEscape(favouriteGroupLabel(k))}</div><div class="ft-v">${items}</div></div>` : '';
+  }).join('');
+  return rows ? `${intro}<div class="favtypes">${rows}</div>` : intro;
+}
+
+// opts.preferGroups: stage-race pages already list the announced starters in the
+// start-list section, so their favourites block leads with the rider-type groups
+// (overall contenders first) and only falls back to start-list cards.
+function renderFavourites(race, opts = {}) {
   const all = race.topRiders || [];
   const ranked = all.filter(r => !r.isOutsider).slice(0, 12);
   const outsiders = all.filter(r => r.isOutsider).slice(0, 12);
+  const groupsHtml = renderFavouriteGroups(race);
+  let cardsHtml = '';
   if (ranked.length || outsiders.length) {
     const cardFor = (r, i, isOut) => {
       const { surname, given } = parseRiderName(r.name);
@@ -1216,35 +1291,16 @@ function renderFavourites(race) {
     const note = systems.length
       ? `<p class="fav-note">${systems.map(htmlEscape).join(' · ')}</p>`
       : '';
-    return `<div class="fav">${ranked.map((r, i) => cardFor(r, i, false)).join('')}${
+    cardsHtml = `<div class="fav">${ranked.map((r, i) => cardFor(r, i, false)).join('')}${
       outsiders.length ? `<div class="sub">✦ Outsiders &amp; Espoirs</div>` : ''
     }${outsiders.map((r, i) => cardFor(r, i, true)).join('')}</div>${note}`;
   }
-
-  // Fallback: flatten raceDetails.favorites groups
-  const groups = race.raceDetails?.favorites || {};
-  const flat = [];
-  for (const [group, arr] of Object.entries(groups)) {
-    if (group === 'description') continue;
-    if (!Array.isArray(arr)) continue;
-    arr.forEach(s => flat.push({ group, text: s }));
+  if (!cardsHtml && !groupsHtml) return `<p class="prose">Favourites TBD.</p>`;
+  if (opts.preferGroups) return groupsHtml || cardsHtml;
+  if (cardsHtml && groupsHtml) {
+    return `<h3 class="fav-h">Announced starters, by ranking</h3>${cardsHtml}<h3 class="fav-h">Who the course suits</h3>${groupsHtml}`;
   }
-  if (!flat.length) return `<p class="prose">Favourites TBD.</p>`;
-  return `<div class="fav">${flat.slice(0, 6).map((f, i) => {
-    // "NAME (NAT / Team - With - Hyphens) — note": take the parenthetical whole
-    // before splitting, or hyphenated team names get cut mid-name.
-    const paren = f.text.match(/^([^(—–]+?)\s*\(([^)]+)\)\s*[-–—]?\s*([\s\S]*)$/);
-    const [name, ...rest] = paren ? [paren[1], paren[3]] : f.text.split(/\s*[-–—]\s*/);
-    const teamMatch = paren ? null : name.match(/\(([^)]+)\)/);
-    const team = paren ? paren[2] : (teamMatch ? teamMatch[1] : '');
-    const cleanName = name.replace(/\s*\([^)]+\)/, '').trim();
-    return `<div class="card">
-      <div class="no">№ ${String(i + 1).padStart(2, '0')} · ${f.group.toUpperCase()}</div>
-      <div class="nm">${htmlEscape(cleanName)}</div>
-      <div class="tm">${htmlEscape(team)}</div>
-      <div class="ft"><span>${htmlEscape(rest.join(' — ').slice(0, 60))}</span></div>
-    </div>`;
-  }).join('')}</div>`;
+  return cardsHtml || groupsHtml;
 }
 
 // ============================================

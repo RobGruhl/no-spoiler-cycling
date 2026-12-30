@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -350,27 +359,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-      <div class="no">№ 01 · CLIMBERS</div>
-      <div class="nm">Pure climbers who can handle a 30 km final ascent to above 2,000 m. Bâlea Lac outweighs everything else on the route. No startlist has been published.</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 02 · GCCONTENDERS</div>
-      <div class="nm">Young climbers from WorldTeam and ProTeam development pathways have traditionally used this race to lead a team for the first time.</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 03 · SPRINTERS</div>
-      <div class="nm">Half</div>
-      <div class="tm"></div>
-      <div class="ft"><span>stage 1A and the long Stage 4 are both billed by the organis</span></div>
-    </div><div class="card">
-      <div class="no">№ 04 · TIMETRIALISTS</div>
-      <div class="nm">The 3.2 km time trial favours bike</div>
-      <div class="tm"></div>
-      <div class="ft"><span>handlers and prologue specialists over pure power; the gaps </span></div>
-    </div></div>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-prose">Young climbers from WorldTeam and ProTeam development pathways have traditionally used this race to lead a team for the first time.</p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-prose">Pure climbers who can handle a 30 km final ascent to above 2,000 m. Bâlea Lac outweighs everything else on the route. No startlist has been published.</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-prose">Half-stage 1A and the long Stage 4 are both billed by the organiser as chances for the fast finishers, on the Piața Mare in the old town.</p></div></div><div class="ft-row"><div class="ft-k mono">Time trialists</div><div class="ft-v"><p class="ft-prose">The 3.2 km time trial favours bike-handlers and prologue specialists over pure power; the gaps will be seconds.</p></div></div></div>
     </section>
 
     

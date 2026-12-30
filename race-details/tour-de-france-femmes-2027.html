@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -433,47 +442,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · SPRINTER</div>
-        <div class="nm">L. Wiebes</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #2</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 02 · CLIMBER</div>
-        <div class="nm">K. Niewiadoma-Phinney</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #3</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 03 · CLASSICS</div>
-        <div class="nm">E. Longo Borghini</div>
-        <div class="tm">UAE Team L&#39;IMAD</div>
-        <div class="ft"><span>PCS #5</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 04 · CLIMBER</div>
-        <div class="nm">N. Rüegg</div>
-        <div class="tm">EF Education</div>
-        <div class="ft"><span>PCS #9</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 05 · CLASSICS</div>
-        <div class="nm">L. Kopecky</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #14</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 06 · CYCLOCROSS</div>
-        <div class="nm">P. Pieterse</div>
-        <div class="tm">Fenix-Premier Tech</div>
-        <div class="ft"><span>PCS #17</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 07 · CLIMBER</div>
-        <div class="nm">A. Van der Breggen</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #19</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 08 · CLIMBER</div>
-        <div class="nm">C. Kerbaol</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #20</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <p class="prose">No start list or team selection exists yet. Riders named here have a publicly stated Tour target or a team-announced Tour programme for the season; everything else describes the rider types the route suits.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>VOLLERING Demi</b> <span class="ft-team mono">NED / TotalEnergies - FDJ United</span> <span class="ft-note">— climber and all-round stage racer; her team manager has named the Tour as one of her main goals for the season, though her full programme is not finalised.</span></p><p class="ft-rider"><b>NIEWIADOMA-PHINNEY Kasia</b> <span class="ft-team mono">POL / Lidl - Trek</span> <span class="ft-note">— attacking climber-puncheur in her first season with Lidl - Trek; her announced programme runs from the Classics through the Giro d&#39;Italia Women and an altitude camp to the Tour as the season&#39;s goal.</span></p><p class="ft-rider"><b>VAN BAARLE Pauline</b> <span class="ft-team mono">FRA / Rabobank | Lease a Bike Women&#39;s Pro Cycling Team</span> <span class="ft-note">— French climber, formerly racing as Pauline Ferrand-Prévot; her team&#39;s announced programme names the Tour as a major goal of her summer after a spring built around the Tour of Flanders and Liège–Bastogne–Liège.</span></p><p class="ft-rider"><b>BLASI Paula</b> <span class="ft-team mono">ESP / Movistar Team</span> <span class="ft-note">— young Spanish climber, new to Movistar Team; she has named the Tour and the Vuelta as her two big goals (a stated aim, not yet a confirmed start).</span></p><p class="ft-rider"><b>REUSSER Marlen</b> <span class="ft-team mono">SUI / Movistar Team</span> <span class="ft-note">— time-trial specialist turned stage racer; she has spoken of a Tour project with her team, but no programme has been published.</span></p><p class="ft-rider"><b>VAN DER BREGGEN Anna</b> <span class="ft-team mono">NED / Team SD Worx - Protime</span> <span class="ft-note">— climber; slated for the Tour in her team&#39;s announced schedule after an Ardennes-focused spring.</span></p><p class="ft-rider"><b>KERBAOL Cédrine</b> <span class="ft-team mono">FRA / Team SD Worx - Protime</span> <span class="ft-note">— French climbing all-rounder, new to Team SD Worx - Protime; slated for the Tour in her team&#39;s announced schedule.</span></p><p class="ft-prose">Rider type the route suits: punchy climbers who can repeat hard efforts of 15 to 30 minutes and handle 12% gradients, backed by a team strong enough for an 18 km team time trial. With no individual time trial and no long high-altitude pass, pure time triallists and diesel climbers have less to work with.</p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>KOPECKY Lotte</b> <span class="ft-team mono">BEL / Team SD Worx - Protime</span> <span class="ft-note">— classics all-rounder with the Tour on her team-announced programme; the Peak District, Opal Coast and Normandy finales fit that profile.</span></p><p class="ft-rider"><b>BREDEWOLD Mischa</b> <span class="ft-team mono">NED / Team SD Worx - Protime</span> <span class="ft-note">— puncheur included in her team&#39;s Tour plan.</span></p><p class="ft-rider"><b>VOS Marianne</b> <span class="ft-team mono">NED / Rabobank | Lease a Bike Women&#39;s Pro Cycling Team</span> <span class="ft-note">— versatile fast finisher; her team&#39;s announced programme makes the Tour the main goal of her summer.</span></p><p class="ft-prose">Rider type: Ardennes-style riders are well served by Sheffield (stage 2), Calais (stage 4) and the uphill finish in Magnanville (stage 5).</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-rider"><b>WIEBES Lorena</b> <span class="ft-team mono">NED / Team SD Worx - Protime</span> <span class="ft-note">— pure sprinter with the Tour on her announced calendar. Bourges (stage 6) is the one clear bunch-sprint day; Manchester, Calais and Magnanville all require a sprinter to survive late climbs.</span></p><p class="ft-prose">Rider type: sprinters who can climb short hills have up to four chances; those who cannot may have only stage 6.</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Breakaway specialists have their best openings on stage 8 to Clermont-Ferrand, which climbs from the start, and on the two early climbs of stage 5.</p><p class="ft-prose">British riders have a home Grand Départ to aim at; no team selections had been announced when this page was written.</p></div></div></div>
     </section>
 
     

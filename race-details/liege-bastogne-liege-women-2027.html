@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -370,7 +379,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
+      <h3 class="fav-h">Announced starters, by ranking</h3><div class="fav"><div class="card">
         <div class="no">№ 01 · CLIMBER</div>
         <div class="nm">K. Niewiadoma-Phinney</div>
         <div class="tm">Lidl - Trek</div>
@@ -400,7 +409,7 @@
         <div class="nm">C. Kerbaol</div>
         <div class="tm">Team SD Worx - Protime</div>
         <div class="ft"><span>PCS #20</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p><h3 class="fav-h">Who the course suits</h3><p class="prose">Riders are named only where a team announcement, a reported programme or a provisional start listing includes the race; the basis is stated for each. The start list and the route are not yet published.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-rider"><b>Kasia Niewiadoma-Phinney</b> <span class="ft-team mono">Lidl - Trek</span> <span class="ft-note">— Polish climber and puncheur; Liège was reported as the main target of her spring when her team presented her programme, which also includes the Amstel Gold Race and La Flèche Wallonne.</span></p><p class="ft-rider"><b>Anna van der Breggen</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— Dutch climber and time triallist; the three Ardennes Classics are in the schedule her team unveiled.</span></p><p class="ft-rider"><b>Cédrine Kerbaol</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— French climber and attacker; listed for the Ardennes block alongside Van der Breggen.</span></p><p class="ft-rider"><b>Elisa Longo Borghini</b> <span class="ft-team mono">UAE Team L&#39;IMAD</span> <span class="ft-note">— Italian all-rounder; provisionally listed for the race on her team&#39;s start listings, with no team announcement of her programme yet.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>Noemi Rüegg</b> <span class="ft-team mono">EF Education</span> <span class="ft-note">— Swiss puncheur with a fast finish; provisionally listed for the Ardennes on her team&#39;s start listings, with no team announcement of her programme yet.</span></p><p class="ft-prose">The finale suits climbers who can make a difference on gradients above 10% and still sprint from a small group on the flat finishing straight in Liège.</p></div></div></div>
     </section>
 
     

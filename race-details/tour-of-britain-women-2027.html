@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -294,27 +303,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
-      <div class="no">№ 01 · GCCONTENDERS</div>
-      <div class="nm">Punchy all</div>
-      <div class="tm"></div>
-      <div class="ft"><span>rounders who can gain time on short, steep climbs and collec</span></div>
-    </div><div class="card">
-      <div class="no">№ 02 · GCCONTENDERS</div>
-      <div class="nm">No team had announced a leader or line</div>
-      <div class="tm"></div>
-      <div class="ft"><span>up for the race when this page was written.</span></div>
-    </div><div class="card">
-      <div class="no">№ 03 · SPRINTERS</div>
-      <div class="nm">Fast finishers who can stay with the front group over rolling terrain; on the flatter days they race for stage honours and for bonus seconds.</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div><div class="card">
-      <div class="no">№ 04 · STAGEHUNTERS</div>
-      <div class="nm">Breakaway riders, who get more room than usual on twisting country roads where a chase is hard to organise.</div>
-      <div class="tm"></div>
-      <div class="ft"><span></span></div>
-    </div></div>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-prose">Punchy all-rounders who can gain time on short, steep climbs and collect bonus seconds in reduced sprints.</p><p class="ft-prose">No team had announced a leader or line-up for the race when this page was written.</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-prose">Fast finishers who can stay with the front group over rolling terrain; on the flatter days they race for stage honours and for bonus seconds.</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Breakaway riders, who get more room than usual on twisting country roads where a chase is hard to organise.</p></div></div></div>
     </section>
 
     

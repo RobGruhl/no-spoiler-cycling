@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -429,37 +438,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · SPRINTER</div>
-        <div class="nm">L. Wiebes</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #2</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 02 · CLIMBER</div>
-        <div class="nm">K. Niewiadoma-Phinney</div>
-        <div class="tm">Lidl - Trek</div>
-        <div class="ft"><span>PCS #3</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 03 · CLASSICS</div>
-        <div class="nm">E. Longo Borghini</div>
-        <div class="tm">UAE Team L&#39;IMAD</div>
-        <div class="ft"><span>PCS #5</span><span class="st">★★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 04 · CLIMBER</div>
-        <div class="nm">N. Rüegg</div>
-        <div class="tm">EF Education</div>
-        <div class="ft"><span>PCS #9</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 05 · CLASSICS</div>
-        <div class="nm">L. Kopecky</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #14</span><span class="st">★★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 06 · CLIMBER</div>
-        <div class="nm">A. Van der Breggen</div>
-        <div class="tm">Team SD Worx - Protime</div>
-        <div class="ft"><span>PCS #19</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <p class="prose">Teams and the full startlist have not been announced. Only riders whose teams have published plans for this race, or who appear on the preliminary startlist, are named here; the rest describes the rider types the route suits.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>NIEWIADOMA-PHINNEY Kasia</b> <span class="ft-team mono">Lidl - Trek</span> <span class="ft-note">— climber and punchy all-rounder. Lidl - Trek&#39;s published Grand Tour plans build the team around her, with the overall classification as the stated goal here and at the Tour de France Femmes.</span></p><p class="ft-rider"><b>LONGO BORGHINI Elisa</b> <span class="ft-team mono">UAE Team L&#39;IMAD</span> <span class="ft-note">— Italian all-rounder who climbs and time-trials. On the preliminary startlist; she has said she would like to do well in perhaps all three Grand Tours, with the Tour de France Femmes as her top priority.</span></p><p class="ft-prose">Rider type the route rewards: a climber who can also hold a steady 4–5% time-trial effort, backed by a team able to control the long valley between Passo San Marco and Madesimo.</p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-rider"><b>VAN DER BREGGEN Anna</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— climber and time-trial specialist. She is on the preliminary startlist and reported to be part of the team&#39;s plans for the race; her role has not been specified.</span></p><p class="ft-prose">Pure climbers find their best ground on the upper part of Passo San Marco, the last 5 km to Madesimo and the Colle San Carlo, where the gradient holds at around 9% or more.</p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>KOPECKY Lotte</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— all-rounder with the race on her published schedule. Whether she rides for the overall or for stages has not been stated.</span></p><p class="ft-rider"><b>RÜEGG Noemi</b> <span class="ft-team mono">EF Education</span> <span class="ft-note">— punchy fast finisher on the preliminary startlist. The Pitoro circuit on stage 1 and the uphill drag in Genova suit that profile.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-rider"><b>WIEBES Lorena</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— pure sprinter with the race on her published schedule. Stages 3, 5 and 7 are the flattest finishes.</span></p><p class="ft-rider"><b>BALSAMO Elisa</b> <span class="ft-team mono">Lidl - Trek</span> <span class="ft-note">— sprinter who copes with short climbs, named by her team as its sprint option for the race.</span></p></div></div></div>
     </section>
 
     

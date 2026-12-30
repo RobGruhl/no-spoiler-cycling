@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -361,22 +370,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · GC-CONTENDER</div>
-        <div class="nm">B. McNulty</div>
-        <div class="tm">UAE Team Emirates - XRG</div>
-        <div class="ft"><span>PCS #19</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 02 · ONE-DAY</div>
-        <div class="nm">B. Cosnefroy</div>
-        <div class="tm">UAE Team Emirates - XRG</div>
-        <div class="ft"><span>PCS #21</span><span class="st">★★★</span></div>
-      </div><div class="card">
-        <div class="no">№ 03 · GC-CONTENDER</div>
-        <div class="nm">F. Lipowitz</div>
-        <div class="tm">Red Bull - BORA - hansgrohe</div>
-        <div class="ft"><span>PCS #22</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <p class="prose">Teams and the start list have not been announced by the organiser. Riders are named only where they or their team have publicly said they will start.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>Brandon McNulty</b> <span class="ft-team mono">UAE Team Emirates - XRG</span> <span class="ft-note">— American all-rounder who is strong against the clock; reported to be beginning his season here before Tirreno-Adriatico.</span></p><p class="ft-prose">The route suits complete riders: a rider needs to limit losses in a flat 12 km time trial, sprint up a one-kilometre wall and survive a final day with more than 3,600 m of climbing.</p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-prose">The final stage through the Serranía de Ronda, with four classified climbs, is the day for riders who gain time on long ascents and accumulated fatigue.</p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-prose">Explosive climbers are the natural picks for stage 3, with the Santa Ana cobbles and the 11.3% final kilometre in Arjona, and for the short, steep roads of the Axarquía on stage 4.</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">With no stage laid out for a bunch sprint, breakaway specialists and fast finishers who climb well have chances at Rute and Torrox, where the organiser has not described the finales.</p></div></div><div class="ft-row"><div class="ft-k mono">Time trialists</div><div class="ft-v"><p class="ft-rider"><b>Stefan Küng</b> <span class="ft-team mono">Tudor Pro Cycling Team</span> <span class="ft-note">— Swiss time trial specialist who has said he starts his season at this race; the flat opening time trial is the stage that suits him.</span></p></div></div></div>
     </section>
 
     

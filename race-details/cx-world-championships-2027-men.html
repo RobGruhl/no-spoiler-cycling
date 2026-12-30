@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -334,7 +343,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
+      <h3 class="fav-h">Announced starters, by ranking</h3><div class="fav"><div class="card">
         <div class="no">№ 01 · CX-SPECIALIST</div>
         <div class="nm">T. Del Grosso</div>
         <div class="tm">Alpecin-Premier Tech</div>
@@ -349,7 +358,7 @@
         <div class="nm">M. Van der Poel</div>
         <div class="tm">Alpecin-Premier Tech</div>
         <div class="ft"><span>UCI CX #4</span><span class="st">★★★★★</span></div>
-      </div></div><p class="fav-note">UCI CX # = position in the UCI cyclocross ranking</p>
+      </div></div><p class="fav-note">UCI CX # = position in the UCI cyclocross ranking</p><h3 class="fav-h">Who the course suits</h3><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Cyclocross specialists</div><div class="ft-v"><p class="ft-rider"><b>Mathieu van der Poel</b> <span class="ft-team mono">Netherlands; Alpecin-Premier Tech</span> <span class="ft-note">— road classics star and cyclocross specialist; the Ostend Worlds are the last race of his team-announced seven-race winter programme, if selected.</span></p><p class="ft-rider"><b>Wout van Aert</b> <span class="ft-team mono">Belgium; Lease a Bike Men&#39;s Pro Cycling Team</span> <span class="ft-note">— road classics star and cyclocross specialist; his team-announced nine-race programme builds towards a home Worlds, subject to selection.</span></p><p class="ft-rider"><b>Tibor del Grosso</b> <span class="ft-team mono">Netherlands; Alpecin-Premier Tech</span> <span class="ft-note">— young cyclocross specialist whose team-announced schedule runs through every World Cup round to the Worlds, subject to selection.</span></p><p class="ft-rider"><b>Thibau Nys</b> <span class="ft-team mono">Belgium</span> <span class="ft-note">— cyclocross specialist who rides the road season for Lidl - Trek; his published winter programme ends at the Ostend Worlds, subject to selection.</span></p><p class="ft-prose">Beyond the announced names, a beach course suits powerful riders who can ride deep sand and run well, and the stairs and bridges reward riders who are quick on and off the bike.</p></div></div></div>
     </section>
 
     

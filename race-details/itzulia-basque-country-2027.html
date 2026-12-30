@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -294,7 +303,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
+      <h3 class="fav-h">Announced starters, by ranking</h3><div class="fav"><div class="card">
         <div class="no">№ 01 · GC-CONTENDER</div>
         <div class="nm">J. Vingegaard</div>
         <div class="tm">Lease a Bike Men&#39;s Pro Cycling Team</div>
@@ -309,7 +318,7 @@
         <div class="nm">D. Piganzoli</div>
         <div class="tm">Lease a Bike Men&#39;s Pro Cycling Team</div>
         <div class="ft"><span>PCS #26</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p><h3 class="fav-h">Who the course suits</h3><p class="prose">The official start list is published shortly before the race. Riders are named here only where a start in this edition has been publicly announced or reported; plans can change. The race suits climbers who can repeat steep efforts day after day, descend well on narrow roads and limit their losses in a time trial.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>Jonas Vingegaard</b> <span class="ft-team mono">Lease a Bike Men&#39;s Pro Cycling Team</span> <span class="ft-note">— Grand Tour climber and strong time trialist; the race is on the programme his team announced in December as part of his build-up to the Tour de France.</span></p><p class="ft-rider"><b>João Almeida</b> <span class="ft-team mono">UAE Team Emirates - XRG</span> <span class="ft-note">— steady climber and time trialist; reported as set to start, not yet confirmed in a team announcement.</span></p><p class="ft-rider"><b>Juan Ayuso</b> <span class="ft-team mono">Lidl - Trek</span> <span class="ft-note">— Spanish climber and time trialist; reported as set to start, not yet confirmed in a team announcement.</span></p><p class="ft-rider"><b>Brandon McNulty</b> <span class="ft-team mono">UAE Team Emirates - XRG</span> <span class="ft-note">— American time trialist and climber reported as part of the same line-up as Almeida.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Puncheurs and breakaway riders: short, steep finishes and constant climbing give attackers a chance on most road stages, while pure sprinters rarely find a day that suits them.</p></div></div><div class="ft-row"><div class="ft-k mono">Time trialists</div><div class="ft-v"><p class="ft-prose">The Elciego time trial is the one day for the specialists against the clock; its distance and profile have not been published.</p></div></div></div>
     </section>
 
     

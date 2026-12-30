@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -294,12 +303,12 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
+      <h3 class="fav-h">Announced starters, by ranking</h3><div class="fav"><div class="card">
         <div class="no">№ 01 · CLIMBER</div>
         <div class="nm">C. Kerbaol</div>
         <div class="tm">Team SD Worx - Protime</div>
         <div class="ft"><span>PCS #20</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p><h3 class="fav-h">Who the course suits</h3><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>Anna van der Breggen</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— climber and time triallist; starts her season here per her team&#39;s announced programme.</span></p><p class="ft-rider"><b>Cédrine Kerbaol</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— French climber and attacker in her first season with the team; on the provisional start list, and reported to follow the same programme as van der Breggen.</span></p><p class="ft-prose">No other team has announced a leader. In past editions the overall has gone to riders who can climb on the hilly stage and then defend through the sprint days.</p></div></div><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>Marianne Vos</b> <span class="ft-team mono">Rabobank | Lease a Bike Women&#39;s Pro Cycling Team</span> <span class="ft-note">— sprinter-puncheur who can win from a reduced group; the race opens her announced road programme.</span></p><p class="ft-rider"><b>Mischa Bredewold</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— puncheur and classics rider; has the race on her announced programme.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-prose">No pure sprinter has announced a start. The flatter stages have traditionally given the fast finishers one or two chances.</p></div></div></div>
     </section>
 
     

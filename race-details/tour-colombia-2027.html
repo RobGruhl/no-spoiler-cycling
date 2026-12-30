@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -351,12 +360,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — GC Favourites</div>
       <h2>Fight for the overall</h2>
-      <div class="fav"><div class="card">
-        <div class="no">№ 01 · CLIMBER</div>
-        <div class="nm">R. Carapaz</div>
-        <div class="tm">NSN Cycling Team</div>
-        <div class="ft"><span>PCS #13</span><span class="st">★★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      <div class="favtypes"><div class="ft-row"><div class="ft-k mono">Overall contenders</div><div class="ft-v"><p class="ft-rider"><b>Richard Carapaz</b> <span class="ft-team mono">NSN Cycling Team</span> <span class="ft-note">— Ecuadorian Grand Tour climber starting his season and his time with a new team here, per the rider and the organisers</span></p><p class="ft-rider"><b>Egan Bernal</b> <span class="ft-team mono">Netcompany INEOS Cycling Team</span> <span class="ft-note">— Colombian Grand Tour climber, announced by the organisers with his team&#39;s entry</span></p><p class="ft-rider"><b>Santiago Buitrago</b> <span class="ft-team mono">NSN Cycling Team</span> <span class="ft-note">— Colombian climber, confirmed for the race by the organisers</span></p><p class="ft-rider"><b>Sergio Higuita</b> <span class="ft-team mono">Caja Rural - Seguros RGA</span> <span class="ft-note">— punchy Colombian climber, confirmed by the national federation</span></p><p class="ft-prose">Iván Sosa and Juan Felipe Rodríguez (EF Education - EasyPost): Colombian climbers named by their team for the race</p></div></div><div class="ft-row"><div class="ft-k mono">Climbers</div><div class="ft-v"><p class="ft-prose">Altitude-adapted climbers from the Colombian and Ecuadorian Continental teams, who race these roads all season and are not giving anything away above 2,000 m</p><p class="ft-prose">Pure climbers who can wait: with one long ascent at the very end, the Alto de Palmas rewards the rider with the most left after five days at altitude</p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-rider"><b>Fernando Gaviria</b> <span class="ft-team mono">Caja Rural - Seguros RGA</span> <span class="ft-note">— Colombian sprinter, confirmed by the national federation</span></p><p class="ft-rider"><b>Juan Sebastián Molano</b> <span class="ft-team mono">Colombia national selection</span> <span class="ft-note">— Lotto Intermarché sprinter riding in national colours, per the federation</span></p><p class="ft-prose">Opportunities are limited: Stage 1 is the only day profiled as flat</p></div></div><div class="ft-row"><div class="ft-k mono">Stage hunters</div><div class="ft-v"><p class="ft-prose">Punchy riders and breakaway specialists for the plateau circuits of Stages 2 to 4, where short repeated climbs make a full bunch finish hard to control</p></div></div></div>
     </section>
 
     

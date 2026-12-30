@@ -115,6 +115,15 @@
 .fav .card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .fav .card .ft .st{color:var(--ink)}
 .fav .card.outsider{background:var(--paper-2)}
+.fav-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:22px 0 0}
+.favtypes{border-top:1px solid var(--rule);margin-top:14px}
+.favtypes .ft-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+@media (max-width:640px){.favtypes .ft-row{grid-template-columns:1fr;gap:4px}}
+.favtypes .ft-k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.favtypes .ft-v p{margin:0 0 8px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.favtypes .ft-v p:last-child{margin-bottom:0}
+.favtypes .ft-rider b{color:var(--ink);font-weight:700}
+.favtypes .ft-team{font-size:11.5px;letter-spacing:.03em;color:var(--ink-3);margin-left:4px}
 .fav .card.outsider .no{color:var(--signal)}
 .fav .card.outsider .nm::before{content:"✦  ";color:var(--signal);font-weight:600}
 .fav-note{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin:10px 0 0}
@@ -314,7 +323,7 @@
     <section class="section">
       <div class="eyebrow">§ 04 — Favourites</div>
       <h2>Who to watch</h2>
-      <div class="fav"><div class="card">
+      <h3 class="fav-h">Announced starters, by ranking</h3><div class="fav"><div class="card">
         <div class="no">№ 01 · SPRINTER</div>
         <div class="nm">L. Wiebes</div>
         <div class="tm">Team SD Worx - Protime</div>
@@ -344,7 +353,7 @@
         <div class="nm">C. Kerbaol</div>
         <div class="tm">Team SD Worx - Protime</div>
         <div class="ft"><span>PCS #20</span><span class="st">★★★</span></div>
-      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p>
+      </div></div><p class="fav-note">PCS # = position in the ProCyclingStats ranking</p><h3 class="fav-h">Who the course suits</h3><p class="prose">No route or official start list has been published. Riders are named here only where the race appears in a programme announced by the rider or team, or where the rider is on the provisional start list compiled by ProCyclingStats, which is not a team announcement and is flagged as such; plans can change. The course suits complete classics riders: explosive enough for 20% cobbled ramps, skilled enough to hold position on narrow lanes, and strong enough either to ride the last 13 km alone or to sprint from a small group.</p><div class="favtypes"><div class="ft-row"><div class="ft-k mono">Puncheurs</div><div class="ft-v"><p class="ft-rider"><b>Kasia Niewiadoma-Phinney</b> <span class="ft-team mono">Lidl - Trek</span> <span class="ft-note">— punchy climber whose announced programme runs through the cobbled and Ardennes classics before a summer built around the Tour de France Femmes.</span></p><p class="ft-rider"><b>Cédrine Kerbaol</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— attacking French climber; the race is on the programme reported for her at her new team.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Classics riders</div><div class="ft-v"><p class="ft-rider"><b>Lotte Kopecky</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— Belgian classics all-rounder with a fast finish; the race is on the programme her team unveiled in mid-December.</span></p><p class="ft-rider"><b>Elisa Longo Borghini</b> <span class="ft-team mono">UAE Team L&#39;IMAD</span> <span class="ft-note">— Italian all-rounder suited to long-range attacks; on the provisional start list compiled by ProCyclingStats, not yet confirmed by a team announcement.</span></p><p class="ft-rider"><b>Pauline van Baarle</b> <span class="ft-team mono">Rabobank | Lease a Bike Women&#39;s Pro Cycling Team</span> <span class="ft-note">— multi-discipline all-rounder, formerly known as Pauline Ferrand-Prévot; on the provisional start list compiled by ProCyclingStats and reported to have named the race a spring goal, not yet confirmed by a team announcement.</span></p></div></div><div class="ft-row"><div class="ft-k mono">Sprinters</div><div class="ft-v"><p class="ft-rider"><b>Lorena Wiebes</b> <span class="ft-team mono">Team SD Worx - Protime</span> <span class="ft-note">— sprinter; the race is on her announced programme. A sprinter needs the front group to stay together over the Oude Kwaremont and Paterberg, or a team-mate up the road to justify sitting on.</span></p></div></div></div>
     </section>
 
     
