@@ -5,6 +5,7 @@
  *   node scripts/normalize-riders.js            dry run: report what would change
  *   node scripts/normalize-riders.js --write    apply
  *   node scripts/normalize-riders.js --check    dry run that exits 1 if anything would change
+ *   (every mode exits 1 when one rider slug carries two different names — see `name`)
  *
  * Files: data/riders.json, riders-women.json, outsiders.json,
  *        riders-cyclocross-men.json, riders-cyclocross-women.json
@@ -20,13 +21,24 @@
  *                     raceClass → the calendar's category for a race on the
  *                     calendar; otherwise PCS's cyclocross codes become the
  *                     site's (CDM → CX.WC, CM → CX.WCh, C1 → CX.C1, C2 → CX.C2).
- *                     raceName → for a cyclocross race on the calendar, the
- *                     calendar's name ("UCI Cyclocross World Cup Zonhoven"), so a
- *                     road rider's programme never shows a bare "UCI World
- *                     Championship" for the cyclocross Worlds.
+ *                     raceName → for a race on the calendar, the calendar's
+ *                     own name ("Tour Down Under", "UCI Cyclocross World Cup
+ *                     Zonhoven" — never PCS's "Santos Tour Down Under ME" or a
+ *                     bare "UCI World Championship" for the cyclocross Worlds);
+ *                     for a race the calendar does not carry, PCS's name minus
+ *                     a trailing " ME" / " WE".
  *                     (All three rules live in toStoredRow, lib/race-slug-map.js,
  *                     which a PCS refresh goes through too.)
  *   status            'announced' exactly when the programme has rows.
+ *   name              ONE spelling per rider slug across the five files. A rider
+ *                     can sit in a road table and a cyclocross table; the two
+ *                     records must name them the same way. Where the spellings
+ *                     differ only by diacritics ("BACKSTEDT Zoe" / "BÄCKSTEDT
+ *                     Zoe") the accented one is the faithful one and is written
+ *                     to every file. Where they differ by more than that, the
+ *                     script cannot know which is right: it FLAGS the slug,
+ *                     changes nothing for it, and exits 1 (any mode) until a
+ *                     human settles it.
  *
  * Team names are NOT handled here — that is scripts/normalize-team-names.js
  * (the registry in lib/team-names.js). Programme CONTENT (which races are in)
@@ -53,13 +65,22 @@ const FILES = [
 const raceData = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
 const index = buildRaceIndex(raceData.races);
 
-let total = 0;
+// A name without its diacritics, for comparing spellings ("BÄCKSTEDT" ≈ "BACKSTEDT").
+const fold = name => String(name || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const accents = name => (String(name || '').normalize('NFD').match(/\p{M}/gu) || []).length;
+
+// ---- load every file first: the name rule looks across them ----
+const loaded = [];
 for (const { name, gender } of FILES) {
   const abs = season.dataPath(name);
   if (!fs.existsSync(abs)) continue;
-  const data = JSON.parse(fs.readFileSync(abs, 'utf8'));
-  const changes = [];
-  const note = (rider, what) => changes.push(`${rider.slug || rider.id}: ${what}`);
+  loaded.push({ name, gender, abs, data: JSON.parse(fs.readFileSync(abs, 'utf8')), changes: [] });
+}
+
+// ---- per file: nationality, programme rows, status ----
+for (const file of loaded) {
+  const { gender, data } = file;
+  const note = (rider, what) => file.changes.push(`${rider.slug || rider.id}: ${what}`);
 
   for (const rider of data.riders || []) {
     // ---- nationality ----
@@ -86,7 +107,40 @@ for (const { name, gender } of FILES) {
       program.status = status;
     }
   }
+}
 
+// ---- across files: one slug, one spelling ----
+const bySlug = new Map(); // slug → [{ file, rider }]
+for (const file of loaded) {
+  for (const rider of file.data.riders || []) {
+    const slug = rider.slug || rider.id;
+    if (!slug) continue;
+    if (!bySlug.has(slug)) bySlug.set(slug, []);
+    bySlug.get(slug).push({ file, rider });
+  }
+}
+const conflicts = [];
+for (const [slug, records] of bySlug) {
+  const spellings = [...new Set(records.map(r => r.rider.name))];
+  if (spellings.length < 2) continue;
+  const where = records.map(r => `${JSON.stringify(r.rider.name)} in ${r.file.name}`).join(', ');
+  if (new Set(spellings.map(fold)).size > 1) {
+    conflicts.push(`${slug}: ${where} — the spellings differ by more than diacritics; settle it by hand`);
+    continue;
+  }
+  // Same name, with and without its diacritics: the most accented spelling
+  // wins (first file in FILES order on a tie).
+  const best = spellings.reduce((a, b) => (accents(b) > accents(a) ? b : a));
+  for (const { file, rider } of records) {
+    if (rider.name === best) continue;
+    file.changes.push(`${slug}: name ${JSON.stringify(rider.name)} → ${JSON.stringify(best)} (one slug, two spellings: ${where})`);
+    rider.name = best;
+  }
+}
+
+// ---- report / write ----
+let total = 0;
+for (const { name, abs, data, changes } of loaded) {
   total += changes.length;
   console.log(`${name}: ${changes.length ? `${changes.length} change(s)` : 'ok'}`);
   for (const c of changes) console.log(`   ${c}`);
@@ -97,4 +151,9 @@ for (const { name, gender } of FILES) {
 }
 
 console.log(`\n${WRITE ? 'Applied' : 'Would apply'} ${total} change(s).${!WRITE && total ? ' Run with --write to apply.' : ''}`);
+if (conflicts.length) {
+  console.error(`\n❌ ${conflicts.length} rider slug(s) spelled two ways across the rider files (not changed):`);
+  for (const c of conflicts) console.error(`   ${c}`);
+  process.exit(1);
+}
 if (CHECK && total) process.exit(1);

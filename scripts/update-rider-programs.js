@@ -20,8 +20,12 @@
  *     every start list);
  *   - honours the programme rule documented at the top of lib/rider-utils.js
  *     (rows listed in raceProgram.excluded stay out; "announced" rows stay in).
- * And if EVERY rider with a stored programme came back empty, nothing is
- * written at all — that is a broken scraper, not news.
+ * And if EVERY rider with a stored programme came back empty or broken, nothing
+ * is written at all and the script exits 1 — that is a broken scraper, not
+ * news. The count is taken among riders that HAD a stored programme: a rider
+ * whose stored programme was already empty is "replaced" by any scrape, even an
+ * empty one, and must not mask the failure. (Applies from 3 such riders up, so
+ * a one-rider --only run is not held to it.)
  *
  * Start lists are rebuilt for every scope (men, women, cyclocross) in one pass,
  * and only when the rider file was actually written.
@@ -62,7 +66,9 @@ function saveWomen(data) {
   console.log(`✅ Saved ${data.riders.length} riders to riders-women.json`);
 }
 
-const stats = { scraped: 0, replaced: 0, refused: 0, failed: 0, hadProgramme: 0 };
+// hadProgramme / replacedHadProgramme: riders that came in WITH stored rows, and
+// how many of those got their programme replaced by a scrape that returned rows.
+const stats = { scraped: 0, replaced: 0, refused: 0, failed: 0, hadProgramme: 0, replacedHadProgramme: 0 };
 
 async function refreshGroup(group, label, raceIndex) {
   const changes = [];
@@ -85,6 +91,9 @@ async function refreshGroup(group, label, raceIndex) {
         console.log(`   🔒 programme NOT replaced — ${reason}`);
       } else {
         stats.replaced++;
+        // mergeRaceProgram only replaces a non-empty programme when the scrape
+        // itself returned rows — that, not "replaced", is the sign of a working scraper.
+        if (oldRaces.length && scraped.races.length) stats.replacedHadProgramme++;
         const newRaces = program.races || [];
         const addedRaces = newRaces.filter(r => !oldRaceSet.has(r.raceSlug + '-' + r.raceDate));
         const newSet = new Set(newRaces.map(r => r.raceSlug + '-' + r.raceDate));
@@ -144,7 +153,7 @@ async function updateAllPrograms() {
 
   console.log('\n' + '═'.repeat(60));
   console.log('📊 SUMMARY: Program Changes\n');
-  console.log(`scraped ${stats.scraped} · replaced ${stats.replaced} · empty scrape refused ${stats.refused} · failed ${stats.failed}\n`);
+  console.log(`scraped ${stats.scraped} · replaced ${stats.replaced} · empty scrape refused ${stats.refused} · failed ${stats.failed} · riders with a stored programme ${stats.hadProgramme}, of which refreshed ${stats.replacedHadProgramme}\n`);
 
   if (changes.length === 0) {
     console.log('No new races announced since last check.');
@@ -156,7 +165,8 @@ async function updateAllPrograms() {
   }
 
   // Every stored programme came back empty or broken → the scraper is what broke.
-  if (stats.hadProgramme >= 3 && stats.replaced === 0) {
+  // Checked before anything is written, dry run or not.
+  if (stats.hadProgramme >= 3 && stats.replacedHadProgramme === 0) {
     console.error(`\n❌ None of the ${stats.hadProgramme} riders with a stored programme returned one. PCS has probably changed its page again (see parseRiderProgram in lib/rider-utils.js). Nothing written.`);
     process.exit(1);
   }

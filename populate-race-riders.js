@@ -18,7 +18,9 @@
  *
  * Each race belongs to exactly one scope (its discipline + gender); a scope
  * rewrites only its own upcoming races and leaves past races alone. Races no
- * table owns (gravel, mixed relays) are never touched. The logic lives in
+ * table owns (gravel, mixed relays) are never touched — except that an EMPTY
+ * `topRiders` array is deleted wherever it is found (no start list = no key,
+ * never `[]`). The logic lives in
  * lib/rider-utils.js populateRaceRiders(); slug → race matching in
  * lib/race-slug-map.js.
  */

@@ -28,7 +28,7 @@
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { scrapeRiderProfile, downloadRiderPhoto, scrapeRiderProgram } from '../lib/rider-utils.js';
+import { scrapeRiderProfile, downloadRiderPhoto, scrapeRiderProgram, mergeRaceProgram } from '../lib/rider-utils.js';
 import season from '../lib/season.js';
 
 const DELAY_MS = 2000;
@@ -103,11 +103,19 @@ async function processRider(rider, { force, skipProgram, supportsPrograms, gende
 
   if (needProgram) {
     try {
-      const program = await scrapeRiderProgram(slug, { gender });
-      if (program?.races?.length) {
+      // A stored programme is only ever replaced through mergeRaceProgram()
+      // (THE PROGRAMME RULE, lib/rider-utils.js): it keeps the stored one when the
+      // scrape failed or came back empty, drops rows listed in `excluded`, keeps
+      // the `excluded` list itself and the upcoming "announced" rows.
+      const scraped = await scrapeRiderProgram(slug, { gender });
+      const { program, replaced, reason } = mergeRaceProgram(rider.raceProgram, scraped);
+      if (!replaced) {
+        programResult = scraped?.status === 'error' ? `error:${reason}` : 'no-program';
+      } else if (program.races.length) {
         rider.raceProgram = program;
         programResult = 'updated';
       } else {
+        // Empty scrape over an empty programme: nothing to store, as before.
         programResult = 'no-program';
       }
     } catch (e) {
