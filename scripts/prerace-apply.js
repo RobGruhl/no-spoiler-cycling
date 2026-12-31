@@ -110,7 +110,7 @@ const OPEN_NEXT = {
 // Never searched for, never opened: how a race finished. These lists only catch the obvious; the rule
 // in the runbook is wider. Nothing read this way can be published (the agent types no text).
 const QUERY_REFUSED = /\b(results?|winners?|won|wins?|victory|victories|champions?|defending|defended|title|reports?|standings|rankings?|highlights?|podium|recap|classification|gc|jersey|previous|last (?:year|edition)|top (?:ten|three|five|10|3|5)|resultats?|vainqueurs?|remporte|classement|resultados?|ganador(?:es)?|gano|clasificacion|risultati|vincitor[ei]|vinse|classifica|uitslag(?:en)?|winnaars?|verslag|ergebnisse?|sieger|siegte)\b/i;
-const RESULTS_URL = /(\/|[?&=#-])(results?|resultats?|resultados?|risultati|uitslag(en)?|ergebnisse|standings|rankings?|classifications?|classements?|clasificacion(es)?|classifiche|palmares|winners?|vainqueurs?|ganadores|podium|livestats|highlights?|recaps?|race-reports?|roll-of-honou?r|history|live)(\/|[?&=#.-]|$)/i;
+const RESULTS_URL = /(\/|[?&=#-])(results?|resultats?|resultados?|risultati|uitslag(en)?|ergebnisse|standings|rankings?|classifications?|classements?|clasificacion(es)?|classifiche|palmares|winners?|vainqueurs?|ganadores|podium|livestats|highlights?|recaps?|race-reports?|roll-of-honou?r|history)(\/|[?&=#.-]|$)|(\/|[?&=#])(live|live-?(blog|report|ticker|text|updates?|coverage|results?))(\/|[?&=#.]|$)/i;
 // Race databases show the previous edition's outcome beside everything else; only their start-list pages are opened.
 const DATABASE_DOMAINS = new Set(['procyclingstats.com', 'firstcycling.com', 'cqranking.com', 'cyclingflash.com', 'the-sports.org', 'worldcyclingstats.com']);
 
@@ -306,7 +306,7 @@ function printQueue(wl, uci, registry, before) {
   for (const q of wl.queue) {
     const up = detail.get(`upcoming:${q.id}`), u = uci[q.id];
     const geos = up && q.questions.includes('broadcast') ? ` [${up.askGeos.join(' ')}]` : '';
-    say(`#${q.rank} ${q.id} — ${q.kinds.join('+')}${q.date ? ` · starts ${q.date}` : ''} · ask: ${q.questions.join(', ')}${geos}${u ? ` · UCI entry: ${u.status}` : ''}`);
+    say(`#${q.rank} ${q.id} — ${q.kinds.join('+')}${q.date ? ` · starts ${q.date}` : ''} · ask: ${q.questions.map(x => (x === 'broadcast' ? `broadcast${geos}` : x)).join(', ')}${u ? ` · UCI entry: ${u.status}` : ''}`);
     for (const t of q.questions) say(`     node scripts/prerace-apply.js search ${q.id} ${t}`);
     if (q.questions.includes('date')) {
       // What "new" means for a date story: published after the last check, on a page the story does not cite yet.

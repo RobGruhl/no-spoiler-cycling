@@ -52,9 +52,9 @@ docs, and git history cannot tell you.
 - `.github/scripts/check-paths.mjs` is a COPY; canon is
   `~/Projects/cycling-agent/scripts/check-paths.mjs` (tested there). Change canon first, then
   re-copy. Synced 2026-08-16 (predates `404.html`, `<year>/`, `data/seasons/`); re-sync by hand.
-- Two claude.ai cloud routines commit straight to main daily: results backfill (19:23 UTC, author
-  "no-spoiler-cycling backfill") and calendar footage (08:23 UTC, author "no-spoiler-cycling
-  footage"). Runbooks and versioned trigger prompts: `docs/daily-*-routine.md`,
+- Three claude.ai cloud routines commit straight to main daily: calendar footage (08:23 UTC, author
+  "no-spoiler-cycling footage"), pre-race upkeep (14:23, "… upkeep"; facts and flags only, its
+  hand-off queue is `data/prerace-flags.json`) and results backfill (19:23, "… backfill"). Runbooks and versioned trigger prompts: `docs/daily-*-routine.md`,
   `docs/*-trigger-prompt.md`. Expect their commits when diffing recent history, and fetch before
   pushing.
 - Metrics (since 2026-08-20): nospoilercycling.com is proxied through Cloudflare (Rob's account,

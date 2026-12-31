@@ -1,12 +1,12 @@
 # "Daily pre-race upkeep" cloud routine — prompt (versioned copy)
 
-> **STATUS: DRAFT — do not deploy.** No trigger exists for this prompt. The runbook it delegates to (`docs/daily-prerace-routine.md`) is the narrowed redesign after two review rounds and is waiting for the owner's approval of the routine and its cost.
+> **STATUS: DEPLOYED 2026-12-31** as trigger `trig_01RXQ5ytNsBUKSEq5tAsvTQf` (https://claude.ai/code/routines/trig_01RXQ5ytNsBUKSEq5tAsvTQf). The text below the rule is the deployed prompt; change it here first, then update the trigger.
 
-**Deploy target:** claude.ai/code/routines, trigger **not yet created**, proposed cron `23 14 * * *` UTC.
+**Deploy target:** claude.ai/code/routines, cron `23 14 * * *` UTC (06:23 Pacific in winter), model claude-sonnet-5, environment `env_01ThvpkEse4XXPxc9rKvJjLF`, Slack connector, reports to `C0BBV37T43H`. Owner-approved cost ceiling: $75 a month.
 **Source repo:** `github.com/RobGruhl/no-spoiler-cycling` · **Model:** claude-sonnet-5 · **MCP:** Slack · **Environment:** `env_01ThvpkEse4XXPxc9rKvJjLF` (the one the other two routines use; needs `PERPLEXITY_API_KEY` + `FIRECRAWL_API_KEY`, and `www.uci.org` in the network allowlist: without it the free UCI date comparison is skipped on every run and the report says so) · reports to `C0BBV37T43H` (#no-spoiler-cycling).
 **Expected cost:** an estimate, not a measurement: about $0.20 on a quiet day to about $1.60 on a full 8-race day, roughly $30 to $40 a month (plausibly $15 to $60), almost all Claude tokens; API calls stay under $0.20 a run. Check the first week against console.anthropic.com/settings/usage.
 **For the owner:** do not read this routine's session transcript. The agent publishes nothing it reads, but search results and guide pages it opens can show how an earlier race ended, and the transcript holds them. The Slack report and `node scripts/prerace-apply.js flags` are the spoiler-free view.
-**The runbook (`docs/daily-prerace-routine.md`) is versioned in the nsc repo; this file is the trigger wrapper.** Design notes for reviewers: `docs/daily-prerace-design.md` (the agent does not read it). Drafted 2026-12-31. Record the trigger id and the creation date here when it exists.
+**The runbook (`docs/daily-prerace-routine.md`) is versioned in the nsc repo; this file is the trigger wrapper.** Design notes for reviewers: `docs/daily-prerace-design.md` (the agent does not read it). Created 2026-12-31.
 
 ---
 

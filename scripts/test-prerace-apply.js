@@ -385,6 +385,17 @@ test('route: every string the write puts on the page is a template string — wh
   for (const s of added) ok(TEMPLATE.test(s), `not a template string: ${s}`);
   ok(!/zed|quux|rival|northtown|hillford/i.test(JSON.stringify(r).replace(JSON.stringify(before.topRiders), '')), 'a word of a cited page reached the race');
 });
+// A route page that is not about this race or edition (usually last edition's page, before the new route is
+// out): nothing was published, so the fact is dropped, no flag opens and the route question stays open.
+const notThisEdition = (label, mutate, over, reason) => test(`route is dropped, not flagged: ${label}`, () => {
+  const f = routeFact(); mutate(f);
+  eq(validate(alpha(f), over), []);
+  const out = run([alpha(f)], { research: { 'alpha-tour-2027': OK }, ...over });
+  ok(!(out.changed.get('alpha-tour-2027')?.stages || []).length, 'a stage list was written');
+  eq(out.opened, []);
+  eq(out.outcomes.map(o => [o.kind, o.outcome, o.reason]), [['route', 'dropped', reason]]);
+  eq(out.checked.includes('alpha-tour-2027'), reason !== 'race-not-named-on-route-page', 'a wrong page is not a check; last edition\'s page is');
+});
 const degraded = (label, mutate, over, reason, code = 'route-published-not-added', stage) => test(`route is flagged, not written: ${label}`, () => {
   const f = routeFact(); mutate(f);
   eq(validate(alpha(f), over), []);
@@ -404,11 +415,11 @@ degraded('a table with no dates, and climb lengths below it that look like dates
   { pages: withPage(ORG, '# Alpha Tour 2027\n| Stage 1 | Northtown – Hillford | 150.5 km | Final climb: 20.1 km |\n| Stage 2 | Hillford – Lakeside | 162 km | Final climb: 21.1 km |') }, 'stage-not-on-one-row', undefined, 1);
 degraded('a page that marks a stage beyond the list\'s last (the list is shorter than the route)', () => {},
   { pages: withPage(ORG, `${ROUTE_ROWS}\n| Stage 4 | 23 January | Lakeside – Farfield | 99 km |`) }, 'stage-count-differs-from-page');
-degraded('a page that does not name the race (a site about something else)', f => { f.organiserPages = ['https://www.some-site.org/route', 'https://www.some-site.org/stages/3']; },
+notThisEdition('a page that does not name the race (a site about something else)', f => { f.organiserPages = ['https://www.some-site.org/route', 'https://www.some-site.org/stages/3']; },
   { pages: withPage('https://www.some-site.org/route', ROUTE_ROWS.replace('Alpha Tour', 'The race'), withPage('https://www.some-site.org/stages/3', PAGE_TEXT[ORG2])) }, 'race-not-named-on-route-page');
-degraded('pages that never mention the season (another edition\'s route)', () => {},
+notThisEdition('pages that never mention the season (another edition\'s route)', () => {},
   { pages: withPage(ORG, ROUTE_ROWS.replace('2027', '2026'), withPage(ORG2, PAGE_TEXT[ORG2].replace('/2027', '/27'))) }, 'season-not-on-route-page');
-degraded('a page whose address carries another year (not a validation error: it is a fact about the page)', f => { f.organiserPages = [ORG_OLD, ORG2]; }, {}, 'address-carries-another-year');
+notThisEdition('a page whose address carries another year (not a validation error: it is a fact about the page)', f => { f.organiserPages = [ORG_OLD, ORG2]; }, {}, 'address-carries-another-year');
 degraded('a second source about another edition', () => {}, { pages: withPage(SECOND, PAGE_TEXT[SECOND].replace('2027', '2026')) }, 'second-source-not-about-this-edition');
 degraded('a second source that gives another number of stages', () => {}, { pages: withPage(SECOND, PAGE_TEXT[SECOND].replace('three-stage', 'four-stage')) }, 'second-source-stage-count-differs');
 degraded('a second source that says nothing about the number of stages', () => {}, { pages: withPage(SECOND, 'The 2027 Alpha Tour covers 441 km.') }, 'second-source-stage-count-differs');
@@ -1011,7 +1022,7 @@ if (!CORE_ONLY) {
       for (const extra of ['stage results', 'vainqueur', 'defending champion', 'uitslag', 'previous edition', 'top ten', 'Alpha Tour results']) eq(c.cli('search', 'alpha-tour-2027', 'route', '--extra', extra).status, 2, extra);
       eq(c.cli('search', 'alpha-tour-2027', 'route', '--domain', 'www.procyclingstats.com').status, 2, 'a search is never restricted to a race database');
       eq(c.cli('search', 'alpha-tour-2027', 'date').status, 2, 'a topic the work-list did not ask');
-      for (const u of ['https://www.alphatour-race.org/results', 'https://www.alphatour-race.org/race?tab=standings', 'https://www.alphatour-race.org/2026/palmares', 'https://www.alphatour-race.org/history', 'https://www.alphatour-race.org/live', 'https://www.procyclingstats.com/race/alpha-tour/2026', 'https://www.procyclingstats.com/race/alpha-tour/2027/gc', 'https://firstcycling.com/race.php?r=1&y=2026']) eq(c.cli('scrape', 'alpha-tour-2027', u).status, 2, `${u} is never opened`);
+      for (const u of ['https://www.alphatour-race.org/results', 'https://www.alphatour-race.org/race?tab=standings', 'https://www.alphatour-race.org/2026/palmares', 'https://www.alphatour-race.org/history', 'https://www.alphatour-race.org/live', 'https://www.alphatour-race.org/2027/live-blog', 'https://www.procyclingstats.com/race/alpha-tour/2026', 'https://www.procyclingstats.com/race/alpha-tour/2027/gc', 'https://firstcycling.com/race.php?r=1&y=2026']) eq(c.cli('scrape', 'alpha-tour-2027', u).status, 2, `${u} is never opened`);
       eq(c.cli('uci', 'delta-monument-2027', '--entry', 'https://www.uci.org/competition-details/2027/ROA/70002').status, 2, 'the agent cannot pick the entry a race is compared with');
       const found = mustRun(c.cli('uci', '--find', 'delta'), 'uci --find'); ok(found.includes('11 Apr 2027 | Delta Monument') && found.includes(UCI_DELTA), found);
       // the race's own name is never the problem in --extra, and a result's publication date is printed when the service gives one
