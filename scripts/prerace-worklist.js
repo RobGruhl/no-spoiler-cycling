@@ -5,10 +5,16 @@
  *
  * Sibling of scripts/results-worklist.js and scripts/calendar-footage-worklist.js,
  * but it looks FORWARD: those two find work after a race has run, this one finds
- * the promises the calendar made about races that have not started yet ("the
- * route is not announced", "the start list is provisional", "date provisional")
- * so the routine in docs/daily-prerace-routine.md can keep them. It only FINDS
- * work — it reads data, writes nothing, and makes no claim about any race.
+ * what is still open about races that have not started yet, so the routine in
+ * docs/daily-prerace-routine.md (scripts/prerace-apply.js) can check it. It only
+ * FINDS work — it reads data, writes nothing, and makes no claim about any race.
+ *
+ * The routine is NARROW: it writes numbers and enum values only (a stage list
+ * without place names, "checked" stamps) and hands everything else — a
+ * broadcaster, a date, a start list, anything that needs a sentence — to a human
+ * as a flag in data/prerace-flags.json. So a race is due only when there is
+ * something the routine can still DO or FLAG for it, and a question that an open
+ * flag already answers is not asked again.
  *
  * Live season only. The season comes from lib/season.js; an archive is refused
  * (an archived season has no "before the race" left to keep current).
@@ -16,21 +22,27 @@
  * Three kinds of item
  *
  *   upcoming — a race that starts in [today .. today + window] (UTC, inclusive,
- *              default window 10), not cancelled, with at least one gap.
+ *              default window 10), not cancelled, with at least one reason.
  *              reasons[]:
  *                no-stages          stage race with an empty / missing stages[]
- *                no-broadcast       rated >= 3 and NONE of US / CA / UK / AU has a
- *                                   broadcast.geos primary
- *                broadcast-partial  rated >= 3, at least one (not all) of the four
- *                                   is missing, and the page carries an
- *                                   editorialNotes item of kind "broadcast" — the
- *                                   note that tells the reader the missing
- *                                   regions will be added
- *                future-note        an editorialNotes item of kind "future" — a
- *                                   written promise to update (text in futureNotes[])
- *                no-course-summary  no raceDetails.courseSummary
- *              missingGeos[] lists which of the four regions are absent (any
- *              rating) and broadcastNotes[] the text of the broadcast notes.
+ *                                   → the routine can add the published route
+ *                broadcast-missing  rated >= 3 and at least one of US / CA / UK /
+ *                                   AU has no broadcast.geos primary
+ *                                   → the routine can flag a reported carrier
+ *                course             a one-day road or gravel race whose page
+ *                                   carries an editorialNotes item of kind
+ *                                   "future" (a written promise to update) and
+ *                                   lists no race-level distance
+ *                                   → the routine can flag "course published"
+ *                start-list         the page carries a "future" note or topRiders
+ *                                   → the routine can flag "start list published"
+ *              questions[] is the part of reasons[] that is open TODAY: not
+ *              answered by a flag, and for start-list only from 3 days before
+ *              the start (start lists are published in race week). flagged[]
+ *              names the reasons a flag answers, with the flag id. missingGeos[]
+ *              lists the absent regions (any rating), askGeos[] those still to
+ *              research. A race with reasons but no open question is listed and
+ *              never due.
  *              Re-check cadence (so a run does not re-research yesterday's work):
  *              due when raceDetails.lastFetched is missing or >= 3 days old, and
  *              always on the eve of the race unless already checked that day.
@@ -41,29 +53,56 @@
  *
  *   watch    — a race with dateProvisional: true, or a statusDetail on a race
  *              that is NOT cancelled, whose raceDate is in [today .. today + 120].
- *              reasons[]: date-provisional, status-story. Due at most once every
- *              3 days, by statusDetail.lastChecked; never on the start day.
+ *              reasons[]: date-provisional, status-story. Due once every 3 days,
+ *              by statusDetail.lastChecked, and on the eve of the start unless
+ *              already checked that day; never on the start day; not due while
+ *              an open flag that settles or moves its date is waiting for a
+ *              human (flagged[] names it). An open story-development flag does
+ *              NOT stop it: the story is researched on. While any flag about
+ *              the date is open the routine does not move the printed
+ *              statusDetail.lastChecked; it records the day of its research on
+ *              the flag (lastSeenOn) and the cadence counts from the later of
+ *              the two (heldSince).
  *              A story RETIRES from the watch list once the date is settled and
  *              has stayed settled for two checks: dateProvisional is not true,
  *              statusDetail.settledOn is a date, and
- *              statusDetail.checksSinceSettled >= 2 (the routine's recipe W
+ *              statusDetail.checksSinceSettled >= 2 (scripts/prerace-apply.js
  *              keeps both fields). The story stays on the page; it is simply no
  *              longer re-checked. counts.watchRetired says how many.
  *
  *   undated  — an entry of data/calendar-watchlist.json: a race known to exist
  *              this season but not on the calendar because no date is published.
  *              Surfaced only on Mondays (UTC); due unless checked in the last 3
- *              days; "overdue" once unchecked for 14 days or more.
+ *              days; "overdue" once unchecked for 14 days or more. An entry whose
+ *              expectedWindow has STARTED is never researched (a search would
+ *              return reports of the race), and neither is an entry that HAS NO
+ *              expectedWindow (nothing says when searching stops being safe):
+ *              both are listed with noResearch set and reported in problems[] on
+ *              every run instead. An entry with an open flag is not due either.
+ *
+ * Flags (data/prerace-flags.json)
+ *
+ *   An OPEN flag answers one question for one race until a human closes it
+ *   (node scripts/prerace-apply.js flags --close <id> --as done|wrong): the
+ *   route, the course, the start list, the broadcast regions its params name,
+ *   the date story, an undated entry, or (cancellation-reported) everything. A
+ *   start-list-published or course-published flag closed AS DONE keeps
+ *   answering: the owner has dealt with it for this edition. Closed as wrong it
+ *   answers nothing, and the routine does not raise the same finding from the
+ *   same source again. A flag whose race has started is closed as expired by
+ *   the routine. Which code answers what is FLAG_CODES in lib/prerace-core.js.
+ *   flags[] lists the open flags of the live season, oldest first.
  *
  * The start day, and an announced date the calendar does not show yet
  *
- *   statusDetail.announcedDate (optional, YYYY-MM-DD) records a date the
- *   organiser has announced while the UCI calendar — and so raceDate — still
- *   shows another. The race may then be run on either day, so every "start day"
- *   rule uses the EARLIER of the two (firstStart): the eve check is the day
- *   before firstStart, and the race is never due on or after firstStart. While
- *   the two dates differ, every run prints a problems[] entry, so a human hears
- *   about it until they agree.
+ *   A date the organiser has announced while the UCI calendar — and so raceDate —
+ *   still shows another is recorded either by the owner in
+ *   statusDetail.announcedDate or by the routine as an open
+ *   organiser-announced-date flag. The race may then be run on either day, so
+ *   every "start day" rule uses the EARLIER of the two (firstStart): the eve
+ *   check is the day before firstStart, and the race is never due on or after
+ *   firstStart. While a statusDetail.announcedDate differs from raceDate, every
+ *   run prints a problems[] entry, so a human hears about it until they agree.
  *
  * The queue (what the routine works through, in order)
  *
@@ -82,7 +121,8 @@
  *   Inside one upcoming tier: higher rating first, then nearer start, then race
  *   id. The tier always wins over the rating: a 1-star race on its eve is
  *   ahead of a 5-star race two days out, which still has a tomorrow.
- *   --max N keeps the first N; the rest are counted in counts.dropped and
+ *   --max N keeps the first N — and every tier-1 entry beyond N as well: an
+ *   eve check has no later run. The rest are counted in counts.dropped and
  *   picked up by a later run.
  *
  * Deterministic: for a given --today and unchanged data files the output is
@@ -96,38 +136,48 @@
  *     watchWindow: { from, to, days },              // 120 days
  *     recheckDays, max,                             // 3, N | null
  *     counts: { upcoming, upcomingDue, watch, watchDue, watchRetired, undated,
- *               undatedDue, watchlistEntries, due, queued, dropped, problems },
+ *               undatedDue, watchlistEntries, due, queued, dropped, problems,
+ *               openFlags },
  *     queue:    [ { rank, id, name, kinds: ["watch","upcoming"|"undated"], date,
- *                   tier, rating } ],
+ *                   tier, rating, questions: [...] } ],   // tier 1 for a watch item on its eve
  *     upcoming: [ { kind: "upcoming", id, name, gender, discipline, category, rating,
  *                   raceFormat, raceDate, endDate, raceDay, daysToStart,
  *                   announcedDate, firstStart, tier,
- *                   reasons: [...], missingGeos: [...], futureNotes: [...],
- *                   broadcastNotes: [...],
+ *                   reasons: [...], questions: [...], flagged: [{ reason, flag, open }],
+ *                   missingGeos: [...], askGeos: [...],
  *                   lastChecked, due, nextCheck, startsToday, noResearch, queued } ],
  *     watch:    [ { kind: "watch", id, name, gender, raceDate, endDate, daysToStart,
  *                   announcedDate, firstStart,
- *                   reasons: [...], dateProvisional, headline,
- *                   settledOn, checksSinceSettled,
- *                   lastChecked, due, nextCheck, noResearch, queued } ],
+ *                   reasons: [...], flagged: [{ reason, flag, open }], dateProvisional,
+ *                   uciEntry, tier, settledOn, checksSinceSettled,
+ *                   lastChecked, heldSince, due, nextCheck, noResearch, queued } ],
  *     undated:  [ { kind: "undated", id, name, gender, discipline, raceFormat, category,
- *                   location, rating, known, missing, caution, expectedWindow, sources,
- *                   lastChecked, daysSinceCheck, overdue, due, queued } ],
- *     problems: [ "..." ]   // data that needs a human or the routine to tidy up
+ *                   location, rating, expectedWindow, flagged: [{ reason, flag, open }],
+ *                   lastChecked, daysSinceCheck, overdue, due, noResearch, queued } ],
+ *     flags:    [ { id, raceId, code, params, openedOn, lastSeenOn, days } ],
+ *     problems: [ "..." ]   // data that needs a human to tidy up
  *   }
  *
  *   date in a queue entry is the raceDate (null for an undated race); tier is the
- *   upcoming tier (null for an entry that is only watch or undated). nextCheck
- *   is the first day the item is due again (today when due; null when it will
- *   not come due before the race starts). noResearch is null, or the reason the
- *   race must not be researched today ("starts today", "the announced date is
- *   today", "the announced date has passed"). On a day other than Monday undated
- *   is [] and counts.watchlistEntries still says how many entries are on file.
+ *   upcoming tier (null for an entry that is only watch or undated, except a
+ *   date story on its eve, which is tier 1); flagged[].open is false for a
+ *   closed flag that still answers (start list, course); questions is
+ *   what to research for it today ("route", "broadcast", "course", "start-list",
+ *   "date", "undated"). nextCheck is the first day the item is due again (today
+ *   when due; null when it will not come due before the race starts). noResearch
+ *   is null, or the reason the race must not be researched today ("starts
+ *   today", "the announced date is today", "the announced date has passed", "the
+ *   expected window has started", "no expected window on file"). On a day other than Monday undated is [] and
+ *   counts.watchlistEntries still says how many entries are on file. uciEntry is
+ *   the uci.org competition-details URL the date story cites, or null.
  *
- *   problems[] also reports: a raceDate that is not a real YYYY-MM-DD date (such
- *   a race is invisible to this list), a lastFetched / lastChecked stamp that is
+ *   problems[] reports: a raceDate that is not a real YYYY-MM-DD date (such a
+ *   race is invisible to this list), a lastFetched / lastChecked stamp that is
  *   not a date or lies after --today (ignored: the item counts as never
- *   checked), and every announcedDate that differs from its raceDate.
+ *   checked), every statusDetail.announcedDate that differs from its raceDate,
+ *   an upcoming race with no course summary (the routine cannot write one), and
+ *   an undated entry whose expected window has started or that has none. Every problem is a fixed
+ *   sentence around ids and dates: none echoes a value it could not read.
  *
  * Usage:
  *   node scripts/prerace-worklist.js [--window N] [--today YYYY-MM-DD] [--max N] [--json]
@@ -139,6 +189,7 @@
 
 import fs from 'fs';
 import season from '../lib/season.js';
+import { GEOS, BROADCAST_MIN_RATING, START_LIST_DAYS, answeredFor, isOpen, validateFlagsFile, uciUrlOf } from '../lib/prerace-core.js';
 
 // ---- refuse an archive ------------------------------------------------------
 if (season.isArchive) {
@@ -191,8 +242,6 @@ const RECHECK_DAYS = 3;          // normal re-check interval
 const IMMINENT_DAYS = 1;         // the eve of the race: always re-check
 const UNDATED_OVERDUE_DAYS = 14; // an undated entry this stale jumps the queue
 const SETTLED_CHECKS = 2;        // a settled date story retires after this many further checks
-const GEOS = ['US', 'CA', 'UK', 'AU'];
-const BROADCAST_MIN_RATING = 3;
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 // ---- date helpers (UTC days, all on YYYY-MM-DD strings) --------------------------
@@ -227,13 +276,28 @@ if (fs.existsSync(WATCHLIST_PATH)) {
   problems.push(`${season.rel(WATCHLIST_PATH)} is missing — no undated races are being followed`);
 }
 
+// ---- flags: the questions a human already holds ------------------------------------------
+const FLAGS_PATH = season.sharedDataPath('prerace-flags.json');
+let allFlags = [];
+if (fs.existsSync(FLAGS_PATH)) {
+  let parsed;
+  try { parsed = JSON.parse(fs.readFileSync(FLAGS_PATH, 'utf8')); }
+  catch (e) { console.error(`prerace-worklist: ${season.rel(FLAGS_PATH)} is not valid JSON — ${e.message}`); process.exit(1); }
+  const bad = validateFlagsFile(parsed);
+  if (bad.length) { console.error(`prerace-worklist: ${season.rel(FLAGS_PATH)} is malformed — ${bad.slice(0, 3).join('; ')}`); process.exit(1); }
+  allFlags = parsed.flags.filter(f => season.ownsId(f.raceId));
+}
+const openFlags = allFlags.filter(isOpen).sort((a, b) => (a.openedOn < b.openedOn ? -1 : a.openedOn > b.openedOn ? 1 : a.id < b.id ? -1 : 1));
+// reasons → the flag that answers each, for one race
+const flaggedOf = (id, pairs) => { const a = answeredFor(allFlags, id); return pairs.filter(([, q]) => a.all || a[q]).map(([reason, q]) => ({ reason, flag: a.by[q] || a.by.all, open: a.all || !!a.open[q] })); };
+
 // A "last checked" stamp as a UTC day. A stamp that is not a date, or lies after
 // TODAY, cannot be trusted: it is reported and ignored (the item counts as never
 // checked), because a future stamp would otherwise silence every check.
 function stampDay(raw, where) {
   if (raw === undefined || raw === null || raw === '') return null;
   const s = typeof raw === 'string' ? raw.slice(0, 10) : '';
-  if (!isDay(s)) { problems.push(`${where} ${JSON.stringify(raw)} is not a date — ignored, treated as never checked`); return null; }
+  if (!isDay(s)) { problems.push(`${where} is not a date — ignored, treated as never checked`); return null; }
   if (s > TODAY) { problems.push(`${where} ${s} is later than today (${TODAY}) — ignored, treated as never checked`); return null; }
   return s;
 }
@@ -244,16 +308,24 @@ const announced = new Map();
 for (const race of races) {
   if (race.status === 'cancelled') continue;
   if (!isDay(race.raceDate)) {
-    problems.push(`${race.id}: raceDate ${JSON.stringify(race.raceDate ?? null)} is not a real YYYY-MM-DD date — the race is invisible to this work-list until it is fixed`);
+    problems.push(`${race.id}: raceDate is not a real YYYY-MM-DD date — the race is invisible to this work-list until it is fixed`);
     continue;
   }
   const a = race.statusDetail && typeof race.statusDetail === 'object' ? race.statusDetail.announcedDate : undefined;
   if (a === undefined || a === null) continue;
-  if (!isDay(a)) { problems.push(`${race.id}: statusDetail.announcedDate ${JSON.stringify(a)} is not a real YYYY-MM-DD date — ignored`); continue; }
+  if (!isDay(a)) { problems.push(`${race.id}: statusDetail.announcedDate is not a real YYYY-MM-DD date — ignored`); continue; }
   announced.set(race.id, a);
-  if (a === race.raceDate) problems.push(`${race.id}: statusDetail.announcedDate equals raceDate (${a}) — the two agree, so settle the date and remove announcedDate (runbook recipe D1)`);
+  if (a === race.raceDate) problems.push(`${race.id}: statusDetail.announcedDate equals raceDate (${a}) — the two agree, so settle the date and remove announcedDate`);
   else if (a < TODAY && race.raceDate >= TODAY) problems.push(`${race.id}: the announced date ${a} has passed while the calendar still lists ${race.raceDate} — the race may already have been run, so it is not researched; settle the date by hand`);
   else problems.push(`${race.id}: the organiser has announced ${a}, the calendar (and the UCI calendar at the last check) still shows ${race.raceDate} — needs a human until the two agree`);
+}
+// An organiser-announced date the routine could only flag counts the same for every "start day" rule.
+for (const f of openFlags) {
+  if (f.code !== 'organiser-announced-date' || !isDay(f.params.date)) continue;
+  const race = raceById.get(f.raceId);
+  if (!race || race.status === 'cancelled' || !isDay(race.raceDate)) continue;
+  const cur = announced.get(f.raceId);
+  if (!cur || f.params.date < cur) announced.set(f.raceId, f.params.date);
 }
 // The earliest day the race may start: the listed date, or an earlier announced one.
 const firstStartOf = race => { const a = announced.get(race.id); return a && a < race.raceDate ? a : race.raceDate; };
@@ -274,11 +346,12 @@ const notesOf = (race, kind) => (Array.isArray(race.editorialNotes) ? race.edito
 
 // First day from TODAY on which an upcoming race is due again, given when it was
 // last checked: every RECHECK_DAYS, plus the eve of the race, never on or after
-// the first day it may start.
-function upcomingSchedule(lastChecked, firstStart) {
+// the first day it may start, and only on a day it has an open question.
+function upcomingSchedule(lastChecked, firstStart, openOn) {
   const dueOn = day => {
     const toStart = daysBetween(day, firstStart);
     if (toStart < 1) return false;
+    if (!openOn(day).length) return false;
     if (!lastChecked) return true;
     return daysBetween(lastChecked, day) >= (toStart <= IMMINENT_DAYS ? 1 : RECHECK_DAYS);
   };
@@ -288,6 +361,9 @@ function upcomingSchedule(lastChecked, firstStart) {
   return { due: false, nextCheck: null };
 }
 
+// reason → the question the routine researches for it
+const QUESTION = { 'no-stages': 'route', 'broadcast-missing': 'broadcast', course: 'course', 'start-list': 'start-list' };
+
 const upcoming = [];
 for (const race of races) {
   if (race.status === 'cancelled' || !isDay(race.raceDate)) continue;
@@ -295,18 +371,30 @@ for (const race of races) {
   // Listed while the race has not passed its listed date and may start inside the window.
   if (race.raceDate < TODAY || firstStart > WINDOW_TO) continue;
 
-  const reasons = [];
-  if (race.raceFormat === 'stage-race' && !(Array.isArray(race.stages) && race.stages.length)) reasons.push('no-stages');
+  const isStageRace = race.raceFormat === 'stage-race';
+  const hasFutureNote = notesOf(race, 'future').length > 0;
   const missingGeos = GEOS.filter(g => !hasGeo(race, g));
-  const broadcastNotes = notesOf(race, 'broadcast');
-  const rated = (Number(race.rating) || 0) >= BROADCAST_MIN_RATING;
-  if (rated && missingGeos.length === GEOS.length) reasons.push('no-broadcast');
-  else if (rated && missingGeos.length > 0 && broadcastNotes.length) reasons.push('broadcast-partial');
-  const futureNotes = notesOf(race, 'future');
-  if (futureNotes.length) reasons.push('future-note');
+  const reasons = [];
+  if (isStageRace && !(Array.isArray(race.stages) && race.stages.length)) reasons.push('no-stages');
+  if ((Number(race.rating) || 0) >= BROADCAST_MIN_RATING && missingGeos.length) reasons.push('broadcast-missing');
+  // "course": only where the page has no distance yet. A page that lists one already states a course, and a
+  // cyclocross circuit has none to report: there the question could only produce a flag with nothing to do.
+  const hasDistance = typeof race.distance === 'number' && race.distance > 0;
+  if (!isStageRace && hasFutureNote && !hasDistance && race.discipline !== 'cyclocross') reasons.push('course');
+  if (hasFutureNote || (Array.isArray(race.topRiders) && race.topRiders.length)) reasons.push('start-list');
   const summary = race.raceDetails?.courseSummary;
-  if (typeof summary !== 'string' || !summary.trim()) reasons.push('no-course-summary');
+  if (typeof summary !== 'string' || !summary.trim()) problems.push(`${race.id}: starts on ${race.raceDate} and has no course summary — the routine cannot write one; needs a human`);
   if (!reasons.length) continue;
+
+  // What a flag already answers. A broadcast region is answered one by one.
+  const answered = answeredFor(allFlags, race.id);
+  const askGeos = answered.all ? [] : missingGeos.filter(g => !answered.geos.has(g));
+  const isAnswered = r => answered.all || (r === 'broadcast-missing' ? askGeos.length === 0 : answered[QUESTION[r]]);
+  const flagged = reasons.filter(isAnswered).map(r => {
+    const key = answered.all ? 'all' : r === 'broadcast-missing' ? missingGeos.map(g => `broadcast:${g}`).find(k => answered.by[k]) : QUESTION[r];
+    return { reason: r, flag: answered.by[key] || null, open: !!answered.open[key] };
+  });
+  const openOn = day => reasons.filter(r => !isAnswered(r) && (r !== 'start-list' || daysBetween(day, firstStart) <= START_LIST_DAYS)).map(r => QUESTION[r]);
 
   const lastChecked = stampDay(race.raceDetails?.lastFetched, `${race.id}: raceDetails.lastFetched`);
   const toFirstStart = daysBetween(TODAY, firstStart);
@@ -316,18 +404,21 @@ for (const race of races) {
     raceFormat: race.raceFormat || null, raceDate: race.raceDate, endDate: race.endDate || null,
     raceDay: race.raceDay || null, daysToStart: daysBetween(TODAY, race.raceDate),
     announcedDate: announced.get(race.id) || null, firstStart, tier: tierOf(Math.max(toFirstStart, 0)),
-    reasons, missingGeos, futureNotes, broadcastNotes,
-    lastChecked, ...upcomingSchedule(lastChecked, firstStart),
+    reasons, questions: openOn(TODAY), flagged, missingGeos, askGeos,
+    lastChecked, ...upcomingSchedule(lastChecked, firstStart, openOn),
     startsToday: race.raceDate === TODAY, noResearch: noResearchOf(race), queued: false,
   });
 }
 upcoming.sort((a, b) => byDateThenId({ sortDate: a.raceDate, id: a.id }, { sortDate: b.raceDate, id: b.id }));
 
 // ---- watch ------------------------------------------------------------------------
-// Due every `every` days by the last check, never on or after the first day the race may start.
+// Due every `every` days by the last check, and on the eve of the start whatever the interval (unless
+// already checked that day); never on or after the first day the race may start.
 const intervalSchedule = (lastChecked, every, firstStart) => {
   const first = lastChecked ? addDays(lastChecked, every) : TODAY;
-  const next = first < TODAY ? TODAY : first;
+  const eve = addDays(firstStart, -1);
+  let next = first < TODAY ? TODAY : first;
+  if (next > eve && eve >= TODAY && lastChecked !== eve) next = eve;
   if (next >= firstStart) return { due: false, nextCheck: null };
   return { due: next === TODAY, nextCheck: next };
 };
@@ -353,14 +444,23 @@ for (const race of races) {
   if (story) reasons.push('status-story');
   const firstStart = firstStartOf(race);
   const lastChecked = stampDay(story?.lastChecked, `${race.id}: statusDetail.lastChecked`);
-  const sched = intervalSchedule(lastChecked, RECHECK_DAYS, firstStart);
+  // An open flag that settles or moves the date is with a human: the story is not re-researched until it
+  // is closed. News in the story (story-development) stops nothing.
+  const flagged = flaggedOf(race.id, [['date-story', 'date']]);
+  // While a flag about the date is open the printed stamp stands still; the routine keeps the day of its
+  // last research on the flag, and the interval counts from the later of the two.
+  const held = answeredFor(allFlags, race.id).heldSince;
+  const heldSince = held && held <= TODAY ? held : null;
+  const researched = heldSince && (!lastChecked || heldSince > lastChecked) ? heldSince : lastChecked;
+  // … and a provisional date without a story has nothing the routine could stamp: it is a problem line (above), not work.
+  const sched = flagged.length || !story ? { due: false, nextCheck: null } : intervalSchedule(researched, RECHECK_DAYS, firstStart);
   watch.push({
     kind: 'watch', id: race.id, name: race.name, gender: race.gender || null,
     raceDate: race.raceDate, endDate: race.endDate || null, daysToStart: daysBetween(TODAY, race.raceDate),
     announcedDate: announced.get(race.id) || null, firstStart,
-    reasons, dateProvisional: provisional, headline: story?.headline || null,
+    reasons, flagged, dateProvisional: provisional, uciEntry: uciUrlOf(race), tier: tierOf(Math.max(daysBetween(TODAY, firstStart), 0)),
     settledOn, checksSinceSettled: settledOn ? checksSinceSettled : null,
-    lastChecked, due: sched.due, nextCheck: sched.nextCheck, noResearch: noResearchOf(race), queued: false,
+    lastChecked, heldSince, due: sched.due, nextCheck: sched.nextCheck, noResearch: noResearchOf(race), queued: false,
   });
 }
 watch.sort((a, b) => byDateThenId({ sortDate: a.raceDate, id: a.id }, { sortDate: b.raceDate, id: b.id }));
@@ -373,6 +473,9 @@ for (const e of watchlistEntries) {
   if (raceById.has(e.id)) { problems.push(`calendar-watchlist.json: ${e.id} is already on the calendar — delete the watchlist entry`); continue; }
   if (!e.name || !e.known || !e.missing) problems.push(`calendar-watchlist.json: ${e.id} lacks name / known / missing`);
   if (!Array.isArray(e.sources) || e.sources.length === 0) problems.push(`calendar-watchlist.json: ${e.id} has no sources`);
+  const hasWindow = e.expectedWindow && isDay(e.expectedWindow.from) && isDay(e.expectedWindow.to);
+  if (hasWindow && e.expectedWindow.from <= TODAY) problems.push(`calendar-watchlist.json: ${e.id}: its expected window started on ${e.expectedWindow.from} and it still has no date — it is no longer researched; settle the entry by hand`);
+  if (!hasWindow) problems.push(`calendar-watchlist.json: ${e.id}: no expectedWindow on file — not researched (nothing says when a search would start returning reports of the race); add the window (from, to) by hand`);
   liveEntries.push(e);
 }
 
@@ -383,15 +486,20 @@ if (IS_MONDAY) {
     const daysSinceCheck = lastChecked ? daysBetween(lastChecked, TODAY) : null;
     const win = e.expectedWindow && isDay(e.expectedWindow.from) && isDay(e.expectedWindow.to)
       ? { from: e.expectedWindow.from, to: e.expectedWindow.to } : null;
+    // Once the window the race is expected in has started, a search returns reports of the race; and
+    // without a window nothing says when that is, so such an entry is not researched at all.
+    const started = !!win && win.from <= TODAY;
+    const noResearch = started ? 'the expected window has started' : !win ? 'no expected window on file' : null;
+    const flagged = flaggedOf(e.id, [['undated', 'undated']]);
+    const stale = daysSinceCheck === null || daysSinceCheck >= RECHECK_DAYS;
     undated.push({
       kind: 'undated', id: e.id, name: e.name || null, gender: e.gender || null,
       discipline: e.discipline || null, raceFormat: e.raceFormat || null, category: e.category || null,
       location: e.location || null, rating: e.rating ?? null,
-      known: e.known || null, missing: e.missing || null, caution: e.caution || null,
-      expectedWindow: win, sources: Array.isArray(e.sources) ? e.sources : [],
+      expectedWindow: win, flagged,
       lastChecked, daysSinceCheck,
       overdue: daysSinceCheck === null || daysSinceCheck >= UNDATED_OVERDUE_DAYS,
-      due: daysSinceCheck === null || daysSinceCheck >= RECHECK_DAYS, queued: false,
+      due: stale && !noResearch && !flagged.length, noResearch, queued: false,
     });
   }
   // Nearest expected window first; an entry with no window sorts last.
@@ -411,19 +519,27 @@ const enqueue = (item, kind, date) => {
     return;
   }
   slot.set(item.id, ordered.length);
-  ordered.push({ id: item.id, name: item.name, kinds: [kind], date, tier: kind === 'upcoming' ? item.tier : null, rating: item.rating ?? raceById.get(item.id)?.rating ?? null });
+  ordered.push({ id: item.id, name: item.name, kinds: [kind], date, tier: kind === 'upcoming' || item.tier === 1 ? item.tier : null, rating: item.rating ?? raceById.get(item.id)?.rating ?? null, questions: [] });
 };
 // Inside a tier: higher rating first, then nearer start, then id.
 const byRating = (a, b) => ((Number(b.rating) || 0) - (Number(a.rating) || 0)) || byDateThenId({ sortDate: a.firstStart, id: a.id }, { sortDate: b.firstStart, id: b.id });
 const dueTier = t => upcoming.filter(u => u.due && u.tier === t).sort(byRating);
 
 for (const u of dueTier(1)) enqueue(u, 'upcoming', u.raceDate);
+for (const w of watch) if (w.due && w.tier === 1) enqueue(w, 'watch', w.raceDate);
+const eveCount = ordered.length;                         // everything so far is on its eve: there is no later run for it
 for (const w of watch) if (w.due) enqueue(w, 'watch', w.raceDate);
 for (const u of undated) if (u.due && u.overdue) enqueue(u, 'undated', null);
 for (const t of [2, 3, 4]) for (const u of dueTier(t)) enqueue(u, 'upcoming', u.raceDate);
 for (const u of undated) if (u.due && !u.overdue) enqueue(u, 'undated', null);
 
-const queue = (MAX === null ? ordered : ordered.slice(0, MAX)).map((q, i) => ({ rank: i + 1, ...q }));
+const upById = new Map(upcoming.map(u => [u.id, u]));
+for (const q of ordered) {
+  if (q.kinds.includes('upcoming')) q.questions.push(...upById.get(q.id).questions);
+  if (q.kinds.includes('watch')) q.questions.push('date');
+  if (q.kinds.includes('undated')) q.questions.push('undated');
+}
+const queue = (MAX === null ? ordered : ordered.slice(0, Math.max(MAX, eveCount))).map((q, i) => ({ rank: i + 1, ...q }));
 const queuedIds = new Set(queue.map(q => q.id));
 for (const item of [...upcoming, ...watch, ...undated]) item.queued = item.due && queuedIds.has(item.id);
 
@@ -441,12 +557,13 @@ const out = {
     undated: undated.length, undatedDue: undated.filter(x => x.due).length,
     watchlistEntries: liveEntries.length,
     due: ordered.length, queued: queue.length, dropped: ordered.length - queue.length,
-    problems: problems.length,
+    problems: problems.length, openFlags: openFlags.length,
   },
   queue,
   upcoming,
   watch,
   undated,
+  flags: openFlags.map(f => ({ id: f.id, raceId: f.raceId, code: f.code, params: f.params, openedOn: f.openedOn, lastSeenOn: f.lastSeenOn, days: daysBetween(f.openedOn, TODAY) })),
   problems,
 };
 
@@ -466,11 +583,14 @@ if (JSON_OUT) {
   };
   const inDays = n => (n === 0 ? 'today' : `in ${n}d`);
   const when = item => `(${item.raceDate}, ${inDays(item.daysToStart)}${item.announcedDate && item.announcedDate !== item.raceDate ? `; announced ${item.announcedDate}` : ''})`;
-  const upText = u => `${u.reasons.join(', ')} · ${checked(u)}`;
-  const watchText = w => `${w.reasons.join(', ')}${w.settledOn ? ` · settled ${w.settledOn}, ${w.checksSinceSettled}/${SETTLED_CHECKS} checks since` : ''} · ${checked(w)}`;
+  const held = item => {
+    const open = (item.flagged || []).filter(f => f.open !== false).map(f => f.reason), done = (item.flagged || []).filter(f => f.open === false).map(f => f.reason);
+    return `${open.length ? ` · with a human: ${open.join(', ')}` : ''}${done.length ? ` · dealt with: ${done.join(', ')}` : ''}`;
+  };
+  const upText = u => `${u.questions.length ? u.questions.join(', ') : `nothing to ask today (${u.reasons.join(', ')})`}${u.askGeos.length && u.questions.includes('broadcast') ? ` [${u.askGeos.join(' ')}]` : ''}${held(u)} · ${checked(u)}`;
+  const watchText = w => `${w.reasons.join(', ')}${held(w)}${w.heldSince ? ` · researched ${w.heldSince}, page stamp held by an open flag` : ''}${w.settledOn ? ` · settled ${w.settledOn}, ${w.checksSinceSettled}/${SETTLED_CHECKS} checks since` : ''} · ${checked(w)}`;
 
   // One line per race: a race that is both a watch item and upcoming is printed once.
-  const upById = new Map(upcoming.map(u => [u.id, u]));
   const watchIds = new Set(watch.map(w => w.id));
   const lines = [];
   const add = (id, queued, due, text) => lines.push({ rank: queued ? rankOf.get(id) : Infinity, text: `  ${mark(queued, due, id)} ${text}` });
@@ -488,7 +608,7 @@ if (JSON_OUT) {
     if (watchIds.has(u.id)) continue;
     add(u.id, u.queued, u.due, `UPCOMING ${state(u.due)} ${u.id.padEnd(46)} ${when(u)} ${(u.gender || '').padEnd(5)} ${u.rating || '?'}★ — ${upText(u)}`);
   }
-  for (const u of undated) add(u.id, u.queued, u.due, `UNDATED  ${state(u.due)} ${u.id.padEnd(46)} (no date) ${u.overdue ? 'OVERDUE · ' : ''}${u.lastChecked ? `checked ${u.lastChecked}` : 'never checked'} — missing: ${u.missing || '?'}`);
+  for (const u of undated) add(u.id, u.queued, u.due, `UNDATED  ${state(u.due)} ${u.id.padEnd(46)} (no date) ${u.overdue ? 'OVERDUE · ' : ''}${u.lastChecked ? `checked ${u.lastChecked}` : 'never checked'}${u.noResearch ? ` — ${u.noResearch}: not researched` : ''}${held(u)}`);
   // Queue order first (Array.prototype.sort is stable, so the rest keep watch → upcoming → undated).
   lines.sort((a, b) => a.rank - b.rank);
 
@@ -499,5 +619,9 @@ if (JSON_OUT) {
     const toMonday = (8 - new Date(`${TODAY}T00:00:00Z`).getUTCDay()) % 7 || 7;
     console.log(`  ${'·'.padEnd(4)} UNDATED  ${c.watchlistEntries} race(s) on the watchlist — surfaced on Mondays (next ${addDays(TODAY, toMonday)})`);
   }
+  // Open flags by code; the full list: node scripts/prerace-apply.js flags
+  const byCode = new Map();
+  for (const f of out.flags) byCode.set(f.code, (byCode.get(f.code) || 0) + 1);
+  if (out.flags.length) console.log(`  FLAGS ${out.flags.length} open (oldest ${out.flags[0].openedOn}) — ${[...byCode].map(([code, n]) => `${code} ${n}`).join(' · ')}`);
   for (const p of problems) console.log(`  WARN ${p}`);
 }

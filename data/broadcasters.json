@@ -135,6 +135,7 @@
         {
           "name": "Peacock",
           "id": "peacock",
+          "aliases": ["Peacock"],
           "type": "streaming",
           "url": "https://www.peacocktv.com",
           "searchDomain": "peacocktv.com",
@@ -145,6 +146,7 @@
         {
           "name": "FloBikes",
           "id": "flobikes",
+          "aliases": ["FloBikes", "FloSports"],
           "type": "streaming",
           "url": "https://www.flobikes.com",
           "searchDomain": "flobikes.com",
@@ -165,6 +167,7 @@
         {
           "name": "HBO Max",
           "id": "hbo-max",
+          "aliases": ["HBO Max"],
           "type": "streaming",
           "url": "https://www.max.com",
           "searchDomain": "max.com",
@@ -191,6 +194,7 @@
         {
           "name": "FloBikes",
           "id": "flobikes",
+          "aliases": ["FloBikes", "FloSports"],
           "type": "streaming",
           "url": "https://www.flobikes.com",
           "searchDomain": "flobikes.com",
@@ -255,6 +259,7 @@
         {
           "name": "HBO Max UK",
           "id": "hbo-max-uk",
+          "aliases": ["TNT Sports", "HBO Max"],
           "type": "streaming",
           "url": "https://www.hbomax.com",
           "searchDomain": "hbomax.com",
@@ -300,6 +305,7 @@
         {
           "name": "SBS On Demand",
           "id": "sbs-on-demand",
+          "aliases": ["SBS On Demand", "SBS"],
           "type": "streaming",
           "url": "https://www.sbs.com.au/ondemand",
           "searchDomain": "sbs.com.au",
@@ -330,6 +336,7 @@
         {
           "name": "7plus",
           "id": "7plus",
+          "aliases": ["7plus", "7 plus", "Channel 7", "Seven Network"],
           "type": "streaming",
           "url": "https://www.7plus.com.au",
           "searchDomain": "7plus.com.au",

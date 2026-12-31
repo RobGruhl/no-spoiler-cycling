@@ -38,6 +38,12 @@ jobs:
         # against regressions (e.g. Renewi Tour 2026 US showing FloBikes instead of HBO Max).
         run: npm run test:rights
 
+      - name: Pre-race routine (validators, templates, transaction, hostile facts)
+        # The fast in-process subset (under a second). The full suite, which also drives
+        # the CLI in a throw-away git repository (~75 s), is `npm run test:prerace`:
+        # run it by hand when the routine's code changes.
+        run: npm run test:prerace-core
+
       - name: Build all pages
         run: |
           npm run build:all
