@@ -16,9 +16,10 @@
     "build:404": "node generate-404.js",
     "build:archive": "node scripts/build-archive.js",
     "build:all": "node generate-page.js && node generate-riders-index.js && node generate-riders-women-index.js && node generate-rider-details.js --all && node generate-rider-details.js --all --gender women && node generate-race-details.js --all && node generate-teams.js && node generate-404.js && node scripts/build-season-assets.js",
-    "test": "node scripts/test-race-quality.js --all --compact && node scripts/test-footage-review.js && node scripts/test-broadcast-rights.js",
+    "test": "node scripts/test-race-quality.js --all --compact && node scripts/test-footage-review.js && node scripts/test-broadcast-rights.js && node scripts/test-race-buzz.js",
     "test:quick": "node scripts/test-race-quality.js --all --compact",
     "test:footage": "node scripts/test-footage-review.js",
+    "test:buzz": "node scripts/test-race-buzz.js",
     "test:rights": "node scripts/test-broadcast-rights.js",
     "test:prerace": "node scripts/test-prerace-apply.js",
     "test:prerace-core": "node scripts/test-prerace-apply.js --core",
@@ -31,7 +32,7 @@
     "test:results-verbose": "node scripts/test-results-completeness.js --verbose",
     "test:site-links": "node scripts/test-site-links.js",
     "test:archives": "node scripts/test-archives.js",
-    "test:ci": "npm run test:quick && npm run test:rights && npm run test:prerace-core && npm run build:all && npm run test:smoke && npm run test:results && npm run test:site-links && npm run test:archives"
+    "test:ci": "npm run test:quick && npm run test:rights && npm run test:buzz && npm run test:prerace-core && npm run build:all && npm run test:smoke && npm run test:results && npm run test:site-links && npm run test:archives"
   },
   "engines": {
     "node": ">=20"

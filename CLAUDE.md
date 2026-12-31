@@ -85,8 +85,8 @@ docs, and git history cannot tell you.
   Verify geo carriers against broadcaster-independent listings (coursedujour.com day pages) and
   record verified facts in `data/broadcast-rights.json` (enforced by `npm run test:rights`).
 - Content rules: `docs/race-content-rules.md`. Spoiler-free pages carry no result of the live OR
-  previous season (its archive is still being watched): no "defending champion"; riders named only
-  on an announced start. `statusDetail` (story behind a cancellation/unsettled date) and
+  previous season: no "defending champion"; riders named only on an announced start. Exception: the
+  closed `buzz` box may give previous-season results (`docs/buzz-routine.md`). `statusDetail` and
   `dateProvisional` (DATE TBC badge) are schema-checked.
 - Riders: road rank = ProCyclingStats ("PCS #"), cyclocross = UCI. Programme rule and refresh
   guards: `lib/rider-utils.js` header; refresh only via `scripts/update-rider-programs.js`, link

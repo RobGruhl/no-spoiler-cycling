@@ -18,7 +18,7 @@ The previous season is not "history". It is an archive that people are still wat
 
 ## 2. Hard rules
 
-1. **No outcome of any race of the live season or the previous season, anywhere.** No winner, no podium, no finishing position, no time gap, no jersey holder, no "defending" or "reigning", no "title defence", no "returns as champion". This covers every field, including ones that look harmless: `editorialNotes`, broadcast `notes`, `statusNote`, `statusDetail`, a stage `name`, a source `title`.
+1. **No outcome of any race of the live season or the previous season, anywhere** (one exception: the `buzz` box may mention the previous season, see section 4)**.** No winner, no podium, no finishing position, no time gap, no jersey holder, no "defending" or "reigning", no "title defence", no "returns as champion". This covers every field, including ones that look harmless: `editorialNotes`, broadcast `notes`, `statusNote`, `statusDetail`, a stage `name`, a source `title`.
 2. **No streak or count that includes those two seasons.** "Three in a row", "unbeaten here since", "a record fifth title", "most wins by any rider" all reveal what happened in the seasons a reader has not finished watching. A count is only safe when it is closed and dated at or before the season before last.
 3. **History stops at the end of the season before last, and only when it cannot reveal a later result.** A dated fact from that season or earlier is fine ("first held in 1999", "the summit finish was introduced in 2012", "X won the 2023 and 2025 editions"). The same fact phrased as a present-tense standing is not: "X holds the record with five" asserts that nobody passed five in the previous season, which is a result. If a rider who is still racing could have changed the statement in the previous or the live season, do not make it.
 4. **Riders are named only on a publicly announced start or target**, and described by rider type and current team, never by results. The announcement must come from the race, the team or the rider, and the sentence says which ("confirmed by the race", "on the organiser's early list of expected starters", "has said he will open his season here"). "Rider type" is a role: climber, sprinter, puncheur, time triallist, all-rounder, classics rider. Not "last season's runner-up", not "the in-form rider", not a ranking.
@@ -233,6 +233,21 @@ Rules for the text: every claim is **sourced** and **attributed** to who said it
 ```json
 { "status": "cancelled",
   "statusNote": "Cancelled: on 9 December 2026 the organising association announced that the race planned for 31 January 2027 will not take place, because reduced local-authority funding left the budget unbalanced; it says it intends to return in 2028." }
+```
+
+### `buzz` (news and speculation)
+
+The "News and speculation" box: rumours, predictions, controversy, transfers, form. It is closed by default on the race page and its label says it may mention previous-season results. **By the owner's decision of 2026-12-31 it is the one place where rules 1 to 4 are relaxed for the previous season:** an item may say who won, how a rider finished and what form they were in during 2026, and may name a rider the press expects or tips without an announced start. Every other field keeps the old rules, so nothing from the box is copied into `narratives`, `favorites`, `description` or a commit message.
+
+- **Never a result of the live season, from any race.** Not this race, not one held the week before, not a jersey, a crash, an abandon or "in-form after January". A race held in January 2027 belongs to the live season even when it is a round of the 2026-27 cyclocross World Cup; one held in December 2026 belongs to the previous season. An article published during the live season usually assumes the reader knows the latest results: take the news out of it, not the framing. When an item only makes sense with a live-season result, leave it out.
+- **Attribute everything that is not a fact.** `news` is confirmed and says by whom; `talk` is a rumour, a prediction, a criticism or an opinion and names who holds it ("Cyclingnews tips", "the team manager told Het Nieuwsblad"); `form` is a previous-season result or a rider's stated condition. We never add speculation of our own, and never repeat a rumour about health, doping or private life that is not confirmed by the person, the team or a governing body.
+- **One item, one source, read in full.** `url` is the article the text rests on, `date` the day it was published, and `text` one to three sentences in our own words (40 to 420 characters, no headline copied, absolute dates only). At most six items, and none is better than padding.
+- **The address must be clean too:** no link whose words state a live-season result.
+- **Written before the race only.** `scripts/set-race-buzz.js` (never `update-race.js`) refuses a race that may have started anywhere in the world, a source dated on or after the race's first day, and anything out of shape. It cannot recognise a live-season result in a sentence: a second reader who did not write the item checks every item against its source before it is published.
+
+```json
+{ "tour-down-under-2027": [ { "kind": "talk", "date": "2026-12-20", "publisher": "Cyclingnews", "url": "https://www.cyclingnews.com/example-article/",
+    "text": "The race director told Cyclingnews that dropping the flat opening stage was meant to stop sprinters controlling the ochre jersey from the first day." } ] }
 ```
 
 ### `data/calendar-watchlist.json`
