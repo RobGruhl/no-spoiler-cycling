@@ -211,16 +211,36 @@ function snapshot() {
   }
 }
 
+/** Why the feed did not answer: a status number and codes only, for the run log (never the Slack report). */
+const feedMisses = new Map();
+const codeOnly = s => (/^[\w-]{1,40}$/.test(String(s || '')) ? String(s) : '');
+
+/** The same feed through Firecrawl, for a checkout whose network does not reach www.uci.org (one scrape, in the ledger). */
+async function feedByScrape(url) {
+  try {
+    const { scrapeContent } = await import('../lib/firecrawl-utils.js');
+    const r = await quiet(() => scrapeContent(url, { formats: ['rawHtml'] }));
+    const raw = String((r && r.rawHtml) || '');
+    return JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+  } catch { return null; }
+}
+
 async function fetchFeed(discipline) {
   const cached = runPath(`uci-${discipline}.json`);
   if (fs.existsSync(cached)) return readJsonOr(cached, null);
   let feed = null;
   if (OFFLINE) feed = fixture(`uci-${discipline}.json`);
   else {
+    const url = `https://www.uci.org/api/calendar/upcoming?discipline=${discipline}`;
     try {
-      const res = await fetch(`https://www.uci.org/api/calendar/upcoming?discipline=${discipline}`, { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }, signal: AbortSignal.timeout(25000) });
+      const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }, signal: AbortSignal.timeout(25000) });
       if (res.ok) feed = await res.json();
-    } catch { feed = null; }
+      else feedMisses.set(discipline, ['HTTP', res.status, codeOnly(res.headers.get('x-deny-reason')), codeOnly(res.headers.get('server'))].filter(Boolean).join(' '));
+    } catch (e) { feed = null; feedMisses.set(discipline, ['no answer', codeOnly(e.name), codeOnly(e.cause && e.cause.code)].filter(Boolean).join(' ')); }
+    if (!feed || !Array.isArray(feed.items)) {
+      feed = await feedByScrape(url);
+      feedMisses.set(discipline, `${feedMisses.get(discipline) || 'no list'}, ${feed && Array.isArray(feed.items) ? 'read through Firecrawl instead' : 'and not through Firecrawl either'}`);
+    }
   }
   if (!feed || !Array.isArray(feed.items)) return null;
   fs.writeFileSync(cached, JSON.stringify(feed));
@@ -384,6 +404,7 @@ async function preflight(argv) {
   const uci = await uciSweep(run, before.raceData.races, before.flagsFile.flags);
   const swept = Object.entries(uci);
   say(`UCI calendar check: ${swept.length} race(s) with a cited entry${swept.length ? ` — ${swept.map(([id, u]) => `${id} ${u.status}`).join(' · ')}` : ''}`);
+  if (feedMisses.size) say(`UCI calendar feed, direct read failed: ${[...feedMisses].map(([d, why]) => `${d} ${why}`).join(' · ')}`);
 
   // The gates run whenever this run will write something: a queued race, or a date difference the sweep will flag.
   const willFlag = swept.some(([, u]) => ['differs', 'missing'].includes(u.status));

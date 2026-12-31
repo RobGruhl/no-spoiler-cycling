@@ -1,7 +1,7 @@
 # "Daily stage-results backfill" cloud routine — prompt (versioned copy)
 
 **Deploy target:** claude.ai/code/routines, trigger `trig_01GyQ9Ts3EDL3wZnXcVuHfXQ`, cron `23 19 * * *` UTC.
-**Source repo:** `github.com/RobGruhl/no-spoiler-cycling` · **Model:** claude-sonnet-5 · **MCP:** Slack · reports to `C0BBV37T43H` (#no-spoiler-cycling).
+**Source repo:** `github.com/RobGruhl/no-spoiler-cycling` · **Model:** claude-sonnet-5-6 · **MCP:** Slack · reports to `C0BBV37T43H` (#no-spoiler-cycling).
 **The runbook this prompt delegates to (`docs/daily-stage-backfill-routine.md`) is versioned in the nsc repo; only this trigger wrapper lived nowhere.** Captured 2026-07-26 (routine last updated 2026-06-23).
 
 ---

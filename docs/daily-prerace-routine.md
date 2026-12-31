@@ -16,7 +16,7 @@ What the script can write, and nothing else: "checked" stamps; a stage list (num
 
 | Phase | Command | What it does |
 |---|---|---|
-| 0 | `npm ci && node scripts/prerace-apply.js preflight` | Fixes the run date, checks keys, a clean tree with no commits of its own and push access, snapshots the data, builds the work-list, compares every cited UCI calendar entry (free), and — when anything is due — checks that `main` passes its gates and that both API keys answer. Prints the queue with the exact commands to run. |
+| 0 | `npm ci && node scripts/prerace-apply.js preflight` | Fixes the run date, checks keys, a clean tree with no commits of its own and push access, snapshots the data, builds the work-list, compares every cited UCI calendar entry (free, or one Firecrawl scrape per discipline when the network does not reach `www.uci.org`), and — when anything is due — checks that `main` passes its gates and that both API keys answer. Prints the queue with the exact commands to run. |
 | 1 | `… search <id> <topic>` / `… scrape <id> <url>` / `… uci --find "<text>"` | Research, race by race, in queue order. Details below. |
 | 2 | write `/tmp/prerace/facts/<id>.json` | Only for a race where something is new. Schema below. |
 | 3 | `node scripts/prerace-apply.js apply` | Validates all facts, writes through `scripts/update-race.js`, proves data-after equals what the facts derive, rebuilds exactly the changed pages, runs `npm test`, `npm run test:smoke`, `npm run test:site-links`. Any failure reverts everything. |
