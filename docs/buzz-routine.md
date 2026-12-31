@@ -1,6 +1,6 @@
 # News and speculation routine (runbook)
 
-> **STATUS: approved by the owner on 2026-12-31**, Mondays and Thursdays at 16:23 UTC, inside the $75 a month ceiling shared with the daily pre-race upkeep routine. Versioned prompt: `docs/buzz-trigger-prompt.md`.
+> **STATUS: LIVE since 2026-12-31**, approved by the owner. Cloud trigger `trig_01GgRdFVj2wYX8p95GKbwmAV`, Mondays and Thursdays at 16:23 UTC, inside the $75 a month ceiling shared with the daily pre-race upkeep routine. Versioned prompt: `docs/buzz-trigger-prompt.md`.
 
 Refreshes the closed "News and speculation" box (`race.buzz`) on upcoming race pages. It works the same in a local session and in a cloud routine. **The content rules are in `docs/race-content-rules.md`, section "`buzz` (news and speculation)": read that section first.** The short version: results of the previous season are allowed in the box, results of the live season never are, from any race.
 

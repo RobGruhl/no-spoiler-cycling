@@ -110,6 +110,11 @@ If `counts.gaps === 0 && counts.refreshes === 0`: skip to **Phase 6** and post t
 Slack summary with 0 items (a clean no-op still reports — silence is a failure
 signal). Done.
 
+**A rejected Perplexity key no longer stops the run.** `perplexitySearch` then searches through
+Firecrawl and marks the answer `fallback: 'firecrawl'` (short snippets: scrape the page before using
+it). The check below fails only when both services fail. If it passes on the fallback, add the line
+"⚠️ Perplexity key rejected: searching through Firecrawl" to the Slack report.
+
 **Live key check — only when the work-list is non-empty.** A key can be *present*
 but revoked or rotated, and `perplexitySearch` does not throw on a rejected key: it
 logs the error and returns `{ results: [], error }`, which looks exactly like "not
@@ -121,7 +126,7 @@ NSC_COST_LEDGER=/tmp/nsc-cost.jsonl node -e "
 import('./lib/perplexity-utils.js').then(async m => {
   const r = await m.perplexitySearch('professional cycling race results', { maxResults: 1 });
   if (r.error || !(r.results || []).length) { console.log('PREFLIGHT_FAIL: Perplexity key rejected or no results — ' + String(r.error || 'empty').slice(0, 120)); process.exit(1); }
-  console.log('PERPLEXITY_KEY_OK');
+  console.log(r.fallback ? 'PERPLEXITY_KEY_REJECTED, using the Firecrawl fallback' : 'PERPLEXITY_KEY_OK');
 })" || exit 1   # → Phase 6: post "⚠️ daily results routine failed: Perplexity API key rejected — rotate it in the cloud environment" and STOP
 ```
 
