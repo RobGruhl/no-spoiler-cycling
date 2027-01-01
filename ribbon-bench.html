@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>bench</title><body style="background:#f4f0e8;--road:#cfc7b6;--edge:#14110f;--ink:#14110f;--ink2:#777;--red:#c8102e;--halo:#f4f0e8"><pre id=o>running</pre><div id=b style="width:360px"></div>
+<script type=module>
+import * as NEW from './lib/route-views.js'; import * as OLD from './bench-old.mjs';
+const r=await (await fetch('./data/routes/tour-down-under-2027-stage-3.json')).json(); r.title='x';
+const b=document.getElementById('b'),o=document.getElementById('o'),raf=()=>new Promise(f=>requestAnimationFrame(f)),out=[];
+const st={ink:'#14110f',ink2:'#777',red:'#c8102e',road:'#cfc7b6',edge:'#14110f',halo:'#f4f0e8',k:60,fade:true};
+async function run(name,W,slow,setup,draw){ b.style.width=W+'px'; b.replaceChildren(); const c=setup&&setup(W); let az=0,work=[],gap=[],t=await raf(); const t00=performance.now();
+ while(performance.now()-t00<4000){ const a=performance.now(); draw(W,az+=2,c); const w=performance.now()-a; while(performance.now()-a<w*slow); work.push(w); const n=await raf(); gap.push(n-t); t=n; }
+ const m=x=>[...x].sort((p,q)=>p-q)[x.length>>1]; out.push(`${name} W${W} cpu/${slow}: ${(1000/(gap.reduce((p,q)=>p+q)/gap.length)).toFixed(1)} fps, median work ${m(work).toFixed(2)} ms, worst gap ${Math.max(...gap.slice(2)).toFixed(0)} ms`); o.textContent=out.join('\n'); }
+const cv=W=>{const m=NEW.ribbonModel(r,W),c=document.createElement('canvas');c.width=W*2;c.height=m.H*2;c.style.width=W+'px';b.append(c);const x=c.getContext('2d');x.scale(2,2);return{m,x}};
+await new Promise(f=>setTimeout(f,1500));
+for(const W of [360,820]) for(const s of [1,6]){ await run('before (svg)   ',W,s,null,(W,az)=>{b.innerHTML=OLD.ribbon(r,{W,az});b.firstChild.getBBox();b.offsetHeight}); await run('after (canvas) ',W,s,cv,(W,az,c)=>NEW.ribbonPaint(c.x,c.m,az,st)); }
+o.textContent+='\ndone dpr '+devicePixelRatio+' cores '+navigator.hardwareConcurrency;
+</script>
