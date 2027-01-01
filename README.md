@@ -58,6 +58,8 @@ The site holds one **live** season and any number of **archived** ones. `lib/sea
 
 Course maps: `data/routes/*.json`, drawn into race and stage pages by `lib/race-routes.js`. Format, sources and licence: `docs/route-views.md`.
 
+Home page profiles and terrain filter: `lib/race-terrain.js`, with climbing totals in `data/climbing.json`. Rules: `docs/home-profiles.md`.
+
 Shared by every season: `data/broadcasters.json`, `data/broadcast-rights.json` (keyed by race family + year), `lib/`, and the hand-maintained root pages (`about.html`, `privacy.html`, `site-info.html`).
 
 - **Select a season** with `NSC_SEASON=2026` in the environment. With nothing set, everything works on the live season. A season that is neither live nor archived is an error, never a silent fallback. `--season 2026` also works, but only on a direct `node <file>` call: npm appends extra arguments to the last command of a chained script (`build:all`, `build:results`, `test`, `test:ci`), so `npm run build:all -- --season 2026` would build the live season and is refused with an error. Use `NSC_SEASON` with npm scripts.
@@ -89,6 +91,7 @@ NSC_SEASON=2026 npm run build:archive
 npm test && npm run test:smoke && npm run test:results
 npm run test:site-links           # every internal link and #anchor, live season + all archives
 npm run test:routes               # course files and the drawings made from them
+npm run test:home-profiles        # small profiles and climbing totals on the home page
 npm run test:archives             # smoke + spoiler-gate keys + footage gate for every archive
 ```
 

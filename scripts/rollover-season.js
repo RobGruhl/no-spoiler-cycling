@@ -239,6 +239,10 @@ if (fs.existsSync(path.join(dataDir, 'routes'))) { // course files (docs/route-v
   act(`move data/routes/ → ${rel(path.join(archiveDir, 'routes'))}/`);
   if (!DRY) fs.renameSync(path.join(dataDir, 'routes'), path.join(archiveDir, 'routes'));
 }
+if (fs.existsSync(path.join(dataDir, 'climbing.json'))) { // climbing totals (docs/home-profiles.md)
+  act(`move data/climbing.json → ${rel(path.join(archiveDir, 'climbing.json'))}`);
+  if (!DRY) fs.renameSync(path.join(dataDir, 'climbing.json'), path.join(archiveDir, 'climbing.json'));
+}
 
 // ---- 2. clear the generated output from the root ---------------------------------
 say('');

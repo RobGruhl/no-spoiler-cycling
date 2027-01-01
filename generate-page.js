@@ -8,6 +8,7 @@
 import fs from 'fs';
 import season from './lib/season.js';
 import { flamesForRace, flamesForTour } from './lib/watchability.js';
+import { hasProfiles, raceTerrain, KINDS, kindIcon, KEY_SAMPLES } from './lib/race-terrain.js';
 import { archiveBanner, pastSeasonsLinks, pastSeasonsNav, siteLegalFooter } from './lib/site-chrome.js';
 
 const YEAR = season.year;
@@ -40,6 +41,15 @@ const GENDER_CODE = { men: 'm', women: 'w', mixed: 'x' };
 const FORMAT_CODE = { 'one-day': 'one', 'stage-race': 'stage', itt: 'itt', ttt: 'ttt' };
 const PRESTIGE_CODE = { 'grand-tour': 'grand_tour', monument: 'monument', 'world-championship': 'worlds' };
 
+// 2027 on: a small course profile per row (lib/race-terrain.js). Many races share a stand-in
+// drawing, so the page carries each one once and a row holds its number.
+const DRAWINGS = [];
+const drawingNo = (svg) => { const i = DRAWINGS.indexOf(svg); return i < 0 ? DRAWINGS.push(svg) - 1 : i; };
+function profileFields(r) {
+  const t = raceTerrain(r);
+  return { pf: drawingNo(t.svg), pt: t.text, pk: t.keys };
+}
+
 const PRIMARY_GEO_ORDER = ['US', 'CA', 'UK', 'AU'];
 
 function transformRace(r) {
@@ -69,6 +79,7 @@ function transformRace(r) {
     gender,
     format,
     terrain,
+    ...(hasProfiles ? profileFields(r) : {}),
     prestige,
     geos,
     otherGeos,
@@ -182,7 +193,20 @@ function buildHtml(rows, stats, updatedLabel) {
   .row .c.first,.row .c:nth-child(4),.row .c:nth-child(9){display:flex}
   .row .c:nth-child(2),.row .c:nth-child(3),.row .c.loc,.row .c.terr,.row .c.gender,.row .c.bc{display:none}
 }
-</style>
+${hasProfiles ? `.row{grid-template-columns:56px 56px 112px minmax(0,1fr) 124px 330px 40px 104px 64px}
+.row .c.terr{font-family:var(--font-sans);font-size:12.5px;line-height:1.3;letter-spacing:0;text-transform:none;white-space:normal;gap:12px;overflow:visible}
+.pf{display:block;flex:none;overflow:visible}.pf .re{fill:#b8ae9b;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}.pf .cl{fill:var(--signal)}.pf .co{fill:var(--paper);stroke:var(--signal);stroke-width:1.1;stroke-linejoin:round}
+.pf .to,.pf .la{fill:var(--paper);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}.pf .la{stroke:#a3998a}.pf .n{fill:none}
+.pf .ba{fill:none;stroke:var(--ink);stroke-width:1.4}.pf .op{stroke-dasharray:4 3}.pf .gk,.pf .gg{fill:none;stroke:var(--ink);stroke-width:3}.pf .gg{stroke-width:2.5;stroke-linecap:round}
+.pf .lp{fill:none;stroke:var(--ink);stroke-width:2.6}.pf .sd{stroke-dasharray:.1 4.2;stroke-linecap:round}.pf .hi{display:none}
+.pf g.hit .hi{display:block;fill:none;stroke:var(--signal);stroke-width:2.4}.pf g.miss{opacity:.38}
+.shapes .chip{flex:none;padding:3px 9px;min-height:34px}.shapes .pf{overflow:hidden}
+.shapes .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--signal);border-color:var(--signal)}
+.pf-key{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0 0;font-size:12.5px;color:var(--ink-2)}.pf-key span{display:inline-flex;align-items:center;gap:8px}
+@media (min-width:1101px) and (max-width:1300px){.row{grid-template-columns:56px 56px 112px minmax(0,1fr) 110px 190px 34px 104px 62px}.row .c.terr{display:grid;justify-items:start;gap:3px;font-size:11.5px}.row .c.terr .pf{max-width:170px;height:auto}}
+@media (max-width:1100px){.row{grid-template-columns:50px 54px 110px minmax(0,1fr) 90px}.row .c{grid-row:1}.row .c.first{grid-column:1}.row .c:nth-child(4){grid-column:4}.row .c:nth-child(9){grid-column:5}.row .c.terr{display:flex;flex-wrap:wrap;gap:4px 12px;grid-column:4/6;grid-row:2;padding-top:7px}}
+@media (max-width:640px){.row{grid-template-columns:48px minmax(0,1fr) 70px}.row .c:nth-child(4){grid-column:2}.row .c:nth-child(9){grid-column:3}.row .c.terr{grid-column:2/4}.shapes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-32px;padding-right:32px}.shapes::-webkit-scrollbar{display:none}.shapes .chip{min-height:40px}.shapes .tb-label{position:sticky;left:0;background:var(--paper);min-width:0;padding:12px 8px 12px 0;margin-right:0}.pf-key{gap:6px 16px}}
+` : ''}</style>
 </head>
 <body>
 ${archiveBanner(0)}  <div class="rainbow thick"></div>
@@ -257,7 +281,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
         <button class="chip" data-f="format" data-v="stage">Stage</button>
         <button class="chip" data-f="format" data-v="itt">ITT</button>
         <button class="chip" data-f="format" data-v="ttt">TTT</button>
-        <span class="tb-label" style="margin-left:18px">Terrain</span>
+${hasProfiles ? '' : `        <span class="tb-label" style="margin-left:18px">Terrain</span>
         <button class="chip on" data-f="terrain" data-v="all">All</button>
         <button class="chip" data-f="terrain" data-v="flat">Flat</button>
         <button class="chip" data-f="terrain" data-v="hilly">Hilly</button>
@@ -265,14 +289,21 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
         <button class="chip" data-f="terrain" data-v="cobbles">Cobbles</button>
         <button class="chip" data-f="terrain" data-v="gravel">Gravel</button>
         <button class="chip" data-f="terrain" data-v="itt">Time Trial</button>
-        <span class="tb-label" style="margin-left:18px">Prestige</span>
+`}        <span class="tb-label" style="margin-left:18px">Prestige</span>
         <button class="chip on" data-f="prestige" data-v="all">All</button>
         <button class="chip" data-f="prestige" data-v="grand_tour">Grand Tour</button>
         <button class="chip" data-f="prestige" data-v="monument">Monument</button>
         <button class="chip" data-f="prestige" data-v="worlds">Worlds</button>
       </div>
-    </section>
-
+${hasProfiles ? `      <div class="toolbar-row shapes" id="shapes" role="group" aria-label="Terrain, pick any">
+        <span class="tb-label">Terrain</span>
+        <button class="chip on" data-shape="">All</button>
+${KINDS.map(([k, label]) => `        <button class="chip" data-shape="${k}" aria-pressed="false">${kindIcon(k)}${label}</button>`).join('\n')}
+      </div>
+` : ''}    </section>
+${hasProfiles ? `
+    <div class="pf-key" aria-label="How to read the profiles">${KEY_SAMPLES.map(([svg, label]) => `<span>${svg}${label}</span>`).join('')}<span>One height scale all season</span></div>
+` : ''}
     <section class="cal" id="cal"></section>
 
     <section class="legend">
@@ -304,7 +335,8 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
           <span class="k">Bands</span><span class="v">Blue · Red · Black · Yellow · Green</span>
           <span class="k">Edition</span><span class="v">${updatedLabel}</span>
           <span class="k">Source</span><span class="v">UCI calendar · editorial selection</span>
-        </div>
+${hasProfiles ? `          <span class="k">Profiles</span><span class="v">Courses © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Overture Maps Foundation. Heights: Terrain Tiles on AWS</span>
+` : ''}        </div>
       </div>
     </section>
 
@@ -332,7 +364,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
   <script>
   window.MONTHS = ${JSON.stringify(MONTH_NAMES)};
   window.RACES = ${racesJson};
-  </script>
+${hasProfiles ? `  window.PROFILES = ${JSON.stringify(DRAWINGS)};\n` : ''}  </script>
   <script>
   const DEFAULTS = {rating:0, disc:"all", gender:"all", format:"all", terrain:"all", prestige:"all"};
   const state = {...DEFAULTS};
@@ -359,10 +391,18 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
     if (getCookie('nsc-consent')!=='yes') return;
     try { Object.assign(state, JSON.parse(getCookie('nsc-filters')||'{}')); } catch(e){}
   }
-  function saveFilters(){
+${hasProfiles ? `  // Terrain picks are a list under their own key. The terrain key is the one-pick filter that
+  // earlier pages saved (and the 2026 archive still uses): turn a saved one into picks.
+  const OLD_TERRAIN = {flat:['flat'], hilly:['roll','hill','vhill'], mountain:['mtn'], cobbles:['cob'], gravel:['grav'], itt:['tt']};
+  function carryTerrain(){
+    const known = ${JSON.stringify(KINDS.map(k => k[0]))};
+    state.shapes = (Array.isArray(state.shapes) ? state.shapes : OLD_TERRAIN[state.terrain] || []).filter(k => known.includes(k));
+    state.terrain = DEFAULTS.terrain;
+  }
+` : ''}  function saveFilters(){
     if (getCookie('nsc-consent')!=='yes') return;
     const compact = Object.fromEntries(
-      Object.entries(state).filter(([k,v]) => v!==DEFAULTS[k])
+      Object.entries(state).filter(([k,v]) => v!==DEFAULTS[k]${hasProfiles ? ' && !(Array.isArray(v) && !v.length)' : ''})
     );
     if (Object.keys(compact).length){
       setCookie('nsc-filters', JSON.stringify(compact), 365);
@@ -399,7 +439,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
     if (state.disc!=="all" && r.disc!==state.disc) return false;
     if (state.gender!=="all" && r.gender!==state.gender) return false;
     if (state.format!=="all" && r.format!==state.format) return false;
-    if (state.terrain!=="all" && !r.terrain.includes(state.terrain)) return false;
+    ${hasProfiles ? 'if (state.shapes.length && !state.shapes.some(k => r.pk.includes(k))) return false;' : 'if (state.terrain!=="all" && !r.terrain.includes(state.terrain)) return false;'}
     if (state.prestige!=="all" && !r.prestige.includes(state.prestige)) return false;
     return true;
   }
@@ -419,7 +459,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
       <div class="c dt">\${r.d}</div>
       <div class="c"><span class="name">\${r.name}</span>\${cxlBadge}\${tbcBadge}\${r.watch>=4?\`<span class="watch-flame" title="Worth-watching rating: \${r.watch}/5">\${"🔥".repeat(r.watch-3)}</span>\`:""}\${resLink}</div>
       <div class="c loc">\${r.loc}</div>
-      <div class="c terr">\${terrHtml(r.terrain)}</div>
+      <div class="c terr">${hasProfiles ? '\${window.PROFILES[r.pf]}<span>\${r.pt}</span>' : '\${terrHtml(r.terrain)}'}</div>
       <div class="c gender">\${genderLbl[r.gender]||""}</div>
       <div class="c bc">\${geoCell(r)}</div>
       <div class="c stg">\${r.format==="stage"?(r.stages?r.stages+" stg":"stg"):r.format.toUpperCase()}</div>
@@ -477,7 +517,12 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
     }
 
     host.innerHTML = html;
-
+${hasProfiles ? `
+    // In a stage race, point at the stages that match the picks and fade the rest.
+    if (state.shapes.length) host.querySelectorAll('.pf g[data-k]').forEach(g => {
+      g.classList.add(g.dataset.k.split(' ').some(k => state.shapes.includes(k)) ? 'hit' : 'miss');
+    });
+` : ''}
     const toggleBtn = host.querySelector('[data-action="toggle-older"]');
     if (toggleBtn){
       toggleBtn.addEventListener('click', () => { showOlder = !showOlder; render(); });
@@ -511,7 +556,20 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
     });
   });
 
-  // ——— consent banner ———
+${hasProfiles ? `  const shapeChips = [...document.querySelectorAll("#shapes .chip")];
+  function applyShapes(){
+    shapeChips.forEach(b => {
+      const k = b.dataset.shape, on = k ? state.shapes.includes(k) : !state.shapes.length;
+      b.classList.toggle("on", on); if (k) b.setAttribute("aria-pressed", on);
+    });
+  }
+  shapeChips.forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.shape;
+    state.shapes = !k ? [] : state.shapes.includes(k) ? state.shapes.filter(x => x!==k) : [...state.shapes, k];
+    applyShapes(); saveFilters(); render();
+  }));
+
+` : ''}  // ——— consent banner ———
   function initConsentBanner(){
     const banner = document.getElementById('consent-banner');
     if (!banner) return;
@@ -526,7 +584,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
   }
 
   loadFilters();
-  applyChipsFromState();
+${hasProfiles ? '  carryTerrain();\n  applyShapes();\n' : ''}  applyChipsFromState();
   render();
   initConsentBanner();
   </script>
