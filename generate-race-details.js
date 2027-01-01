@@ -22,7 +22,7 @@ import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { isFootageApproved, watchNotesToRender } from './lib/footage-review.js';
 import { parseRiderName } from './lib/display-utils.js';
 import { BUZZ_KINDS } from './lib/race-buzz.js';
-import { hasRoutes, renderRouteSection, ROUTE_CSS } from './lib/race-routes.js';
+import { hasRoutes, renderRouteSection, stageProfile, ROUTE_CSS, STAGE_PROFILE_CSS } from './lib/race-routes.js';
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -718,7 +718,7 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
   .wrow{grid-template-columns:1fr;gap:10px;padding:14px 10px}
   .wrow .w-cta{text-align:left}
 }
-${body.includes('class="rv"') ? ROUTE_CSS : ''}</style>
+${body.includes('class="rv"') ? ROUTE_CSS : ''}${body.includes('class="stages prof"') ? STAGE_PROFILE_CSS : ''}</style>
 </head>
 <body>
 ${archiveBanner(1)}  <div class="rainbow thick"></div>
@@ -975,6 +975,9 @@ function renderStageRace(race) {
     'itt': 'ITT', 'ttt': 'TTT', 'flat': 'ROAD', 'hilly': 'ROAD', 'mountain': 'MTN', 'rest-day': 'REST', 'prologue': 'PRO',
   };
 
+  // small profiles on the season scale, where the course is known (lib/race-routes.js)
+  const profiles = new Map(stages.map(s => [s.stageNumber, stageProfile(race.id, s.stageNumber)]).filter(([, p]) => p));
+
   const stagesHtml = stages.map(s => {
     const n = s.stageNumber;
     const isQueen = queenStageNum != null && n === queenStageNum;
@@ -1003,7 +1006,7 @@ function renderStageRace(race) {
       <div class="c dt">${fmtShortDate(s.date)}</div>
       <div class="c rt">${htmlEscape(routeText).replace(/→/g, '<span class="arr">→</span>')}</div>
       <div class="c km">${s.distance ? kmBare(s.distance) : '—'}<small>km</small></div>
-      <div class="c terrcell">${terr}</div>
+      ${profiles.get(n) && !isRest ? `<div class="pf">${profiles.get(n)}</div>` : `<div class="c terrcell">${terr}</div>`}
       <div class="c desc">${htmlEscape(s.description || '')}</div>
     </div>`;
   }).join('');
@@ -1067,7 +1070,7 @@ function renderStageRace(race) {
     <section class="section">
       <div class="eyebrow">§ 02 — Stages</div>
       <h2>The route, day by day</h2>
-      <div class="stages">
+      <div class="stages${profiles.size ? ' prof' : ''}">
         ${stagesHtml || '<p class="prose">Stage list TBD.</p>'}
       </div>
     </section>

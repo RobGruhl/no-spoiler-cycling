@@ -43,7 +43,9 @@ scale does not move when a new race is added:
 
 `mini(route, { W = 120, label })` in `lib/route-views.js` returns a small SVG side view on the
 same scale, climbs in red, no text. It returns `''` for a file without heights. Get the route
-with `routeEntry(raceId, stageNumber)?.route` from `lib/race-routes.js`.
+with `routeEntry(raceId, stageNumber)?.route` from `lib/race-routes.js`. Full height there is
+72 px for 2,000 m; the drawing is only as tall as the stage needs, so mountain days stand out.
+Stage lists use it through `stageProfile(raceId, stageNumber)`.
 
 ## File: `data/routes/<race-id>[-stage-<n>].json`
 
