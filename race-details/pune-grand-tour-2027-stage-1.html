@@ -215,6 +215,7 @@
 
 .rv{position:relative;margin-top:14px;--halo:var(--paper);--land:#ebe6db;--sea:#c3d3d6;--road:#cfc7b6;--hill:#b8ae9b;--edge:#14110f;--ink2:var(--ink-3);--red:var(--signal);--done:#a89f90}
 [data-theme="dark"] .rv{--land:#1c1916;--sea:#1d343b;--road:#3f3931;--hill:#4a433a;--edge:#f2ede2;--red:#ff5a68;--done:#6d655a}
+.rv-sum{margin:0 0 12px;font-size:15px;color:var(--ink-2)}.rv-sum b{color:var(--ink)}
 .rv-pick{position:absolute;opacity:0;pointer-events:none}
 .rv-tabs{display:inline-flex;border:1px solid var(--rule);margin-bottom:12px}
 .rv-tabs label{padding:11px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;border-right:1px solid var(--rule)}
@@ -320,6 +321,7 @@
       <div class="eyebrow">§ 01b — Route <span class="placeholder">Places in order</span></div>
       <h2>The route</h2>
       <div class="rv" data-total="177.36">
+        
         <input class="rv-pick" type="radio" name="rv" id="rv-strip" value="strip" checked/>
         
         <div class="rv-body">

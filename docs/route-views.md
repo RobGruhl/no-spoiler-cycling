@@ -22,6 +22,29 @@ A race without a file says "No course map yet".
 - Distances count down to the **published** finish. The rebuilt line is usually a few hundred
   meters off that, and `km` spreads the gap evenly.
 
+## One scale for the season
+
+`SEASON_SCALE` in `lib/route-views.js` is the one setting for every ribbon, side view and mini
+profile. A meter of height is drawn the same on every page, from the stage's own lowest point,
+so a sprint stage looks flat beside a mountain stage and a flat stage at altitude stays flat.
+Slope colors use the same steps everywhere. Stage length changes nothing: a long stage is not
+drawn steeper, only more tightly packed. A stage beyond the full height gets a taller drawing.
+
+Full height is 2,000 m, and the darkest color starts at 14%. Famous stages set both, so the
+scale does not move when a new race is added:
+
+| Stage | Figure used | Source |
+|---|---|---|
+| 2026 Tour de France, stage 20, over the Galibier | 170.9 km and 5,450 m of climbing. Télégraphe and Galibier (11.9 km at 7.1%, 17.7 km at 6.9%) to 2,642 m: about 1,900 m from the valley | [cyclingstage.com](https://www.cyclingstage.com/tour-de-france-2026-route/stage-20-tdf-2026/) |
+| 2020 Giro d'Italia, stage 18, over the Stelvio from Prato | 1,824 m in one climb, to 2,758 m | [cyclingstage.com](https://cyclingstage.com/giro-2020-route/stage-18-italy-2020), [mycols.app](https://mycols.app/en/climb/passo-dello-stelvio-prato-allo-stelvio) |
+| 2025 Vuelta a España, stage 13, to the Angliru | 12.4 km at 9.7%. The upper half averages 15%, the steepest ramp is 23.5% | [cyclingstage.com](https://cyclingstage.com/vuelta-2025-route/stage-13-spain-2025) |
+
+### Mini profiles
+
+`mini(route, { W = 120, label })` in `lib/route-views.js` returns a small SVG side view on the
+same scale, climbs in red, no text. It returns `''` for a file without heights. Get the route
+with `routeEntry(raceId, stageNumber)?.route` from `lib/race-routes.js`.
+
 ## File: `data/routes/<race-id>[-stage-<n>].json`
 
 | Field | Meaning |
