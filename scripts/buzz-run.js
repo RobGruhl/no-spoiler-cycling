@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The mechanical half of a "News and speculation" run (docs/buzz-routine.md).
+ * The mechanical half of a "Dish, rumors and controversy" run (docs/buzz-routine.md).
  *
  *   node scripts/buzz-run.js preflight                  API keys, clean checkout, push access (cloud runs)
  *   node scripts/buzz-run.js due [--max 6]              which upcoming races need a box or a refresh
@@ -15,6 +15,7 @@
 import fs from 'fs';
 import { spawnSync } from 'child_process';
 import season from '../lib/season.js';
+import { isOldBox } from '../lib/race-buzz.js';
 
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name, d = null) => (args.includes(name) ? args[args.indexOf(name) + 1] : d);
@@ -41,9 +42,9 @@ function due(now = new Date()) {
   const from = plusDays(now, FIRST), to = plusDays(now, LAST), stale = plusDays(now, -REFRESH_AFTER);
   return load().races
     .filter(r => r.status !== 'cancelled' && (r.rating || 0) >= MIN_RATING && r.raceDate >= from && r.raceDate <= to)
-    .filter(r => !r.buzz || r.buzz.lastUpdated <= stale)
-    // No box yet first, then the nearest race.
-    .sort((a, b) => Number(!!a.buzz) - Number(!!b.buzz) || a.raceDate.localeCompare(b.raceDate) || b.rating - a.rating);
+    .filter(r => !r.buzz || isOldBox(r) || r.buzz.lastUpdated <= stale)
+    // No box yet first, then boxes in the older shape without hooks, then the nearest race.
+    .sort((a, b) => Number(!!a.buzz) - Number(!!b.buzz) || Number(isOldBox(b)) - Number(isOldBox(a)) || a.raceDate.localeCompare(b.raceDate) || b.rating - a.rating);
 }
 
 if (cmd === 'preflight') {
@@ -54,7 +55,7 @@ if (cmd === 'preflight') {
 } else if (cmd === 'due') {
   const all = due(), max = Number(opt('--max', 6)), list = all.slice(0, max);
   console.log(`DUE ${list.length} of ${all.length} (live season ${season.year}; results of ${season.year} races are never allowed)`);
-  for (const r of list) console.log(`${r.id} | ${r.name} | ${r.gender} | ${r.raceDate} | ${r.buzz ? `box from ${r.buzz.lastUpdated}` : 'no box yet'}`);
+  for (const r of list) console.log(`${r.id} | ${r.name} | ${r.gender} | ${r.raceDate} | ${r.buzz ? `box from ${r.buzz.lastUpdated}${isOldBox(r) ? ', older shape: rewrite it' : ''}` : 'no box yet'}`);
 } else if (cmd === 'publish' && opt('--file')) {
   const file = opt('--file');
   const bad = checkoutProblem();
@@ -75,7 +76,7 @@ if (cmd === 'preflight') {
   if (git('diff', '--name-only').stdout.trim() || git('ls-files', '--others', '--exclude-standard').stdout.trim()) fail('unexpected-files');
   if (git('diff', '--cached', '--quiet').status === 0) { console.log('NOTHING_TO_PUBLISH'); process.exit(0); }
   const body = `${ids.join('\n')}\n\nMay mention ${season.year - 1} results; never ${season.year} ones.`;
-  if (git(...AUTHOR, 'commit', '-q', '-m', `News and speculation: ${ids.length} race page(s)`, '-m', body).status !== 0) fail('commit');
+  if (git(...AUTHOR, 'commit', '-q', '-m', `Dish, rumors and controversy: ${ids.length} race page(s)`, '-m', body).status !== 0) fail('commit');
   let pushed = git('push', '-q', 'origin', 'HEAD:main').status === 0;
   if (!pushed && git(...AUTHOR, 'pull', '-q', '--rebase', 'origin', 'main').status === 0) pushed = git('push', '-q', 'origin', 'HEAD:main').status === 0;
   if (!pushed) { git('rebase', '--abort'); fail('push'); }

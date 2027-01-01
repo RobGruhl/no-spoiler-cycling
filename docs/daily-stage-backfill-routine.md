@@ -44,7 +44,7 @@ the Phase 2 guard and picked up tomorrow (the window self-heals a missed day).
      (which you never edit), so it catches *calendar* breakage, not a spoiler in
      a results JSON — it cannot inspect what you wrote. Completeness catches
      genuine regressions (JSON-without-HTML, manifest drift, missing forward
-     link). Neither verifies result *correctness* — that rests on the Phase 2c
+     link, a malformed `talk` section). Neither verifies result *correctness* — that rests on the Phase 2c
      cross-check. Treat these as "don't break the site," and rely on rule 1 for
      spoiler safety.
 3. **In-repo libs only** (see note above).
@@ -270,7 +270,8 @@ and populated `narrative.openingMoves`/`raceUnfolds` + `decisiveMoments` so far.
 ### 2f. Refreshes (re-research an existing entry)
 
 A refresh item already has a JSON on disk. Re-run 2a–2c, then **overwrite** the
-file with the corrected/enriched content (bump `researchedAt`). Refreshes exist to
+file with the corrected/enriched content (bump `researchedAt`). On a same-day refresh look for
+the talk again (2g): yesterday evening was too early for most of it. Refreshes exist to
 fix a *thin or same-day-provisional* page — so only overwrite when the new
 research is at least as complete and you've re-confirmed the podium/GC against ≥2
 sources. **If the new research is thinner or you can't reconfirm, leave the
@@ -288,7 +289,31 @@ repo: read `data/results/stages/<race-id>-stage-N.json` (tldr, gcImpact, riderPe
 before spending on new research. On `race finished`, set `inProgress: false` and write the
 final podium. Never leave a former leader as "race leader" after an abandon.
 
-Repeat 2a–2f for each item in the slice. **An item that fails** (no sources,
+### 2g. The talk afterwards (`talk`): do this for every item, gap or refresh
+
+Since 2027-01-01 (owner's request: more "spicy dish and rumors and controversy") every results page has room for the talk around the race. **Read `docs/race-content-rules.md`, sections "`buzz` (dish, rumors and controversy)" and "Results pages: `talk`" first:** they set the kinds, the voice and the limits.
+
+1. **Look for it.** At least two searches per item beyond the result itself, one in English and one in the language of the race or its protagonists: who blamed whom, a relegation, a protest, a fine or a yellow card, a team that rode against itself, a leader who was not waited for, a feud, a complaint about the course or the motorbikes, a withering quote, transfer or contract talk the result set off. Scrape every article you use and read it in full.
+2. **Write** 1 to 8 items into the JSON, beside `narrative`:
+
+```jsonc
+"talk": {
+  "checkedOn": "<YYYY-MM-DD>",
+  "items": [ { "kind": "controversy",            // controversy | rumor | talk | news
+               "date": "<publication date, on or after race day>",
+               "hook": "10-70 characters, the tension in our own words",
+               "text": "40-420 characters: who said what to whom, both sides, at most one short exact quote",
+               "publisher": "Cyclingnews", "url": "https://..." } ] }
+```
+
+   Nothing worth telling: `"items": []`. Never pad, never stretch a mild remark into a fight.
+3. **Second reader.** When all items of the run are written, start one fresh subagent (the Task tool). Give it the paths of the JSON files and of the content rules, and nothing about how you wrote them. It opens each `talk` source and compares who said it, exact quotes, both sides, dates, and that hook and text claim no more than the source; it corrects or deletes items in `talk` only, and deletes what it is unsure of or what touches health, doping or private life without a public statement by the person, the team or a governing body. **If it cannot run or does not finish, set `items` to `[]` in every file and publish the results without the section:** the results never wait for the talk.
+
+`tldr`, `narrative.headline`, `teamStories[].narrative` and `aftermath` may be livelier too: say who got it wrong and who was furious about it when a source in `sources[]` says so. `incidents.controversies` keeps what happened in the race; `talk` is what was said about it. Do not print the same story twice.
+
+The best stories land the morning after. The work-list therefore also returns `talk missing` (a result without the section) the day after: for that reason alone, leave everything else in the file as it is, add `talk`, and do not touch `researchedAt`.
+
+Repeat 2a–2g for each item in the slice. **An item that fails** (no sources,
 ambiguous GC, scrape error, or a refresh with no improvement) → skip it, keep the
 rest, note it in the commit body.
 

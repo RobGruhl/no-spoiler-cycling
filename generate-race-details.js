@@ -21,7 +21,7 @@ import season from './lib/season.js';
 import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { isFootageApproved, watchNotesToRender } from './lib/footage-review.js';
 import { parseRiderName } from './lib/display-utils.js';
-import { BUZZ_KINDS } from './lib/race-buzz.js';
+import { BUZZ_KINDS, sortItems } from './lib/race-buzz.js';
 import { hasRoutes, renderRouteSection, stageProfile, ROUTE_CSS, TABLE_CSS, STAGE_PROFILE_CSS } from './lib/race-routes.js';
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -193,21 +193,21 @@ function renderStatusDetail(race) {
   </section>`;
 }
 
-// News and speculation: closed by default because it is the one place that may
+// Dish, rumors and controversy: closed by default because it is the one place that may
 // mention a result of the previous season (rules: lib/race-buzz.js). Its style
 // travels with it, so pages without a box stay byte-identical.
 function renderBuzz(race) {
-  const items = Array.isArray(race.buzz?.items) ? race.buzz.items : [];
+  const items = Array.isArray(race.buzz?.items) ? sortItems(race.buzz.items) : [];
   if (!items.length) return '';
   const prev = Number(String(race.raceDate).slice(0, 4)) - 1;
   return `<section class="section buzz">
-    <style>.buzz summary{cursor:pointer;padding:14px 16px;border:1px solid var(--rule);background:var(--paper-2);font-family:var(--font-sans);font-size:15px;color:var(--ink)}.buzz summary b{font-size:18px}.buzz summary span{display:block;margin-top:4px;color:var(--ink-2)}.buzz .en-kind,.buzz .bz-src{color:var(--ink-3)}.buzz .bz-src{display:block;margin-top:6px;font-size:11px}.buzz .bz-src a{color:var(--ink-2);border-bottom:1px solid var(--rule-soft)}.buzz .bz-foot{font-size:11px;color:var(--ink-3);line-height:1.7}</style>
+    <style>.buzz summary{cursor:pointer;padding:14px 16px;border:1px solid var(--rule);background:var(--paper-2);font-family:var(--font-sans);font-size:15px;color:var(--ink)}.buzz summary b{font-size:18px}.buzz summary span{display:block;margin-top:4px;color:var(--ink-2)}.buzz .en-kind,.buzz .bz-src{color:var(--ink-3)}.buzz .bz-hook{display:block;margin-bottom:4px;font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}.buzz .bz-src{display:block;margin-top:6px;font-size:11px}.buzz .bz-src a{color:var(--ink-2);border-bottom:1px solid var(--rule-soft)}.buzz .bz-foot{font-size:11px;color:var(--ink-3);line-height:1.7}</style>
     <div class="eyebrow">§ The Buzz</div>
     <details>
-      <summary><b>News and speculation</b><span>May mention ${prev} results. Nothing from ${prev + 1} races.</span></summary>
+      <summary><b>Dish, rumors and controversy</b><span>May mention ${prev} results. Nothing from ${prev + 1} races.</span></summary>
       <ul class="ed-notes">${items.map(x => `<li>
         <span class="en-kind mono">${htmlEscape(BUZZ_KINDS[x.kind] || 'News')}</span>
-        <span class="en-text">${htmlEscape(x.text)}<span class="bz-src mono"><a href="${htmlEscape(x.url)}" rel="noopener nofollow">${htmlEscape(x.publisher)}</a> · ${htmlEscape(x.date)}</span></span>
+        <span class="en-text">${x.hook ? `<b class="bz-hook">${htmlEscape(x.hook)}</b>` : ''}${htmlEscape(x.text)}<span class="bz-src mono"><a href="${htmlEscape(x.url)}" rel="noopener nofollow">${htmlEscape(x.publisher)}</a> · ${htmlEscape(x.date)}</span></span>
       </li>`).join('')}</ul>
       <p class="bz-foot mono">Updated ${htmlEscape(race.buzz.lastUpdated)}. Links open news sites, which may show newer results.</p>
     </details>

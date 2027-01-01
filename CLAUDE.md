@@ -54,7 +54,7 @@ docs, and git history cannot tell you.
   re-copy. Synced 2026-08-16 (predates `404.html`, `<year>/`, `data/seasons/`); re-sync by hand.
 - Four claude.ai cloud routines commit straight to main: calendar footage (08:23 UTC daily, author
   "no-spoiler-cycling footage"), pre-race upkeep (14:23, "… upkeep"; facts and flags only, queue in
-  `data/prerace-flags.json`), results backfill (19:23, "… backfill"), news and speculation (Mon/Thu
+  `data/prerace-flags.json`), results backfill (19:23, "… backfill"), dish and rumors (Mon/Thu
   16:23, "… buzz"). Runbooks and versioned prompts: `docs/*-routine.md`, `docs/*-trigger-prompt.md`.
   Expect their commits when diffing recent history, and fetch before pushing.
 - Metrics (since 2026-08-20): nospoilercycling.com is proxied through Cloudflare (Rob's account,

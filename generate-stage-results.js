@@ -13,6 +13,7 @@ import path from 'path';
 import season from './lib/season.js';
 import { flagFor } from './lib/nationality.js';
 import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
+import { renderTalk } from './lib/race-buzz.js';
 
 const DEPTH = 2; // results/race/<id>-stage-N.html sits two directories below the season root
 const STAGES_DIR = season.dataPath('results', 'stages');
@@ -263,7 +264,7 @@ ${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
     </section>` : ''}
 
     <!-- PER-RIDER PERFORMANCES -->
-    ${(result.riderPerformances && result.riderPerformances.length) ? `<section class="r-section">
+    ${renderTalk(result)}${(result.riderPerformances && result.riderPerformances.length) ? `<section class="r-section">
       <div class="r-section-head">
         <span class="r-eyebrow mono">§ 04 · Rider-by-rider · tracked riders</span>
         <h2 class="r-h2">Storylines from the stage</h2>
@@ -380,7 +381,7 @@ ${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
     </section>` : ''}
 
     <footer class="r-footer">
-      <p class="mono">Compiled ${new Date(result.researchedAt || season.now()).toUTCString()}. Stage research via Perplexity. Synthesis by Claude in a sober, tactical house style.</p>
+      <p class="mono">Compiled ${new Date(result.researchedAt || season.now()).toUTCString()}. Stage research via Perplexity. ${result.talk?.items?.length ? 'Written by Claude: the tactics first, then the talk, every story linked to its source.' : 'Synthesis by Claude in a sober, tactical house style.'}</p>
       ${siteLegalFooter(DEPTH)}
     </footer>
 

@@ -23,6 +23,9 @@
  * days after he abandoned). Reason: 'hub stale'. Also flagged: a hub still marked
  * inProgress after the race's final stage has a result ('race finished').
  *
+ * 'talk missing': an in-window result of the live season, at least a day old, that has
+ * no `talk` section yet (docs/daily-stage-backfill-routine.md, 2g). An empty one counts as done.
+ *
  * Refreshes additionally include ANY existing in-window results JSON that is a
  * stub (so women's / already-covered races we've started keep improving), since
  * "refresh thin" should never leave a known-thin page un-revisited.
@@ -112,7 +115,8 @@ const refreshes = [];
 const pushRefresh = (kind, id, date, data) => {
   const stub = kind === 'stage' ? isStageStub(data) : isRaceStub(data);
   const prov = provisional(data, date);
-  if (stub || prov) refreshes.push({ kind, id, date, reason: stub ? 'thin/stub' : 'same-day provisional' });
+  const talkless = data && !data.inProgress && !data.talk && date < TODAY && !season.isArchive;
+  if (stub || prov || talkless) refreshes.push({ kind, id, date, reason: stub ? 'thin/stub' : prov ? 'same-day provisional' : 'talk missing' });
 };
 
 for (const race of RACE_DATA.races) {

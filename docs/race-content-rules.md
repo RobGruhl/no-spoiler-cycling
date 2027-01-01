@@ -235,20 +235,48 @@ Rules for the text: every claim is **sourced** and **attributed** to who said it
   "statusNote": "Cancelled: on 9 December 2026 the organising association announced that the race planned for 31 January 2027 will not take place, because reduced local-authority funding left the budget unbalanced; it says it intends to return in 2028." }
 ```
 
-### `buzz` (news and speculation)
+### `buzz` (dish, rumors and controversy)
 
-The "News and speculation" box: rumours, predictions, controversy, transfers, form. It is closed by default on the race page and its label says it may mention previous-season results. **By the owner's decision of 2026-12-31 it is the one place where rules 1 to 4 are relaxed for the previous season:** an item may say who won, how a rider finished and what form they were in during 2026, and may name a rider the press expects or tips without an announced start. Every other field keeps the old rules, so nothing from the box is copied into `narratives`, `favorites`, `description` or a commit message.
+The gossip column of the race page, titled "Dish, rumors and controversy": feuds, leadership fights, snubs, transfer talk, contract fights, route complaints, jury decisions, tactical blame, pointed quotes, and only then predictions and form. It is closed by default and its label says it may mention previous-season results. **By the owner's decision of 2026-12-31 it is the one place where rules 1 to 4 are relaxed for the previous season:** an item may say who won, how a rider finished and what form they were in during 2026, and may name a rider the press expects or tips without an announced start. Every other field keeps the old rules, so nothing from the box is copied into `narratives`, `favorites`, `description` or a commit message. **On 2027-01-01 the owner asked for more "spicy dish and rumors and controversy": a box that only lists form and predictions is a dull box.**
+
+**What to look for, in this order.** Who is cross with whom? Who wanted something and was told no? Who is leaving, staying, or being shopped around? Who was left at home and said so? Who complained about the course, the calendar, the jury, the start money, the kit? Who took a shot at a rival, a team, an organiser? What does nobody agree on? Then: what the press expects, comebacks, form. An item belongs in a box when it is about the race, or about a rider or team expected at it. The same story may appear on at most three pages, each time from that race's angle.
+
+**How it should sound.** Like a well-informed friend leaning over the cafe table: short sentences, active verbs, names first, the disagreement in the first line, the best detail or quote last. Report who wanted what, who said no and what happened next, not "there has been some discussion about". Be funny about situations, never about a person's body, accent, injury, grief, family or intelligence. The person you write about may read it, and should be able to say "fair enough".
 
 - **Never a result of the live season, from any race.** Not this race, not one held the week before, not a jersey, a crash, an abandon or "in-form after January". A race held in January 2027 belongs to the live season even when it is a round of the 2026-27 cyclocross World Cup; one held in December 2026 belongs to the previous season. An article published during the live season usually assumes the reader knows the latest results: take the news out of it, not the framing. When an item only makes sense with a live-season result, leave it out.
-- **Attribute everything that is not a fact.** `news` is confirmed and says by whom; `talk` is a rumour, a prediction, a criticism or an opinion and names who holds it ("Cyclingnews tips", "the team manager told Het Nieuwsblad"); `form` is a previous-season result or a rider's stated condition. We never add speculation of our own, and never repeat a rumour about health, doping or private life that is not confirmed by the person, the team or a governing body.
-- **One item, one source, read in full.** `url` is the article the text rests on, `date` the day it was published, and `text` one to three sentences in our own words (40 to 420 characters, no headline copied, absolute dates only). At most six items, and none is better than padding.
+- **The spice is in the source, never in our wording.** Five kinds:
+
+| `kind` | Label | Use it for |
+|---|---|---|
+| `controversy` | Controversy | An open disagreement, complaint, snub, protest, jury decision or legal or contract dispute. Both sides, or "has not responded in the article" when the source says so. |
+| `rumor` | Rumor | Something a named outlet or a named person reports and nobody has confirmed. Say who reports it and that it is unconfirmed. |
+| `talk` | Talk | A prediction, criticism or opinion, with the name of who holds it. |
+| `news` | News | Confirmed, and by whom. |
+| `form` | Form | A previous-season result or a rider's stated condition. At most two in a box. |
+
+- **Attribute everything that is not a fact** ("Cyclingnews reports", "the team manager told Het Nieuwsblad"). We never add speculation of our own, never join two stories into a feud no source describes, and never turn a mild remark into a "blast" or a "war of words". If the source says "disappointed", we do not say "furious".
+- **Never repeat a claim about health, doping or private life** that is not confirmed by the person, the team or a governing body, not even as "rumor has it", and not as a hint, a question or a joke.
+- **One item, one source, read in full.** `url` is the article the text rests on, `date` the day it was published, and `text` one to three sentences in our own words (40 to 420 characters, absolute dates only). One short direct quote per item (at most 20 words) is welcome when it is the best line in the story: exactly as printed, or faithfully translated. A source that could not be opened in full is not a source.
+- **Every item has a `hook`**: its own headline, 10 to 70 characters, in our words. It names the tension ("Simmons asked to share Flanders. Lidl-Trek said no."). It may not claim more than the text under it, may not be a question that insinuates, and is never a copied headline.
+- **Two to eight items.** Do not pad; an honest box of two beats six of filler. Aim for at least half `controversy`, `rumor` or pointed `talk`. Order does not matter: the page prints controversy first, then rumors, talk, news, form.
 - **The address must be clean too:** no link whose words state a live-season result.
-- **Written before the race only.** `scripts/set-race-buzz.js` (never `update-race.js`) refuses a race that may have started anywhere in the world, a source dated on or after the race's first day, and anything out of shape. It cannot recognise a live-season result in a sentence: a second reader who did not write the item checks every item against its source before it is published.
+- **Written before the race only.** `scripts/set-race-buzz.js` (never `update-race.js`) refuses a race that may have started anywhere in the world, a source dated on or after the race's first day, and anything out of shape. It cannot recognise a live-season result in a sentence, or a hook that oversells: a second reader who did not write the item checks every item against its source before it is published.
 
 ```json
-{ "tour-down-under-2027": [ { "kind": "talk", "date": "2026-12-20", "publisher": "Cyclingnews", "url": "https://www.cyclingnews.com/example-article/",
+{ "tour-down-under-2027": [ { "kind": "controversy", "date": "2026-12-20", "publisher": "Cyclingnews", "url": "https://www.cyclingnews.com/example-article/",
+    "hook": "Sprinters lose their easy day, and the race meant it",
     "text": "The race director told Cyclingnews that dropping the flat opening stage was meant to stop sprinters controlling the ochre jersey from the first day." } ] }
 ```
+
+### Results pages: `talk` (after the race)
+
+The same column after the finish, in `data/results/races/<id>.json` and `data/results/stages/<id>-stage-N.json`, shown as "The talk afterwards" on the results page. It sits behind the spoiler gate, so results are fine there and nowhere else. Who blamed whom, the sprint that went to the jury, the team car that said wait, the protest, the fine, the sulk, the withering quote, the transfer talk the result set off. Same voice, same kinds, same `hook`, same limits as `buzz` above, with three differences:
+
+- A source must be dated **on or after the day of the race or stage**, and is about that race.
+- `form` is not used: the rest of the page is the form.
+- Nothing may be copied from it to a calendar page, a commit message, Slack or a `buzz` box of the live season.
+
+Shape: `"talk": { "checkedOn": "YYYY-MM-DD", "items": [ { "kind", "date", "hook", "text", "publisher", "url" } ] }`, one to eight items. Looked and found nothing worth telling: `"items": []`, and the page shows no section. Jury decisions are stated as the jury's ("relegated for deviating from his line, the commissaires ruled"), blame as its speaker's. `scripts/test-results-completeness.js` fails on a malformed section; a second reader checks each item (`docs/daily-stage-backfill-routine.md`, 2g).
 
 ### `data/calendar-watchlist.json`
 

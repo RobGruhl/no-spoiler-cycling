@@ -42,6 +42,7 @@
 import fs from 'fs';
 import path from 'path';
 import { canonicalTeam } from '../lib/team-names.js';
+import { talkProblems } from '../lib/race-buzz.js';
 
 import season from '../lib/season.js';
 
@@ -515,6 +516,22 @@ function checkGateKeys() {
   return { expected: pages.length, errors: errors.slice(0, 40), warnings, details: null };
 }
 
+// ---- Section: The talk afterwards (result.talk) ----
+// Optional; a section that is there must be well formed (lib/race-buzz.js).
+function checkTalk() {
+  const errors = [], details = [];
+  for (const [dir, day] of [['results/races', r => r.raceDate], ['results/stages', r => r.stageDate]]) {
+    for (const f of lsJson(path.join(DATA, dir))) {
+      const r = readJson(path.join(DATA, dir, f));
+      if (!r?.talk) continue;
+      details.push({ id: f.replace('.json', '') });
+      // Never print an item: this output can end up where the owner reads it.
+      for (const p of talkProblems(r, day(r))) errors.push(`talk section of ${f.replace('.json', '')}: ${p}`);
+    }
+  }
+  return { expected: details.length, errors, warnings: [], details };
+}
+
 // ---- Run all checks ----
 function run() {
   const sections = {
@@ -526,6 +543,7 @@ function run() {
     photos: checkPhotos(),
     manifest: checkManifest(),
     gateKeys: checkGateKeys(),
+    talk: checkTalk(),
   };
 
   // Under --strict (nightly report), promote backfill-in-progress warnings to
@@ -575,6 +593,7 @@ function print(sections) {
   printSection('Photos',              sections.photos,   'photo');
   printSection('Manifest consistency',sections.manifest, null);
   printSection('Spoiler gates (season keys)', sections.gateKeys, null);
+  printSection('The talk afterwards', sections.talk, null);
 
   console.log(paint('═══ Summary ═══', c.bold));
   const stat = (k, n, code) => paint(`${k}: ${n}`, code);

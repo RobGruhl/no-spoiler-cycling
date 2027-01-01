@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
- * Write the "News and speculation" box (race.buzz) of upcoming races.
+ * Write the "Dish, rumors and controversy" box (race.buzz) of upcoming races.
  *
  *   node scripts/set-race-buzz.js --file boxes.json [--dry-run]
  *   node scripts/set-race-buzz.js --clear <race-id>
  *
- * boxes.json: { "<race-id>": [ { kind, date, text, publisher, url }, ... ], ... }
+ * boxes.json: { "<race-id>": [ { kind, date, hook, text, publisher, url }, ... ], ... }
  * An entry replaces that race's whole box. All entries are checked first and one
  * bad item refuses the file: nothing is written. Rules: docs/race-content-rules.md, "buzz".
  * Afterwards rebuild each page: node generate-race-details.js --race <race-id>
  */
 import fs from 'fs';
 import season from '../lib/season.js';
-import { buzzWriteProblems } from '../lib/race-buzz.js';
+import { buzzWriteProblems, sortItems } from '../lib/race-buzz.js';
 
 const args = process.argv.slice(2);
 const opt = name => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
@@ -33,7 +33,7 @@ if (clear) {
   for (const [id, items] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')))) {
     const race = byId.get(id);
     if (!race) { problems.push(`${id}: no such race`); continue; }
-    const sorted = Array.isArray(items) ? [...items].sort((a, b) => String(b?.date).localeCompare(String(a?.date))) : items;
+    const sorted = Array.isArray(items) ? sortItems(items) : items;
     race.buzz = { lastUpdated: now.toISOString().slice(0, 10), items: sorted };
     problems.push(...buzzWriteProblems(race, now).map(p => `${id}: ${p}`));
     touched.push(id);

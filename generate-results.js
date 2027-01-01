@@ -21,6 +21,7 @@ import season from './lib/season.js';
 import { flagFor } from './lib/nationality.js';
 import { hasRiderSeasonPage } from './lib/results-index.js';
 import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
+import { renderTalk } from './lib/race-buzz.js';
 
 const DEPTH = 2; // results/race/<id>.html sits two directories below the season root
 const RACE_DATA = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
@@ -309,7 +310,7 @@ ${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
     </section>` : ''}
 
     <!-- TEAM STORIES -->
-    ${(result.teamStories && result.teamStories.length) ? `<section class="r-section">
+    ${renderTalk(result)}${(result.teamStories && result.teamStories.length) ? `<section class="r-section">
       <div class="r-section-head">
         <span class="r-eyebrow mono">§ 03 · Team-by-team</span>
         <h2 class="r-h2">Who pressed, who missed</h2>
@@ -427,7 +428,7 @@ ${archiveBanner(DEPTH)}  <div class="rainbow thick"></div>
     </section>` : ''}
 
     <footer class="r-footer">
-      <p class="mono">Compiled ${new Date(result.researchedAt || season.now()).toUTCString()}. Research via Perplexity (English + native-language press). Synthesis and prose by Claude in a sober, tactical house style — analysis over hype.</p>
+      <p class="mono">Compiled ${new Date(result.researchedAt || season.now()).toUTCString()}. Research via Perplexity (English + native-language press). ${result.talk?.items?.length ? 'Written by Claude: the tactics first, then the talk, every story linked to its source.' : 'Synthesis and prose by Claude in a sober, tactical house style — analysis over hype.'}</p>
       ${siteLegalFooter(DEPTH)}
     </footer>
 
