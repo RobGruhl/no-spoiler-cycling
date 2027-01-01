@@ -38,3 +38,14 @@ from 15, Extreme from 20. "Mountain" is the calendar's own label, whatever the f
 - Remove `usual` and update both numbers when this edition's figures are published.
 
 `node scripts/test-home-profiles.js --missing` lists the upcoming races still drawn from a label.
+
+## Starting filters
+
+A first-time visitor to a live season starts on road races rated four stars and up (`STARTER` in
+`generate-page.js`), with a note and a button that shows every race.
+
+- `DEFAULTS` stays "no filter". The `nsc-filters` cookie stores only what differs from it, so changing
+  `DEFAULTS` would change what returning visitors saved.
+- The `nsc-consent` cookie tells visitors apart: none or `no-new` starts on `STARTER`; `yes` uses the
+  saved filters, or every race if none are saved; `no` (from before 2027) sees every race.
+- An archived season starts on every race.

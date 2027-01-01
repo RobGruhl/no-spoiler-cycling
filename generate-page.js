@@ -108,6 +108,10 @@ function computeStats(races) {
 
 function buildHtml(rows, stats, updatedLabel) {
   const racesJson = JSON.stringify(rows);
+  // First-time visitors to a live season start on a short list and can show every race in one tap.
+  // See "Starting filters" in docs/home-profiles.md. An archive or an empty season starts on everything.
+  const starts = !season.isArchive && rows.length > 0;
+  const showAll = `<button class="show-all" type="button" data-show-all>Show all ${rows.length} races</button>`;
   const stamp = season.today();
   const pastNav = pastSeasonsNav(0);
   // Empty-season state (right after a rollover, before the first race is added):
@@ -205,7 +209,12 @@ ${hasProfiles ? `.row{grid-template-columns:56px 56px 112px minmax(0,1fr) 124px 
 .pf-key{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0 0;font-size:12.5px;color:var(--ink-2)}.pf-key span{display:inline-flex;align-items:center;gap:8px}
 @media (min-width:1101px) and (max-width:1300px){.row{grid-template-columns:56px 56px 112px minmax(0,1fr) 110px 190px 34px 104px 62px}.row .c.terr{display:grid;justify-items:start;gap:3px;font-size:11.5px}.row .c.terr .pf{max-width:170px;height:auto}}
 @media (max-width:1100px){.row{grid-template-columns:50px 54px 110px minmax(0,1fr) 90px}.row .c{grid-row:1}.row .c.first{grid-column:1}.row .c:nth-child(4){grid-column:4}.row .c:nth-child(9){grid-column:5}.row .c.terr{display:flex;flex-wrap:wrap;gap:4px 12px;grid-column:4/6;grid-row:2;padding-top:7px}}
-@media (max-width:640px){.row{grid-template-columns:48px minmax(0,1fr) 70px}.row .c:nth-child(4){grid-column:2}.row .c:nth-child(9){grid-column:3}.row .c.terr{grid-column:2/4}.shapes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-32px;padding-right:32px}.shapes::-webkit-scrollbar{display:none}.shapes .chip{min-height:40px}.shapes .tb-label{position:sticky;left:0;background:var(--paper);min-width:0;padding:12px 8px 12px 0;margin-right:0}.pf-key{gap:6px 16px}}
+@media (max-width:640px){.row{grid-template-columns:48px minmax(0,1fr) 70px}.row .c:nth-child(4){grid-column:2}.row .c:nth-child(9){grid-column:3}.row .c.terr{grid-column:2/4}.shapes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-32px;padding-right:32px}.shapes::-webkit-scrollbar{display:none}.shapes .chip{min-height:40px}.shapes .tb-label{position:sticky;left:0;background:var(--paper);min-width:0;flex:none;z-index:1;padding:12px 8px 12px 0;margin-right:0}.pf-key{gap:6px 16px}}
+` : ''}${starts ? `.show-all{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;padding:8px 12px;min-height:34px;border:1px solid var(--signal);background:var(--paper);color:var(--signal);cursor:pointer;white-space:nowrap}
+.show-all:hover{background:var(--signal);color:#fff}.show-all:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.show-all[hidden],.start-note[hidden]{display:none}
+.start-note{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 0 2px;font-size:15px;color:var(--ink)}
+.showing{white-space:nowrap}.showing .show-all{margin-left:8px;vertical-align:middle;min-height:0;padding:6px 10px}
+@media (max-width:640px){.show-all{min-height:40px}.showing .show-all{padding:9px 12px}}
 ` : ''}</style>
 </head>
 <body>
@@ -272,7 +281,7 @@ ${archiveBanner(0)}  <div class="rainbow thick"></div>
         <button class="chip on" data-f="gender" data-v="all">All</button>
         <button class="chip" data-f="gender" data-v="m">Men's</button>
         <button class="chip" data-f="gender" data-v="w">Women's</button>
-        <span class="showing"><b id="shown">—</b> of <b id="total">—</b> races</span>
+        <span class="showing"><b id="shown">—</b> of <b id="total">—</b> races${starts ? ` <button class="show-all" id="show-all" type="button" data-show-all aria-label="Show all ${rows.length} races" hidden>Show all</button>` : ''}</span>
       </div>
       <div class="toolbar-row">
         <span class="tb-label">Format</span>
@@ -301,7 +310,9 @@ ${hasProfiles ? `      <div class="toolbar-row shapes" id="shapes" role="group" 
 ${KINDS.map(([k, label]) => `        <button class="chip" data-shape="${k}" aria-pressed="false">${kindIcon(k)}${label}</button>`).join('\n')}
       </div>
 ` : ''}    </section>
-${hasProfiles ? `
+${starts ? `
+    <p class="start-note" id="start-note" hidden><span>You're seeing road races rated four stars and up.</span>${showAll}</p>
+` : ''}${hasProfiles ? `
     <div class="pf-key" aria-label="How to read the profiles">${KEY_SAMPLES.map(([svg, label]) => `<span>${svg}${label}</span>`).join('')}<span>One height scale all season</span></div>
 ` : ''}
     <section class="cal" id="cal"></section>
@@ -368,7 +379,20 @@ ${hasProfiles ? `  window.PROFILES = ${JSON.stringify(DRAWINGS)};\n` : ''}  </sc
   <script>
   const DEFAULTS = {rating:0, disc:"all", gender:"all", format:"all", terrain:"all", prestige:"all"};
   const state = {...DEFAULTS};
-  let showOlder = ${season.isArchive ? 'true' : 'false'};
+${starts ? `  // DEFAULTS means "no filter" and saved choices are stored as differences from it, so never
+  // change it to set a starting view: a saved "All" would silently turn into that view.
+  const STARTER = {rating:4, disc:"road"};
+  let started = false;   // this visit opened on STARTER
+  function startFilters(){
+    // Every earlier visitor who answered the banner has yes or no here; "no-new" is a No from
+    // someone who was first shown STARTER, so they start on it again.
+    const c = getCookie('nsc-consent');
+    if (c && c!=='no-new') return;
+    Object.assign(state, STARTER); started = true;
+  }
+  const isFiltered = () => Object.entries(state).some(([k,v]) => Array.isArray(v) ? v.length : v!==DEFAULTS[k]);
+  const isStarter = () => Object.entries(state).every(([k,v]) => Array.isArray(v) ? !v.length : v===({...DEFAULTS, ...STARTER})[k]);
+` : ''}  let showOlder = ${season.isArchive ? 'true' : 'false'};
   const MONTHS = window.MONTHS;
 
   const TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -474,7 +498,9 @@ ${hasProfiles ? `  // Terrain picks are a list under their own key. The terrain 
 
     document.getElementById("shown").textContent = visibleArr.length;
     document.getElementById("total").textContent = window.RACES.length;
-
+${starts ? `    document.getElementById("show-all").hidden = !isFiltered();
+    document.getElementById("start-note").hidden = !(started && isStarter());
+` : ''}
     // Group visible races by month + compute totals (post-filter, all months)
     // so partial months can show "X of Y races".
     const grouped = {}, groupedAll = {};
@@ -511,9 +537,9 @@ ${hasProfiles ? `  // Terrain picks are a list under their own key. The terrain 
     });
 
     ${emptyBranch}if (!visibleArr.length && !olderArr.length){
-      html = \`<div style="padding:60px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase">No races match these filters.</div>\`;
+      html = \`<div style="padding:60px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase">No races match these filters.${starts ? `<br/><br/>${showAll}` : ''}</div>\`;
     } else if (!visibleArr.length){
-      html += \`<div style="padding:40px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase">No upcoming races match these filters.</div>\`;
+      html += \`<div style="padding:40px 0;text-align:center;font-family:var(--font-mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase">No upcoming races match these filters.${starts ? `<br/><br/>${showAll}` : ''}</div>\`;
     }
 
     host.innerHTML = html;
@@ -569,6 +595,14 @@ ${hasProfiles ? `  const shapeChips = [...document.querySelectorAll("#shapes .ch
     applyShapes(); saveFilters(); render();
   }));
 
+` : ''}${starts ? `  // One tap clears every filter, whichever copy of the button was pressed.
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-show-all]")) return;
+    Object.assign(state, DEFAULTS${hasProfiles ? ', {shapes:[]}' : ''});
+    applyChipsFromState();${hasProfiles ? ' applyShapes();' : ''} saveFilters(); render();
+    document.querySelector('.chip[data-f="rating"]').focus({preventScroll:true});   // the button is gone now
+  });
+
 ` : ''}  // ——— consent banner ———
   function initConsentBanner(){
     const banner = document.getElementById('consent-banner');
@@ -576,14 +610,14 @@ ${hasProfiles ? `  const shapeChips = [...document.querySelectorAll("#shapes .ch
     if (!getCookie('nsc-consent')) banner.hidden = false;
     banner.querySelectorAll('button[data-consent]').forEach(btn => {
       btn.addEventListener('click', () => {
-        setCookie('nsc-consent', btn.dataset.consent, 365);
+        setCookie('nsc-consent', ${starts ? `started && btn.dataset.consent==='no' ? 'no-new' : ` : ''}btn.dataset.consent, 365);
         banner.hidden = true;
         if (btn.dataset.consent === 'yes') saveFilters();
       });
     });
   }
 
-  loadFilters();
+${starts ? '  startFilters();\n' : ''}  loadFilters();
 ${hasProfiles ? '  carryTerrain();\n  applyShapes();\n' : ''}  applyChipsFromState();
   render();
   initConsentBanner();
