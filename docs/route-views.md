@@ -78,3 +78,18 @@ apart from the organiser's), `maxAltM`, `minAltM`, `kmOver4pct`, `kmOver8pct`, `
 4. Heights come from Terrain Tiles on AWS, leveled across tunnels and bridges.
 
 The Python that does this is not in the repository yet.
+
+## On the page
+
+The page carries one small inline script (`client()` in `lib/race-routes.js`) and calls no outside service.
+
+- **Turning the ribbon.** The built page holds the ribbon as SVG. The first drag, arrow key or button press
+  swaps in a canvas of the same size, drawn by `ribbonPaint()`. `ribbonModel()` picks one scale and one
+  picture size that fit every angle, so a turn never zooms or moves the page. Sideways drags turn it; up and
+  down still scrolls. On a slow device it turns at a lower resolution and sharpens when it stops.
+- **Play button.** `ridePace()` in `lib/ride-pace.js` estimates riding time from the slope and general speeds.
+  It never uses this race's timing or result, and the page labels it as an estimate. The place is worked out
+  from the time of day, so it is right again after the phone sleeps. Two typed "km left" numbers with at least
+  4 minutes of play between them set the pace.
+- **Quiet stretches.** `quietStretches()` reads the course alone: 10 km or more away from any climb, sprint,
+  steep ramp or fast descent, before the last quarter. Worded as a likelihood.

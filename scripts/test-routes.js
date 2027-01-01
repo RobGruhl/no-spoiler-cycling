@@ -60,6 +60,11 @@ for (const f of files) {
     const nums = [...svg.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(m => [+m[1], +m[2]]);
     for (const i of [0, n >> 1, n - 1]) { const [x, y] = at(i); no(nums.some(q => near(q[0], x, .25) && near(q[1], y, .25)), `${v} ${W}: the marker misses the line at ${r.km[i]} km`); }
   }
+  // the canvas that turns: at any angle the marker sits where the same affine map puts it, inside the picture
+  const ctx = new Proxy({}, { get: (t, k) => t[k] ?? (() => {}), set: (t, k, v) => ((t[k] = v), true) });
+  for (const W of [360, 820]) { const m = RV.ribbonModel(r, W); for (const az of [0, 77, 190, 301]) for (const i of [0, n >> 1, n - 1]) {
+    const p = RV.ribbonMap(m, az), q = RV.ribbonPaint(ctx, m, az, { k: r.km[i], fade: true }), x = p[0] + p[1] * r.ll[i][0] + p[2] * r.ll[i][1], y = p[4] + p[5] * r.ll[i][0] + p[6] * r.ll[i][1] + p[7] * r.z[i];
+    no(near(q[0], x, .6) && near(q[1], y, .6), `turned to ${az} degrees, the marker misses the ribbon at ${r.km[i]} km`); no(q[0] >= 0 && q[0] <= W && q[1] >= 50 && q[1] <= m.H, `turned to ${az} degrees, the ribbon leaves the picture`); } }
 }
 if (bad.length) { console.error(`✗ routes: ${bad.length} problem(s)\n  ${bad.join('\n  ')}`); process.exit(1); }
 console.log(`✓ routes: ${files.length} files, every view drawn at both sizes`);
