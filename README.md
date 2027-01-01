@@ -58,7 +58,7 @@ The site holds one **live** season and any number of **archived** ones. `lib/sea
 
 Course maps: `data/routes/*.json`, drawn into race and stage pages by `lib/race-routes.js`. Format, sources and licence: `docs/route-views.md`.
 
-Home page profiles and terrain filter: `lib/race-terrain.js`, with climbing totals in `data/climbing.json`. Rules: `docs/home-profiles.md`.
+Home page terrain tiles and filter: `lib/race-terrain.js`, with climbing totals in `data/climbing.json`. Rules: `docs/home-terrain.md`.
 
 Shared by every season: `data/broadcasters.json`, `data/broadcast-rights.json` (keyed by race family + year), `lib/`, and the hand-maintained root pages (`about.html`, `privacy.html`, `site-info.html`).
 
@@ -91,7 +91,7 @@ NSC_SEASON=2026 npm run build:archive
 npm test && npm run test:smoke && npm run test:results
 npm run test:site-links           # every internal link and #anchor, live season + all archives
 npm run test:routes               # course files and the drawings made from them
-npm run test:home-profiles        # small profiles and climbing totals on the home page
+npm run test:home-terrain        # terrain tiles and climbing totals on the home page
 npm run test:archives             # smoke + spoiler-gate keys + footage gate for every archive
 ```
 

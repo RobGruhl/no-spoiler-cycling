@@ -31,10 +31,10 @@
     "test:results-strict": "node scripts/test-results-completeness.js --strict",
     "test:results-verbose": "node scripts/test-results-completeness.js --verbose",
     "test:routes": "node scripts/test-routes.js",
-    "test:home-profiles": "node scripts/test-home-profiles.js",
+    "test:home-terrain": "node scripts/test-home-terrain.js",
     "test:site-links": "node scripts/test-site-links.js",
     "test:archives": "node scripts/test-archives.js",
-    "test:ci": "npm run test:quick && npm run test:rights && npm run test:buzz && npm run test:prerace-core && npm run test:routes && npm run test:home-profiles && npm run build:all && npm run test:smoke && npm run test:results && npm run test:site-links && npm run test:archives"
+    "test:ci": "npm run test:quick && npm run test:rights && npm run test:buzz && npm run test:prerace-core && npm run test:routes && npm run test:home-terrain && npm run build:all && npm run test:smoke && npm run test:results && npm run test:site-links && npm run test:archives"
   },
   "engines": {
     "node": ">=20"
