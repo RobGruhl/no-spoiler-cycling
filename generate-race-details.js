@@ -9,8 +9,9 @@
  *
  * Per-stage sub-pages (<slug>-stage-N.html) use a compact stage sheet.
  *
- * Placeholder markers: route/profile SVGs and the past-winners block are
- * wireframes — clearly marked PLACEHOLDER in the UI — until real data exists.
+ * Route views: lib/race-routes.js draws data/routes/*.json (docs/route-views.md). Seasons
+ * before 2027 keep the old schematic below. The past-winners
+ * block is a wireframe — clearly marked PLACEHOLDER in the UI — until real data exists.
  */
 
 import fs from 'fs';
@@ -21,6 +22,7 @@ import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { isFootageApproved, watchNotesToRender } from './lib/footage-review.js';
 import { parseRiderName } from './lib/display-utils.js';
 import { BUZZ_KINDS } from './lib/race-buzz.js';
+import { hasRoutes, renderRouteSection, ROUTE_CSS } from './lib/race-routes.js';
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -716,7 +718,7 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
   .wrow{grid-template-columns:1fr;gap:10px;padding:14px 10px}
   .wrow .w-cta{text-align:left}
 }
-</style>
+${body.includes('class="rv"') ? ROUTE_CSS : ''}</style>
 </head>
 <body>
 ${archiveBanner(1)}  <div class="rainbow thick"></div>
@@ -795,7 +797,16 @@ function renderOneDay(race) {
   const sectorsCount = keySectors.length;
   const climbsCount = keyClimbs.length;
 
-  const routeSvg = renderRouteSchematic(race, keySectors, keyClimbs);
+  const routeSection = isCancelled(race) ? '' : hasRoutes
+    ? renderRouteSection({ raceId: race.id, title: race.name, terrain: race.terrain, eyebrow: '§ 02 — Route' })
+    : `<section class="section">
+      <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
+      <h2>${htmlEscape(race.name)}</h2>
+      <div class="route">
+        ${renderRouteSchematic(race, keySectors, keyClimbs)}
+        <div class="cap">Schematic built from sector/climb count — not geographically accurate. Real map coming later.</div>
+      </div>
+    </section>`;
 
   const narrativesHtml = (rd.narratives || []).length
     ? `<ul class="narratives">${rd.narratives.map(n => `<li>${htmlEscape(n)}</li>`).join('')}</ul>`
@@ -905,14 +916,7 @@ function renderOneDay(race) {
 
     ${renderCourseSection(race)}
 
-    ${isCancelled(race) ? '' : `<section class="section">
-      <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
-      <h2>${htmlEscape(race.name)}</h2>
-      <div class="route">
-        ${routeSvg}
-        <div class="cap">Schematic built from sector/climb count — not geographically accurate. Real map coming later.</div>
-      </div>
-    </section>`}
+    ${routeSection}
 
     ${sectorsSection}
     ${climbsSection}
@@ -1157,6 +1161,11 @@ function renderStage(race, stage) {
       </div>
     </section>` : '';
 
+  const routeSection = isCancelled(race) ? '' : renderRouteSection({
+    raceId: race.id, stageNumber: stage.stageNumber, title: `${race.name}, stage ${stage.stageNumber}`,
+    stageType: stage.stageType, terrain: stage.terrain, eyebrow: '§ 01b — Route',
+  });
+
   const sectorsSection = keySectors.length ? `
     <section class="section">
       <div class="eyebrow">§ 02b — Key Sectors</div>
@@ -1204,7 +1213,9 @@ function renderStage(race, stage) {
       <p class="prose">${htmlEscape(sd.courseSummary)}</p>
     </section>` : ''}
 
-    ${climbsSection}
+    ${routeSection ? `${routeSection}
+
+    ` : ''}${climbsSection}
     ${sectorsSection}
 
     ${Array.isArray(sd.narratives) && sd.narratives.length ? `
@@ -1354,7 +1365,7 @@ function renderFavourites(race, opts = {}) {
 }
 
 // ============================================
-// ROUTE SCHEMATIC (placeholder SVG)
+// ROUTE SCHEMATIC (placeholder SVG, seasons before 2027 only)
 // ============================================
 
 function renderRouteSchematic(race, keySectors, keyClimbs) {

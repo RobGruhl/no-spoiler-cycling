@@ -235,6 +235,10 @@ for (const f of SEASON_FILES) {
 }
 act(`move data/results/ → ${rel(path.join(archiveDir, 'results'))}/`);
 if (!DRY) fs.renameSync(path.join(dataDir, 'results'), path.join(archiveDir, 'results'));
+if (fs.existsSync(path.join(dataDir, 'routes'))) { // course files (docs/route-views.md)
+  act(`move data/routes/ → ${rel(path.join(archiveDir, 'routes'))}/`);
+  if (!DRY) fs.renameSync(path.join(dataDir, 'routes'), path.join(archiveDir, 'routes'));
+}
 
 // ---- 2. clear the generated output from the root ---------------------------------
 say('');

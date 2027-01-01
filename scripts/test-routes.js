@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/**
+ * Route files and the drawings made from them (data/routes/*.json, docs/route-views.md).
+ *
+ *   node scripts/test-routes.js
+ *
+ * Checks that each file belongs to a race or stage of this season, covers the distance the
+ * calendar publishes, and draws without gaps in the numbers, and that the "km left" marker
+ * lands on the drawn start and finish in every view (the data-p formula in lib/route-views.js).
+ */
+import fs from 'fs';
+import season from '../lib/season.js';
+import * as RV from '../lib/route-views.js';
+import { hasRoutes, renderRouteSection, defaultView } from '../lib/race-routes.js';
+
+if (!hasRoutes || !fs.existsSync(season.dataPath('routes'))) { console.log(`✓ routes: season ${season.year} has none`); process.exit(0); }
+const data = JSON.parse(fs.readFileSync(season.dataPath('race-data.json'), 'utf8'));
+const races = new Map(data.races.map(r => [r.id, r]));
+const bad = [], dir = season.dataPath('routes');
+const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+
+for (const f of files) {
+  const r = JSON.parse(fs.readFileSync(season.dataPath('routes', f), 'utf8'));
+  const no = (ok, why) => { if (!ok) bad.push(`${f}: ${why}`); };
+  no(f === `${r.id}.json`, `id is ${r.id}`);
+  for (const id of [r.id, ...(r.sameCourse || [])]) {
+    const m = id.match(/^(.*?)(?:-stage-(\d+))?$/), race = races.get(m[1]), stage = m[2] && race?.stages?.find(s => s.stageNumber === +m[2]);
+    no(race && (!m[2] || stage), `${id} is not a race or stage of ${season.year}`);
+    const d = parseFloat((m[2] ? stage : race)?.distance);
+    no(near(d, r.publishedKm, .05), `${id} is ${d} km in the calendar, ${r.publishedKm} km here`);
+    const html = renderRouteSection({ raceId: m[1], stageNumber: m[2] ? +m[2] : null, title: id, terrain: race?.terrain, eyebrow: '' });
+    no(!/NaN|undefined|Infinity/.test(html.replace(/<script>[\s\S]*<\/script>/, '')), `${id} renders a broken number`);
+    no(html.includes(`value="${defaultView(r, { terrain: race?.terrain })}" checked`), `${id} opens on no view`);
+  }
+  no(['full', 'approx', 'order'].includes(r.level) && r.note, 'level or note missing');
+  if (r.level === 'order') {
+    no(r.places[0].km === 0 && near(r.places.at(-1).km, r.publishedKm, .05), 'places do not run from start to finish');
+    no(r.places.every((p, i) => !i || p.km > r.places[i - 1].km), 'places out of order');
+    continue;
+  }
+  const n = r.km.length, last = r.lapKm || r.publishedKm;
+  no(n > 50 && r.ll.length === n && r.z.length === n, 'km, ll and z differ in length');
+  no(r.km[0] === 0 && near(r.km[n - 1], last, .02), `line ends at ${r.km[n - 1]} km, not ${last}`);
+  no(r.km.every((k, i) => !i || k >= r.km[i - 1]), 'km runs backwards');
+  no(near(r.builtKm, r.publishedKm, r.publishedKm * (r.lapKm ? .01 : r.level === 'full' ? .006 : .02)), `rebuilt ${r.builtKm} km against ${r.publishedKm}`);
+  if (r.lapKm) no(near(r.lapKm * r.laps, r.publishedKm, .05), 'laps do not add up');
+  no(r.marks.every(m => m.km >= 0 && m.km <= last + .01), 'a climb or sprint lies outside the course');
+  for (const v of ['map', 'side', 'ribbon']) for (const W of [360, 820]) {
+    const svg = RV[v](r, { W }), p = svg.match(/data-p="([^"]+)"/)[1].split(',').map(Number);
+    const at = i => [p[0] + p[1] * r.ll[i][0] + p[2] * r.ll[i][1] + p[3] * r.km[i], p[4] + p[5] * r.ll[i][0] + p[6] * r.ll[i][1] + p[7] * r.z[i]];
+    const nums = [...svg.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(m => [+m[1], +m[2]]);
+    for (const i of [0, n >> 1, n - 1]) { const [x, y] = at(i); no(nums.some(q => near(q[0], x, .25) && near(q[1], y, .25)), `${v} ${W}: the marker misses the line at ${r.km[i]} km`); }
+  }
+}
+if (bad.length) { console.error(`✗ routes: ${bad.length} problem(s)\n  ${bad.join('\n  ')}`); process.exit(1); }
+console.log(`✓ routes: ${files.length} files, every view drawn at both sizes`);

@@ -32,6 +32,20 @@ material is involved, it is used with factual-use intent. Rider photographs
 previously sourced from ProCyclingStats have been removed pending licensing and
 are replaced with generated initials placeholders.
 
+## Course data and maps
+
+The files in `data/routes/` contain road, water and place data from Overture Maps
+Foundation, derived from OpenStreetMap, © OpenStreetMap contributors. They are a derivative
+database and are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
+not under this project's MIT license (see `data/routes/LICENSE.md`).
+
+Heights come from Terrain Tiles on AWS (Mapzen/Tilezen terrarium tiles), which combine
+public surveys including Geoscience Australia, EU-DEM (produced using Copernicus data and
+information funded by the European Union), SRTM and others.
+
+Organisers' route files, road books and maps were used to check which roads a race takes.
+None of those files is copied here.
+
 ## Runtime dependencies
 
 The build tooling uses the following npm package:
