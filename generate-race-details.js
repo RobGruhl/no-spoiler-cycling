@@ -22,7 +22,7 @@ import { archiveBanner, siteLegalFooter } from './lib/site-chrome.js';
 import { isFootageApproved, watchNotesToRender } from './lib/footage-review.js';
 import { parseRiderName } from './lib/display-utils.js';
 import { BUZZ_KINDS } from './lib/race-buzz.js';
-import { hasRoutes, renderRouteSection, stageProfile, ROUTE_CSS, STAGE_PROFILE_CSS } from './lib/race-routes.js';
+import { hasRoutes, renderRouteSection, stageProfile, ROUTE_CSS, TABLE_CSS, STAGE_PROFILE_CSS } from './lib/race-routes.js';
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -718,7 +718,7 @@ function pageScaffold({ title, docCode, navOn, crumbs, body, footerSection }) {
   .wrow{grid-template-columns:1fr;gap:10px;padding:14px 10px}
   .wrow .w-cta{text-align:left}
 }
-${body.includes('class="rv"') ? ROUTE_CSS : ''}${body.includes('class="stages prof"') ? STAGE_PROFILE_CSS : ''}</style>
+${body.includes('class="rv"') ? ROUTE_CSS : ''}${body.includes('class="rv-table"') ? TABLE_CSS : ''}${body.includes('class="stages prof"') ? STAGE_PROFILE_CSS : ''}</style>
 </head>
 <body>
 ${archiveBanner(1)}  <div class="rainbow thick"></div>

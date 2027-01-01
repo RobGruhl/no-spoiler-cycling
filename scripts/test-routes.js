@@ -73,5 +73,11 @@ for (const f of files) {
     const p = RV.ribbonMap(m, az), q = RV.ribbonPaint(ctx, m, az, { k: r.km[i], fade: true }), x = p[0] + p[1] * r.ll[i][0] + p[2] * r.ll[i][1], y = p[4] + p[5] * r.ll[i][0] + p[6] * r.ll[i][1] + p[7] * r.z[i];
     no(near(q[0], x, .6) && near(q[1], y, .6), `turned to ${az} degrees, the marker misses the ribbon at ${r.km[i]} km`); no(q[0] >= 0 && q[0] <= W && q[1] >= 50 && q[1] <= m.H, `turned to ${az} degrees, the ribbon leaves the picture`); } }
 }
+const tables = JSON.parse(fs.readFileSync(season.dataPath('local-tables.json'), 'utf8')).tables;
+for (const [id, t] of Object.entries(tables)) {
+  const m = id.match(/^(.*?)(?:-stage-(\d+))?$/), race = races.get(m[1]);
+  if (!race || (m[2] && !race.stages?.some(s => s.stageNumber === +m[2]))) bad.push(`local table: ${id} is not a race or stage of ${season.year}`);
+  if (!t.text || t.text.length > 140 || !t.link || !/^https:\/\/en\.wikipedia\.org\/wiki\/[^?#\s]+$/.test(t.url)) bad.push(`local table: ${id} needs a short text and a source`);
+}
 if (bad.length) { console.error(`✗ routes: ${bad.length} problem(s)\n  ${bad.join('\n  ')}`); process.exit(1); }
 console.log(`✓ routes: ${files.length} files, every view drawn at both sizes`);
