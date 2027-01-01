@@ -213,8 +213,8 @@
   .wrow .w-cta{text-align:left}
 }
 
-.rv{position:relative;margin-top:14px;--halo:var(--paper);--land:#ebe6db;--sea:#c3d3d6;--road:#cfc7b6;--hill:#b8ae9b;--edge:#14110f;--ink2:var(--ink-3);--red:var(--signal);--done:#a89f90}
-[data-theme="dark"] .rv{--land:#1c1916;--sea:#1d343b;--road:#3f3931;--hill:#4a433a;--edge:#f2ede2;--red:#ff5a68;--done:#6d655a}
+.rv{position:relative;margin-top:14px;--halo:var(--paper);--land:#ebe6db;--sea:#c3d3d6;--road:#cfc7b6;--hill:#b8ae9b;--edge:#14110f;--ink2:var(--ink-3);--red:var(--signal);--done:#a89f90;--quiet:#4f8a8b}
+[data-theme="dark"] .rv{--land:#1c1916;--sea:#1d343b;--road:#3f3931;--hill:#4a433a;--edge:#f2ede2;--red:#ff5a68;--done:#6d655a;--quiet:#5fa3a4}
 .rv-sum{margin:0 0 12px;font-size:15px;color:var(--ink-2)}.rv-sum b{color:var(--ink)}
 .rv-pick{position:absolute;opacity:0;pointer-events:none}
 .rv-tabs{display:inline-flex;border:1px solid var(--rule);margin-bottom:12px}
@@ -242,6 +242,12 @@
 .rv-unit{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .rv-range{width:100%;height:44px;margin:6px 0 0;accent-color:var(--signal);touch-action:pan-y}
 .rv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);text-align:center}
+.rv-quiet{position:relative;height:6px;margin:-8px 9px 8px;background:var(--rule-soft)}.rv-quiet i{position:absolute;top:0;bottom:0;background:var(--quiet);opacity:.75}
+.rv-play{display:flex;align-items:center;gap:16px;margin-top:12px}.rv .rv-go{min-width:112px;background:var(--ink);color:var(--paper);border-color:var(--ink)}.rv .rv-go:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+.rv-play label{font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}.rv-rate{height:44px;margin-left:6px;padding:0 8px;border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);font:600 16px/1 var(--font-sans)}
+.rv-live{margin:14px 0 0;border-top:1px solid var(--rule)}.rv-live div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft);font-size:15px;line-height:1.35}
+.rv-live dt{font-size:13px;color:var(--ink-3);padding-top:1px}.rv-live dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.rv-est{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--ink-3)}.rv-est b{color:var(--ink-2)}
 .rv-pts{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
 .rv-pts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--rule-soft);font-size:14px}
 .rv-pts b{font-weight:600}.rv-pts .climb b::before{content:"▲ ";color:var(--signal);font-size:11px}.rv-pts .sprint b::before{content:"○ ";color:var(--ink-3)}
@@ -324,7 +330,7 @@
     <section class="section rv-section">
       <div class="eyebrow">§ 02 — Route</div>
       <h2>The route</h2>
-      <div class="rv" data-total="176" data-lap="13.538" data-laps="13" data-pts="0 119 71 49 17 88 93 40 41 39 39 64 56 95 24 102 91 46 90 29 119 6 114 13 106 7 112 31 88 79 41 119 119 0 69 51 77 42 119 119 26 94 23 96 55 64 40 53 27 56 63 81 38 19 83 102 35 74 45 17 43 59 18 78 24 43 31 45 119 120 87 32 80 39 119 93 27 75 44 56 63 58 62 119 119 10 109 5 115 101 18 119 16 97 126 119 50 70 119 44 75 19 52 48 77 43 119 44 75 37 83 88 31 119 93 26 53 60 42 84 35 84 58 62 119 31 88 79 40 120 116 122 72 48 16 103 21 60 38 86 34 91 28 119 71 48 104 135 27 92 53 67 83 36 119 119 103 38 98 21 48 50 43 77 119 48 71 52 68 68 51 119 55 64 120 119 119 23 97 119 119 119 120 119 11 51 57 120 119 34 85 57 62 120 119 58|11584412 -7 -5 -48 -16 -60 -97 -42 -41 -35 -28 -48 -37 -62 -18 -81 -83 -44 -91 -30 -126 -6 -120 -14 -107 -8 -104 -28 -70 -52 -22 -65 -67 0 -48 -42 -71 -42 -122 -119 -25 -76 -18 -63 -30 -28 -11 6 16 47 60 76 28 12 32 -24 -24 -56 -9 -1 14 53 17 81 26 44 26 31 78 78 58 19 44 10 23 18 10 30 29 39 50 50 61 119 119 10 113 4 122 108 19 125 17 -15 -56 -51 -20 -12 -7 -6 -23 -6 -31 -41 -67 -44 -124 -45 -60 -21 -27 -29 -26 -117 -91 -27 -56 -60 -35 -52 -22 -83 -57 28 55 15 89 82 42 126 124 122 70 39 12 54 16 54 39 86 32 79 20 85 44 27 55 54 15 75 44 44 62 33 120 119 99 19 102 22 50 46 32 42 63 27 48 44 65 70 54 127 57 28 45 41 45 9 -97 -118 -120 -118 -119 -119 -10 -54 -56 -117 -117 -33 -78 -59 1 -7 -10 -5|-3195712 -108 -64 -14 -9 -60 -10 9 11 -9 21 40 40 68 16 61 43 17 27 7 14 0 -9 -2 -30 -2 -48 -15 -54 -56 -31 -94 -92 0 -47 -28 -35 -13 -31 -37 -10 -55 -15 -68 -43 -53 -35 -47 -20 -32 -26 -34 -24 -14 -70 -89 -24 -47 -40 -15 -37 -29 -6 -14 2 11 17 31 85 86 62 24 62 35 106 83 23 63 31 38 39 30 21 39 37 3 25 1 3 -2 4 15 0 -87 -104 -99 -41 -63 -108 -39 -66 -16 -39 -26 -40 -10 -22 -10 -45 -28 -71 -76 -17 -43 -32 -7 -2 17 24 62 26 -28 -19 -51 -97 -26 26 14 5 15 10 37 26 27 11 81 14 28 11 25 14 49 18 80 53 37 82 113 21 54 30 47 54 15 36 38 38 -27 -15 -3 8 23 28 60 93 38 49 29 25 16 5 2 3 53 101 102 101 19 31 38 38 38 39 39 3 4 -20 -42 -43 -12 -21 -9 -53 -108 -108 -53|716 4 -22 -4 1 18 24 6 3 -1 -6 -16 -17 -32 -6 -4 -2 -6 2 4 22 2 44 5 -25 -8 -124 -28 -32 3 -2 -36 -53 0 -27 -7 7 4 -11 -31 -12 -53 -13 -39 -7 7 10 15 6 7 -2 -22 -13 -6 -10 24 11 35 24 7 8 -13 -7 -29 -7 -7 -3 -7 -30 7 37 3 -6 -1 62 50 7 14 9 12 24 35 45 59 38 2 -3 -1 0 20 2 -20 -6 -40 0 46 11 -2 -27 -10 -17 -3 -7 -2 -6 -4 -3 -5 -33 -23 -54 -62 -25 -94 -48 -9 1 21 19 11 -9 -29 1 9 -42 -21 -31 -14 -10 -11 1 9 -4 -7 -3 -1 2 9 8 18 4 1 -2 -11 -20 -17 -19 28 8 21 3 2 16 9 13 -60 -58 -10 -6 2 13 13 2 -19 -10 9 7 -4 -9 -11 -8 -19 -6 18 123 261 87 -17 -118 -46 18 25 128 -36 -9 -43 -35 10 110 29 84 54 30 12 32 -13" data-file="../data/routes/australian-road-nationals-men-2027.json" data-lib="../lib/route-views.js" data-az="330">
+      <div class="rv" data-total="176" data-flat="45" data-lap="13.538" data-laps="13" data-pts="0 119 71 49 17 88 93 40 41 39 39 64 56 95 24 102 91 46 90 29 119 6 114 13 106 7 112 31 88 79 41 119 119 0 69 51 77 42 119 119 26 94 23 96 55 64 40 53 27 56 63 81 38 19 83 102 35 74 45 17 43 59 18 78 24 43 31 45 119 120 87 32 80 39 119 93 27 75 44 56 63 58 62 119 119 10 109 5 115 101 18 119 16 97 126 119 50 70 119 44 75 19 52 48 77 43 119 44 75 37 83 88 31 119 93 26 53 60 42 84 35 84 58 62 119 31 88 79 40 120 116 122 72 48 16 103 21 60 38 86 34 91 28 119 71 48 104 135 27 92 53 67 83 36 119 119 103 38 98 21 48 50 43 77 119 48 71 52 68 68 51 119 55 64 120 119 119 23 97 119 119 119 120 119 11 51 57 120 119 34 85 57 62 120 119 58|11584412 -7 -5 -48 -16 -60 -97 -42 -41 -35 -28 -48 -37 -62 -18 -81 -83 -44 -91 -30 -126 -6 -120 -14 -107 -8 -104 -28 -70 -52 -22 -65 -67 0 -48 -42 -71 -42 -122 -119 -25 -76 -18 -63 -30 -28 -11 6 16 47 60 76 28 12 32 -24 -24 -56 -9 -1 14 53 17 81 26 44 26 31 78 78 58 19 44 10 23 18 10 30 29 39 50 50 61 119 119 10 113 4 122 108 19 125 17 -15 -56 -51 -20 -12 -7 -6 -23 -6 -31 -41 -67 -44 -124 -45 -60 -21 -27 -29 -26 -117 -91 -27 -56 -60 -35 -52 -22 -83 -57 28 55 15 89 82 42 126 124 122 70 39 12 54 16 54 39 86 32 79 20 85 44 27 55 54 15 75 44 44 62 33 120 119 99 19 102 22 50 46 32 42 63 27 48 44 65 70 54 127 57 28 45 41 45 9 -97 -118 -120 -118 -119 -119 -10 -54 -56 -117 -117 -33 -78 -59 1 -7 -10 -5|-3195712 -108 -64 -14 -9 -60 -10 9 11 -9 21 40 40 68 16 61 43 17 27 7 14 0 -9 -2 -30 -2 -48 -15 -54 -56 -31 -94 -92 0 -47 -28 -35 -13 -31 -37 -10 -55 -15 -68 -43 -53 -35 -47 -20 -32 -26 -34 -24 -14 -70 -89 -24 -47 -40 -15 -37 -29 -6 -14 2 11 17 31 85 86 62 24 62 35 106 83 23 63 31 38 39 30 21 39 37 3 25 1 3 -2 4 15 0 -87 -104 -99 -41 -63 -108 -39 -66 -16 -39 -26 -40 -10 -22 -10 -45 -28 -71 -76 -17 -43 -32 -7 -2 17 24 62 26 -28 -19 -51 -97 -26 26 14 5 15 10 37 26 27 11 81 14 28 11 25 14 49 18 80 53 37 82 113 21 54 30 47 54 15 36 38 38 -27 -15 -3 8 23 28 60 93 38 49 29 25 16 5 2 3 53 101 102 101 19 31 38 38 38 39 39 3 4 -20 -42 -43 -12 -21 -9 -53 -108 -108 -53|716 4 -22 -4 1 18 24 6 3 -1 -6 -16 -17 -32 -6 -4 -2 -6 2 4 22 2 44 5 -25 -8 -124 -28 -32 3 -2 -36 -53 0 -27 -7 7 4 -11 -31 -12 -53 -13 -39 -7 7 10 15 6 7 -2 -22 -13 -6 -10 24 11 35 24 7 8 -13 -7 -29 -7 -7 -3 -7 -30 7 37 3 -6 -1 62 50 7 14 9 12 24 35 45 59 38 2 -3 -1 0 20 2 -20 -6 -40 0 46 11 -2 -27 -10 -17 -3 -7 -2 -6 -4 -3 -5 -33 -23 -54 -62 -25 -94 -48 -9 1 21 19 11 -9 -29 1 9 -42 -21 -31 -14 -10 -11 1 9 -4 -7 -3 -1 2 9 8 18 4 1 -2 -11 -20 -17 -19 28 8 21 3 2 16 9 13 -60 -58 -10 -6 2 13 13 2 -19 -10 9 7 -4 -9 -11 -8 -19 -6 18 123 261 87 -17 -118 -46 18 25 128 -36 -9 -43 -35 10 110 29 84 54 30 12 32 -13" data-file="../data/routes/australian-road-nationals-men-2027.json" data-lib="../lib/route-views.js" data-az="330">
         <p class="rv-sum"><b>2,509 m of climbing</b> over 13 laps, between 0 and 75 m above sea level.</p>
         <input class="rv-pick" type="radio" name="rv" id="rv-map" value="map" checked/><input class="rv-pick" type="radio" name="rv" id="rv-side" value="side"/><input class="rv-pick" type="radio" name="rv" id="rv-ribbon" value="ribbon"/>
         <div class="rv-tabs"><label for="rv-map">Map</label><label for="rv-side">Side view</label><label for="rv-ribbon">Ribbon</label></div>
@@ -338,14 +344,27 @@
             <div class="rv-slider" hidden>
               <div class="rv-now"><input class="rv-num" type="number" inputmode="decimal" min="0" max="176" step="0.1" value="176.0" aria-label="Kilometers left"/><span class="rv-unit">km left</span></div>
               <input class="rv-range" type="range" min="0" max="176" step="0.1" value="0" aria-label="Kilometers left, from the start to the finish"/>
+              
               <div class="rv-row mono"><button type="button" data-step="-1" aria-label="Back 1 kilometer">−1</button><output class="rv-say"></output><button type="button" data-step="1" aria-label="On 1 kilometer">+1</button></div>
+              <div class="rv-play"><button type="button" class="rv-go" aria-pressed="false">▶ Play</button><label>Speed <select class="rv-rate"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="30">30× preview</option></select></label></div>
+              <dl class="rv-live"><div><dt>Next up</dt><dd class="rv-next"></dd></div><div><dt>Time to go</dt><dd class="rv-time"></dd></div></dl>
+              <p class="rv-est"><b>Estimated</b> from the slope and typical riding speeds, not live timing. Type the km left from your broadcast and it corrects itself. <span class="rv-adj"></span></p>
             </div>
-            <ol class="rv-pts"><li data-at="5.77" class="climb"><b>Lovekin Drive</b><span class="rv-kind">cat 4</span><span class="rv-at mono">7.8 km from lap end</span></li><li data-at="13.04" class="climb"><b>Malcolm Street</b><span class="rv-kind">cat 4</span><span class="rv-at mono">0.5 km from lap end</span></li></ol>
+            <ol class="rv-pts"><li data-at="5.77" data-from="4.07" class="climb"><b>Lovekin Drive</b><span class="rv-kind">cat 4</span><span class="rv-at mono">7.8 km from lap end</span></li><li data-at="13.04" data-from="11.64" class="climb"><b>Malcolm Street</b><span class="rv-kind">cat 4</span><span class="rv-at mono">0.5 km from lap end</span></li></ol>
           </div>
         </div>
         <p class="rv-note">Built from the organiser’s turn list on open road data. Heights and slope colors use one scale all season, so a flat day looks flat next to a mountain stage. Roads and water: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Overture Maps Foundation. Heights: Terrain Tiles on AWS, drawn from Geoscience Australia, EU-DEM, SRTM and other public surveys.</p>
       </div>
-      <script>(function client() {
+      <script>(()=>{function ridePace(km, z, flat) {
+  const n = km.length, last = km[n - 1], hours = [0];
+  const height = k => { let a = 0, b = n - 1; while (b - a > 1) { const m = (a + b) >> 1; km[m] <= k ? a = m : b = m; } return z[a] + (z[b] - z[a]) * Math.min(1, Math.max(0, (k - km[a]) / (km[b] - km[a] || 1))); };
+  for (let i = 1; i < n; i++) {
+    const a = Math.max(0, km[i - 1] - .2), b = Math.min(last, km[i] + .2), g = (height(b) - height(a)) / (b - a || 1) / 10;
+    const v = g > 0 ? flat / (1 + .17 * g) : flat * Math.min(1.55, 1 - .09 * g);
+    hours.push(hours[i - 1] + (km[i] - km[i - 1]) / v);
+  }
+  return hours;
+};(function client() {
   const root = document.querySelector('.rv'), $ = (q, el = root) => el.querySelector(q), all = (q, el = root) => [...el.querySelectorAll(q)];
   const total = +root.dataset.total, lap = +root.dataset.lap || 0, laps = +root.dataset.laps || 0;
   const num = $('.rv-num'), range = $('.rv-range'), say = $('.rv-say'), NS = 'http://www.w3.org/2000/svg';
@@ -358,6 +377,16 @@
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const X = (p, v) => p[0] + p[1] * v[1] + p[2] * v[2] + p[3] * v[0], Y = (p, v, z = v[3]) => p[4] + p[5] * v[1] + p[6] * v[2] + p[7] * z;
   let ridden = 0;
+
+  // The play clock. `pos` is the exact place, `clock` the race hours played so far; both come from the time of
+  // day, so a locked phone or a sleeping tab lands in the right place when it wakes.
+  const HOUR = 3.6e6, flat = +root.dataset.flat, T = D && ridePace(D[0], D[3], flat), lapLen = lap ? total / laps : total;
+  const lerp = (xs, ys, v) => { let a = 0, b = xs.length - 1; while (b - a > 1) { const m = (a + b) >> 1; xs[m] <= v ? a = m : b = m; } return ys[a] + (ys[b] - ys[a]) * Math.min(1, Math.max(0, (v - xs[a]) / (xs[b] - xs[a] || 1))); };
+  const toHours = k => { if (!T) return k / (flat * .9); const n = Math.min((laps || 1) - 1, Math.floor(k / lapLen + 1e-9)); return n * T[T.length - 1] + lerp(D[0], T, (k - n * lapLen) * end / lapLen); };
+  const toKm = h => { if (!T) return Math.min(total, h * flat * .9); const one = T[T.length - 1], n = Math.min((laps || 1) - 1, Math.floor(h / one + 1e-9)); return Math.min(total, n * lapLen + lerp(T, D[0], h - n * one) * lapLen / end); };
+  let pos = 0, playing = false, rate = 1, pace = 1, clock = 0, typed = null, last = 0, timer = 0, held = false, saved = 0;
+  const btn = $('.rv-go'), pick = $('.rv-rate');
+  const keep = () => { saved = Date.now(); try { history.replaceState({ ...history.state, ride: { pos, playing, rate, pace, clock, typed, last } }, ''); } catch { /* private modes may refuse; the page still works */ } };
 
   function mark(svg) {
     let g = $('.rv-dot', svg); if (!g) { g = el('g', { class: 'rv-dot' }); svg.append(g); } g.replaceChildren();
@@ -380,7 +409,7 @@
   function here() { if (!lap) return ridden * end / total; const n = Math.min(laps - 1, Math.floor(ridden / (total / laps) + 1e-9)); return (ridden - n * total / laps) * end / (total / laps); }
 
   function show(from) {
-    const left = total - ridden; if (from !== num) num.value = left.toFixed(1); if (from !== range) range.value = ridden;
+    const left = total - ridden; if (from !== num && !(from === 'tick' && document.activeElement === num)) num.value = left.toFixed(1); if (from !== range && !(from === 'tick' && held)) range.value = ridden;
     range.setAttribute('aria-valuetext', left.toFixed(1) + ' kilometers left');
     all('svg[data-p],svg[data-s]').forEach(mark);
     const bits = [];
@@ -389,14 +418,54 @@
     else bits.push(ridden.toFixed(1) + ' km ridden');
     say.textContent = bits.join(' · ');
     let next = false; for (const li of all('.rv-pts li')) { const past = ridden > 0 && +li.dataset.at < (lap ? here() : ridden) - .05; li.classList.toggle('past', past); const n = ridden > 0 && !past && !next; li.classList.toggle('next', n); if (n) next = true; }
+    words();
   }
-  const go = (k, from) => { ridden = Math.min(total, Math.max(0, Math.round(k * 10) / 10)); show(from); };
+  const about = h => { const m = h * 60 / pace; if (m < 1) return 'under a minute'; if (m < 20) return 'about ' + Math.round(m) + ' min'; const q = Math.round(m / 5) * 5; return 'about ' + (q < 60 ? q + ' min' : Math.floor(q / 60) + ' h' + (q % 60 ? ' ' + q % 60 + ' min' : '')); };
+  const put = (e, s) => { if (e && e.textContent !== s) e.textContent = s; };
+  function words() {
+    const h = toHours(pos), until = k => Math.max(0, toHours(k) - h), dist = k => Math.max(.1, k - pos).toFixed(1) + ' km';
+    // the next climb or sprint; on a lap race the list is one lap, so look into the next lap too
+    const n = lap ? Math.min(laps - 1, Math.floor(pos / lapLen + 1e-9)) : 0; let hit = null;
+    for (let q = n; q <= (lap ? Math.min(laps - 1, n + 1) : 0) && !hit; q++) for (const li of all('.rv-pts li')) { const k = q * (lap ? lapLen : 0) + +li.dataset.at; if (k > pos + .05) { hit = { li, k, from: li.dataset.from == null ? null : k - (+li.dataset.at - +li.dataset.from) }; break; } }
+    let s;
+    if (pos >= total) s = 'That’s the finish.';
+    else if (!hit) s = 'The finish, in ' + dist(total) + ', ' + about(until(total));
+    else { const name = $('b', hit.li).textContent, climb = hit.li.classList.contains('climb');
+      if (climb && hit.from != null && pos >= hit.from) s = 'On ' + name + ': ' + dist(hit.k) + ' to the top, ' + about(until(hit.k));
+      else if (climb) s = name + (hit.from != null ? ' starts in ' : ', top in ') + dist(hit.from ?? hit.k) + ', ' + about(until(hit.from ?? hit.k));
+      else s = (/sprint/i.test(name) ? name : 'Sprint at ' + name) + ' in ' + dist(hit.k) + ', ' + about(until(hit.k)); }
+    put($('.rv-next'), s);
+    const go = until(total), watch = go / pace / (rate > 2 ? 1 : rate), q = 5 * 6e4;
+    put($('.rv-time'), pos >= total ? 'All done.' : about(go).replace('about', 'About').replace('under', 'Under') + (pos > 0 ? ', so a finish around ' + new Date(Math.round((Date.now() + watch * HOUR) / q) * q).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ' of racing'));
+    const rest = $('.rv-break'); if (rest) { const Q = all('.rv-quiet i').map(i => [+i.dataset.a, +i.dataset.b]), w = Q.find(x => x[1] > pos + 1);
+      put(rest, !w ? 'Stay close. No long lull left on this course.' : pos >= w[0] ? 'Likely quiet now, for ' + about(until(w[1])) + '.' : 'Likely quiet in ' + about(until(w[0])) + ', for ' + about(toHours(w[1]) - toHours(w[0])) + '.'); }
+    const p = Math.round((pace - 1) * 100); put($('.rv-adj'), p ? 'Running ' + Math.abs(p) + '% ' + (p > 0 ? 'faster' : 'slower') + ' than that, from the numbers you typed.' : '');
+  }
+  const go = (k, from) => { ridden = Math.min(total, Math.max(0, Math.round(k * 10) / 10)); pos = ridden; show(from); };
+  function tick() {
+    const now = Date.now(), dt = Math.max(0, now - last) / HOUR * rate; last = now; if (!playing) return;
+    clock += dt; if (rate > 2) typed = null; pos = toKm(toHours(pos) + dt * pace); if (pos > total - .02) pos = total;
+    const r = Math.round(pos * 10) / 10; if (r !== ridden || pos === total) { ridden = r; show('tick'); } else words();
+    if (pos === total) { playing = false; play(false); } else if (now - saved > 2e4) keep();
+  }
+  function play(on) { if (on && pos >= total) go(0); tick(); playing = on; last = Date.now(); clearInterval(timer); if (on) timer = setInterval(tick, 500); btn.textContent = on ? '❚❚ Pause' : '▶ Play'; btn.setAttribute('aria-pressed', on); say.setAttribute('aria-live', on ? 'off' : 'polite'); words(); keep(); }
+  // Two typed numbers with time played between them show the real pace. A jump too big for a pace change is a skip in the recording.
+  function typedNow() { tick(); const h = toHours(pos), dt = typed ? clock - typed.clock : 0; if (dt >= 1 / 15) { const p = (h - typed.h) / dt; if (p > .65 && p < 1.5) pace = p; } typed = { h, clock }; show(); keep(); }
+  btn.addEventListener('click', () => play(!playing));
+  pick.addEventListener('change', () => { tick(); rate = +pick.value; words(); keep(); });
+  document.addEventListener('visibilitychange', () => { tick(); keep(); });
+  addEventListener('pageshow', tick); addEventListener('pagehide', keep);
+  range.addEventListener('pointerdown', () => { held = true; }); for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => { held = false; });
+  range.addEventListener('change', keep);
   range.addEventListener('input', () => go(+range.value, range));
   num.addEventListener('input', () => { const v = parseFloat(String(num.value).replace(',', '.')); if (Number.isFinite(v)) go(total - v, num); });
-  num.addEventListener('change', () => show());
+  num.addEventListener('change', () => { typedNow(); num.blur(); });
   num.addEventListener('focus', () => num.select());
   all('[data-step]').forEach(b => b.addEventListener('click', () => go(ridden + +b.dataset.step)));
-  $('.rv-slider').hidden = false; show();
+  $('.rv-slider').hidden = false;
+  const was = history.state && history.state.ride;
+  if (was && Date.now() - was.last < 12 * HOUR) { ({ pos, rate, pace, clock, typed, last } = was); pick.value = rate; ridden = Math.round(pos * 10) / 10; if (was.playing) { playing = true; play(true); } }
+  show();
 
   // turning the ribbon redraws it, so the drawing code and the route file load on the first press
   const turn = $('.rv-turn'); if (!turn) return; let az = +root.dataset.az, got = null; turn.hidden = false;
@@ -407,7 +476,7 @@
       for (const [q, W] of [['.rv-s', 360], ['.rv-l', 820]]) $('.rv-ribbon ' + q).innerHTML = RV.ribbon(r, { W, az }); show(); }
     catch { got = null; turn.hidden = true; }
   });
-})();</script>
+})();})();</script>
     </section>
 
     

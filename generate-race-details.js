@@ -798,7 +798,7 @@ function renderOneDay(race) {
   const climbsCount = keyClimbs.length;
 
   const routeSection = isCancelled(race) ? '' : hasRoutes
-    ? renderRouteSection({ raceId: race.id, title: race.name, terrain: race.terrain, eyebrow: '§ 02 — Route' })
+    ? renderRouteSection({ raceId: race.id, title: race.name, gender: race.gender, terrain: race.terrain, eyebrow: '§ 02 — Route' })
     : `<section class="section">
       <div class="eyebrow">§ 02 — Route Schematic <span class="placeholder">placeholder</span></div>
       <h2>${htmlEscape(race.name)}</h2>
@@ -1166,7 +1166,7 @@ function renderStage(race, stage) {
 
   const routeSection = isCancelled(race) ? '' : renderRouteSection({
     raceId: race.id, stageNumber: stage.stageNumber, title: `${race.name}, stage ${stage.stageNumber}`,
-    stageType: stage.stageType, terrain: stage.terrain, eyebrow: '§ 01b — Route',
+    stageType: stage.stageType, gender: race.gender, terrain: stage.terrain, eyebrow: '§ 01b — Route',
   });
 
   const sectorsSection = keySectors.length ? `

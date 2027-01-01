@@ -11,6 +11,7 @@
 import fs from 'fs';
 import season from '../lib/season.js';
 import * as RV from '../lib/route-views.js';
+import { FLAT_KMH, ridePace, quietStretches } from '../lib/ride-pace.js';
 import { hasRoutes, renderRouteSection, defaultView } from '../lib/race-routes.js';
 
 if (!hasRoutes || !fs.existsSync(season.dataPath('routes'))) { console.log(`✓ routes: season ${season.year} has none`); process.exit(0); }
@@ -46,6 +47,13 @@ for (const f of files) {
   no(near(r.builtKm, r.publishedKm, r.publishedKm * (r.lapKm ? .01 : r.level === 'full' ? .006 : .02)), `rebuilt ${r.builtKm} km against ${r.publishedKm}`);
   if (r.lapKm) no(near(r.lapKm * r.laps, r.publishedKm, .05), 'laps do not add up');
   no(r.marks.every(m => m.km >= 0 && m.km <= last + .01), 'a climb or sprint lies outside the course');
+  // the play button's estimate: always forward, and an average a real race could ride
+  const hours = ridePace(r.km, r.z, FLAT_KMH.men), avg = last / hours[n - 1];
+  no(hours.every((h, i) => !i || h >= hours[i - 1]) && avg > 30 && avg < 46, `estimated average speed is ${avg.toFixed(1)} km/h`);
+  for (const [a, b] of quietStretches(r)) {
+    no(a >= 12 && b - a >= 10 && b <= r.publishedKm * .75 + .1, `quiet stretch ${a} to ${b} km is out of bounds`);
+    no(!r.marks.some(m => m.km > a && m.km < b), `a climb or sprint falls in the quiet stretch ${a} to ${b} km`);
+  }
   for (const v of ['map', 'side', 'ribbon']) for (const W of [360, 820]) {
     const svg = RV[v](r, { W }), p = svg.match(/data-p="([^"]+)"/)[1].split(',').map(Number);
     const at = i => [p[0] + p[1] * r.ll[i][0] + p[2] * r.ll[i][1] + p[3] * r.km[i], p[4] + p[5] * r.ll[i][0] + p[6] * r.ll[i][1] + p[7] * r.z[i]];
