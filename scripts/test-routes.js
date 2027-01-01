@@ -47,6 +47,13 @@ for (const f of files) {
   no(near(r.builtKm, r.publishedKm, r.publishedKm * (r.lapKm ? .01 : r.level === 'full' ? .006 : .02)), `rebuilt ${r.builtKm} km against ${r.publishedKm}`);
   if (r.lapKm) no(near(r.lapKm * r.laps, r.publishedKm, .05), 'laps do not add up');
   no(r.marks.every(m => m.km >= 0 && m.km <= last + .01), 'a climb or sprint lies outside the course');
+  // nearby places: on the course, short, credited, and nothing about racing
+  for (const l of r.landmarks || []) {
+    no(l.name && l.text && l.text.length <= 130, `nearby place ${l.name} needs a name and a text of 130 characters or fewer`);
+    no(/^https:\/\/en\.wikipedia\.org\/wiki\/[^?#\s]+$/.test(l.url), `nearby place ${l.name} has an unexpected link`);
+    no(l.at.length && l.at.every(k => k >= 0 && k <= last + .01), `nearby place ${l.name} lies outside the course`);
+    no(!/cycl|\btour\b|vuelta|giro|trofeo|race winner|\bstage\b/i.test(l.text + l.url), `nearby place ${l.name} mentions racing`);
+  }
   // the play button's estimate: always forward, and an average a real race could ride
   const hours = ridePace(r.km, r.z, FLAT_KMH.men), avg = last / hours[n - 1];
   no(hours.every((h, i) => !i || h >= hours[i - 1]) && avg > 30 && avg < 46, `estimated average speed is ${avg.toFixed(1)} km/h`);

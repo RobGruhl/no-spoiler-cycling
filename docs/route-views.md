@@ -93,3 +93,9 @@ The page carries one small inline script (`client()` in `lib/race-routes.js`) an
   4 minutes of play between them set the pace.
 - **Quiet stretches.** `quietStretches()` reads the course alone: 10 km or more away from any climb, sprint,
   steep ramp or fast descent, before the last quarter. Worded as a likelihood.
+- **Nearby places.** `landmarks` in a route file: `name`, `at` (km on the course where the road passes
+  closest, one per pass), `off` (km from the road), `text` (ours, 130 characters or fewer) and `url` (an
+  English Wikipedia page). The page holds them all and shows up to three within 2.5 km of the slider, or
+  nothing. Before a page is linked its whole text is searched for cycling words and dropped on a hit, so climbs
+  and towns whose pages list race winners stay out. Found with Wikidata (CC0) by coordinates.
+- **Local table.** `data/local-tables.json`: one food or drink per race, or per stage, with its source.

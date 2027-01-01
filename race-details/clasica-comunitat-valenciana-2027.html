@@ -225,7 +225,7 @@
 #rv-map:focus-visible~.rv-tabs label[for="rv-map"],#rv-side:focus-visible~.rv-tabs label[for="rv-side"],#rv-ribbon:focus-visible~.rv-tabs label[for="rv-ribbon"]{outline:3px solid var(--signal);outline-offset:2px}
 .rv-view{display:none}
 #rv-map:checked~.rv-body .rv-map,#rv-side:checked~.rv-body .rv-side,#rv-ribbon:checked~.rv-body .rv-ribbon,#rv-strip:checked~.rv-body .rv-strip{display:block}
-.rv-body{display:grid;grid-template-columns:minmax(0,820px) minmax(260px,1fr);gap:20px 32px;align-items:start}
+.rv-body{display:grid;grid-template-columns:minmax(0,820px) minmax(260px,1fr);grid-template-rows:auto 1fr;gap:20px 32px;align-items:start}
 .rv svg{display:block;width:100%;height:auto}
 .rv-strip svg{max-width:420px}
 .rv-map svg{border:1px solid var(--rule-soft);margin:0}
@@ -256,9 +256,14 @@
 .rv-at{font-size:12px;text-align:right;grid-row:1;grid-column:2;align-self:center}
 .rv-kind{grid-column:1;font-size:12px;color:var(--ink-3)}
 .rv-pts li.past{opacity:.42}.rv-pts li.next{background:linear-gradient(90deg,rgba(200,16,46,.09),transparent 70%)}
+.rv-panel{grid-column:2;grid-row:1 / span 2}.rv-near{grid-column:1;min-width:0;max-width:820px}.rv-near[hidden]{display:none}
+.rv-near h3{margin:0;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-3);text-transform:none}
+.rv-near ul{list-style:none;margin:0;padding:0}.rv-near li{padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:15px;line-height:1.45;color:var(--ink-2)}.rv-near li[hidden]{display:none}.rv-near b{color:var(--ink)}.rv-near a,.rv-table a{border-bottom:1px solid var(--rule);white-space:nowrap}
+.rv-near li b::after,.rv-table b::after{content:"."}
+.rv-table{margin:18px 0 0;padding:14px 16px;background:var(--paper-2);font-size:15px;line-height:1.5;max-width:820px;color:var(--ink-2)}.rv-table b{color:var(--ink)}
 .rv-note{font-size:12px;line-height:1.5;color:var(--ink-3);max-width:80ch;margin:14px 0 0}.rv-note a{border-bottom:1px solid var(--rule-soft)}
 .rv-dot{pointer-events:none}
-@media (max-width:1000px){.rv-body{grid-template-columns:minmax(0,1fr)}.rv-side{max-width:820px}}
+@media (max-width:1000px){.rv-body{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.rv-panel{display:contents}.rv-near{grid-column:1;grid-row:auto}.rv-slider,.rv-pts{max-width:820px;min-width:0}.rv-slider{order:1}.rv-near{order:2}.rv-pts{order:3;margin-top:0}}
 @media (max-width:640px){.rv-under{flex-wrap:wrap}.rv-under .rv-slope{flex-basis:100%;max-width:none}.rv-turn{flex:1}.rv-turn span{margin-right:auto}.rv-live dd{min-height:2.7em}.rv-map svg{max-width:none!important}.rv-s{display:block}.rv-l{display:none}.rv-tabs{display:flex}.rv-tabs label{flex:1;text-align:center;padding:14px 4px}}
 </style>
 </head>
@@ -340,7 +345,7 @@
           <div class="rv-stage">
             <div class="rv-view rv-strip"><svg data-s="0,22 17,64.5 26,89.5 41,127 64,179 81,221.5 93,251.5 100.5,276.5 113,307.8 127,342.8 141,377.8 151,402.8 166,440.3 172.5,465.3 180,490.3 186,515.3 200,550.3" data-sx="62" viewBox="0 0 420 570.3" role="img" aria-label="Places in order, Clàsica Comunitat Valenciana" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif"><path d="M62 22V550.25" stroke="var(--ink)" stroke-width="3"/><text x="46" y="26" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">0</text><circle cx="62" cy="22" r="6" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="26" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="start">València</text><text x="46" y="68.5" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">17</text><circle cx="62" cy="64.5" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="68.5" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">El Perelló</text><text x="46" y="93.5" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">26</text><circle cx="62" cy="89.5" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="93.5" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Sueca</text><text x="46" y="131" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">41</text><circle cx="62" cy="127" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="131" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Alzira</text><text x="46" y="183" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">64</text><circle cx="62" cy="179" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="183" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Xàtiva</text><text x="46" y="225.5" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">81</text><circle cx="62" cy="221.5" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="225.5" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Alfarrasí</text><text x="46" y="255.5" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">93</text><circle cx="62" cy="251.5" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="255.5" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Castelló de Rugat</text><text x="46" y="280.5" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">100.5</text><path d="M56.5 280.5L62 270.5L67.5 280.5Z" fill="var(--red)" stroke="var(--halo)" stroke-width="1.6" paint-order="stroke"/><text x="78" y="280.5" font-size="14" font-weight="700" fill="var(--red)" text-anchor="start">Alto de Beniarrés</text><text x="414" y="280.5" font-size="12" font-weight="500" fill="var(--red)" text-anchor="end">6.3 km at 4.4%</text><text x="46" y="311.8" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">113</text><circle cx="62" cy="307.75" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="311.8" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Muro d'Alcoi</text><text x="46" y="346.8" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">127</text><circle cx="62" cy="342.75" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="346.8" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Gorga</text><text x="46" y="381.8" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">141</text><circle cx="62" cy="377.75" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="381.8" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Fageca</text><text x="46" y="406.8" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">151</text><circle cx="62" cy="402.75" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="406.8" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Castell de Castells</text><text x="46" y="444.3" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">166</text><circle cx="62" cy="440.25" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="444.3" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Parcent</text><text x="46" y="469.3" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">172.5</text><path d="M56.5 469.3L62 459.3L67.5 469.3Z" fill="var(--red)" stroke="var(--halo)" stroke-width="1.6" paint-order="stroke"/><text x="78" y="469.3" font-size="14" font-weight="700" fill="var(--red)" text-anchor="start">Coll de Rates</text><text x="414" y="469.3" font-size="12" font-weight="500" fill="var(--red)" text-anchor="end">6.6 km at 5%</text><text x="46" y="494.3" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">180</text><circle cx="62" cy="490.25" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="494.3" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Tàrbena</text><text x="46" y="519.3" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">186</text><circle cx="62" cy="515.25" r="4.2" fill="var(--halo)" stroke="var(--ink)" stroke-width="2.4"/><text x="78" y="519.3" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="start">Bolulla</text><text x="46" y="554.3" font-size="12" font-weight="500" fill="var(--ink2)" text-anchor="end">200</text><rect x="56" y="544.25" width="12" height="12" fill="var(--ink)"/><text x="78" y="554.3" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="start">La Nucía</text></svg></div>
           </div>
-          <div class="rv-side">
+          <div class="rv-panel">
             <div class="rv-slider" hidden>
               <div class="rv-now"><input class="rv-num" type="number" inputmode="decimal" min="0" max="200" step="0.1" value="200.0" aria-label="Kilometers left"/><span class="rv-unit">km left</span></div>
               <input class="rv-range" type="range" min="0" max="200" step="0.1" value="0" aria-label="Kilometers left, from the start to the finish"/>
@@ -352,7 +357,9 @@
             </div>
             <ol class="rv-pts"><li data-at="26" class="sprint"><b>Sueca</b><span class="rv-kind">sprint</span><span class="rv-at mono">174.0 km left</span></li><li data-at="64" class="sprint"><b>Xàtiva</b><span class="rv-kind">sprint</span><span class="rv-at mono">136.0 km left</span></li><li data-at="100.5" class="climb"><b>Alto de Beniarrés</b><span class="rv-kind">climb</span><span class="rv-at mono">99.5 km left</span></li><li data-at="172.5" class="climb"><b>Coll de Rates</b><span class="rv-kind">climb</span><span class="rv-at mono">27.5 km left</span></li></ol>
           </div>
+          
         </div>
+        
         <p class="rv-note">The organiser has published a profile picture only, so this lists the places in order.</p>
       </div>
       <script>(()=>{function ridePace(km, z, flat) {
@@ -418,7 +425,14 @@
     else bits.push(ridden.toFixed(1) + ' km ridden');
     say.textContent = bits.join(' · ');
     let next = false; for (const li of all('.rv-pts li')) { const past = ridden > 0 && +li.dataset.at < (lap ? here() : ridden) - .05; li.classList.toggle('past', past); const n = ridden > 0 && !past && !next; li.classList.toggle('next', n); if (n) next = true; }
-    words();
+    near(); words();
+  }
+  // up to three places within 2.5 km along the road, the closest first in riding order
+  const spots = all('.rv-near li').map(li => ({ li, at: li.dataset.at.split(' ').map(Number) }));
+  function near() {
+    if (!spots.length) return; const k = lap ? here() : ridden;
+    const on = spots.map(s => [Math.min(...s.at.map(a => Math.abs(a - k))), s]).filter(s => s[0] <= 2.5).sort((a, b) => a[0] - b[0]).slice(0, 3).map(s => s[1]);
+    for (const s of spots) { const h = !on.includes(s); if (s.li.hidden !== h) s.li.hidden = h; } $('.rv-near').hidden = !on.length;
   }
   const about = h => { const m = h * 60 / pace; if (m < 1) return 'under a minute'; if (m < 20) return 'about ' + Math.round(m) + ' min'; const q = Math.round(m / 5) * 5; return 'about ' + (q < 60 ? q + ' min' : Math.floor(q / 60) + ' h' + (q % 60 ? ' ' + q % 60 + ' min' : '')); };
   const put = (e, s) => { s = s.replace(/(\d) (km|min|h|AM|PM)\b/g, '$1\u00a0$2'); if (e && e.textContent !== s) e.textContent = s; };
