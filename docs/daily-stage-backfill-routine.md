@@ -229,7 +229,7 @@ only for tracked riders (`data/riders.json` + `data/outsiders.json`). Schema:
     }
   ],
   "incidents": {},               // optional { crashes:[], abandons:[{riderId,reason}] }
-  "quotes": [],
+  "quotes": [],                  // [ { "text": "no quote marks", "speaker": "First Last", "context": "after the finish", "source": "Cyclingnews" } ] — plain strings print as empty quotes
   "sources": [ { "url": "https://www.cyclingstage.com/...stage-N...", "publication": "Cycling Stage", "title": "...", "lang": "en" } ]
 }
 ```
@@ -259,7 +259,7 @@ cloud follow this inlined shape (the `narrative` key is `narrative`, never
   "decisiveMoments": [ { "kmFromFinish": 35, "location": "...", "headline": "...", "description": "..." } ],
   "teamStories": [ { "team": "Canonical Team", "verdict": "≤6-word pill", "verdictClass": "win", "narrative": "strategy, who they backed, what worked", "riderIds": ["<slug>"] } ],
   "riderPerformances": [ /* same shape as the stage schema, tracked riders only */ ],
-  "incidents": {}, "aftermath": { "headline": "...", "quotes": [], "body": "..." },
+  "incidents": {}, "aftermath": { "headline": "...", "quotes": [ /* same shape as the stage schema's quotes */ ], "body": "..." },
   "sources": [ { "url": "https://www.cyclingstage.com/...", "publication": "...", "title": "...", "lang": "en" } ]
 }
 ```
